@@ -1,6 +1,6 @@
 // "Municipalities <year>": what the central budget sends to each of the 265
 // municipalities under the State Budget Act (2024, 2025: art. 53; 2026: art. 51;
-// the 2027 draft: art. 52), by type of transfer — and the general subsidy for
+// 2027: art. 52), by type of transfer — and the general subsidy for
 // state-delegated activities by function (art. 54 / 52 / 53), the part for
 // municipal administration split into mayors and staff.
 //
@@ -141,7 +141,7 @@ export function buildMunicipalities(config: MunicipalitiesConfig): Dataset {
     amounts.set(place, own)
   }
   if (amounts.size !== register.all.length) throw new Error(`${where}: ${amounts.size} municipalities, the register has ${register.all.length}`)
-  // A type the act does not have (the 2027 draft has no "other targeted" column) is not in the file.
+  // A type a bill or act does not have is not in the file.
   for (const type of TRANSFER_TYPES.filter((type) => printed.has(type))) {
     const sum = [...amounts.values()].reduce((s, m) => s + (m.get(type) ?? 0), 0)
     if (Math.abs(sum - (printed.get(type) ?? NaN)) > 0.05) throw new Error(`${where}: ${type} adds up to ${sum}, the act prints ${printed.get(type)}`)

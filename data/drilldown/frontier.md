@@ -17,16 +17,16 @@ transactions). ≤ 2 levels: in other leaves that are an area, function or sub-f
 | budget-2025 | functions | 49,445.0 | 3.37 | 1.5% | 19.3% | 14.7% | 1894 |
 | report-2025 | functions | 47,508.7 | 3.85 | 1.2% | 0.6% | 50.2% | 509 |
 | budget-2026 | functions | 56,807.2 | 3.33 | 2.5% | 23.6% | 13.7% | 1926 |
-| budget-2027 | functions | 55,972.1 | 2.58 | 55.1% | 19.4% | 0.0% | 1478 |
+| budget-2027 | functions | 56,086.1 | 3.35 | 5.0% | 16.1% | 13.0% | 1929 |
 | ministries-2024 | ministries | 8,738.1 | 3.38 | 8.1% | 0.0% | 57.3% | 542 |
 | ministries-2025 | ministries | 12,439.5 | 3.49 | 6.2% | 0.0% | 60.9% | 619 |
 | ministries-report-2025 | ministries | 12,225.7 | 1.96 | 99.9% | 0.0% | 0.0% | 110 |
 | ministries-2026 | ministries | 13,326.5 | 3.51 | 6.2% | 0.0% | 60.5% | 621 |
-| ministries-2027 | ministries | 14,395.0 | 1.97 | 99.8% | 0.0% | 0.0% | 110 |
+| ministries-2027 | ministries | 14,481.5 | 3.43 | 6.0% | 0.0% | 52.4% | 619 |
 | municipalities-2024 | municipalities | 4,025.1 | 3.81 | 0.4% | 0.0% | 0.0% | 2896 |
 | municipalities-2025 | municipalities | 4,563.7 | 3.82 | 0.4% | 0.0% | 0.0% | 2898 |
 | municipalities-2026 | municipalities | 4,928.0 | 3.82 | 0.4% | 0.0% | 0.0% | 2896 |
-| municipalities-2027 | municipalities | 5,162.1 | 3.83 | 0.3% | 0.0% | 0.0% | 2631 |
+| municipalities-2027 | municipalities | 5,272.1 | 3.82 | 0.4% | 0.0% | 0.0% | 2896 |
 | cities-2024 | cities | 1,989.9 | 4.87 | 0.6% | 0.0% | 98.4% | 213 |
 | cities-2025 | cities | 2,325.5 | 4.90 | 0.6% | 0.0% | 99.1% | 209 |
 | eurostat-2024 | cofog | 41,059.6 | 3.01 | 4.6% | 0.0% | 95.4% | 47 |
@@ -271,52 +271,52 @@ Largest first: the top 40 of each "by purpose" dataset and the top 15 of the oth
 | 136.2 | 0.2% | Пенсии и социална защита › Социални помощи и обезщетения › Месечни помощи за дете с трайно увреждане `s-benefits.p1500-05-01-monthly-benefit-for-a-child-with-a-permanent` | 3 | leaf | — |  |
 | 131.6 | 0.2% | Държавно управление, дълг и ЕС › Общи държавни служби › Наука › Българска академия на науките `g-science-bas` | 4 | leaf | — |  |
 
-### budget-2027 — Budget 2027 (draft)
+### budget-2027 — Budget 2027
 
-1478 open boxes, €55,527.2 m (99.2% of the total).
+1929 open boxes, €34,196.6 m (61.0% of the total).
 
 | € m | Share | Path | Depth | Why open | State | First lead |
 | ---: | ---: | --- | ---: | --- | --- | --- |
-| 14,756.7 | 26.4% | Пенсии и социална защита › Пенсии `s-pensions` | 2 | leaf | todo | 2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; n… (script) |
-| 5,683.6 | 10.2% | Здравеопазване › Здравна каса (НЗОК) `h-nhif` | 2 | leaf | todo | Закон за бюджета на НЗОК за 2027 г. — the bill and its memorandum once in Parliament (parliament.bg bill ZIP); art. 1 t… (script) |
-| 3,176.0 | 5.7% | Пенсии и социална защита › Социални помощи и обезщетения `s-benefits` | 2 | leaf | todo | 2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; n… (script) |
-| 2,907.2 | 5.2% | Отбрана `defence` | 1 | leaf | todo | 2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; n… (script) |
-| 2,670.6 | 4.8% | Икономика и транспорт › Транспорт и съобщения › Други разходи за транспорт и съобщения `e-transport.rest` | 3 | remainder | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 1,707.5 | 3.1% | Пенсии и социална защита › Социални услуги, програми за заетост и администрация › Други социални услуги, програми за заетост и администрация на НОИ `s-svc-rest` | 3 | remainder | todo | 2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; n… (script) |
+| 2,531.6 | 4.5% | Здравеопазване › Здравна каса (НЗОК) › Болнична помощ `h-nhif-hospital` | 3 | leaf | todo | A link (graft mode=link) to the same box in the actuals, split by region and hospital from the НЗОК monthly reports (script) |
+| 1,519.9 | 2.7% | Икономика и транспорт › Транспорт и съобщения › Други разходи за транспорт и съобщения `e-transport.rest` | 3 | remainder | todo | MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects ("Lis… (script) |
 | 1,506.8 | 2.7% | Държавно управление, дълг и ЕС › Вноска в бюджета на ЕС `g-eu` | 2 | leaf | todo | The MoF's report on the execution of the 2026 State Budget (autumn 2027, strategy.bg): the law's amount and the actual… (script) |
 | 1,356.3 | 2.4% | Икономика и транспорт › Енергетика, горива и минно дело › Фонд „Сигурност на електроенергийната система“ `e-energy.fses` | 3 | leaf | todo | fses.bg „Отчети за дейността“: monthly „Отчет приходи и разходи“ of the fund (2021 – October 2026) — to verify whether… (script) |
-| 1,312.2 | 2.3% | Икономика и транспорт › Други икономически дейности › Други разходи за икономически дейности `e-other.rest` | 3 | remainder | todo | 2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; n… (script) |
+| 1,266.9 | 2.3% | Икономика и транспорт › Други икономически дейности › Други разходи за икономически дейности `e-other.rest` | 3 | remainder | todo | The innovation ministry’s programme budget 2027, summary table and programmes 7400.01.01 (€220.3 m) and 7400.01.02 „Кон… (script) |
+| 1,230.3 | 2.2% | Здравеопазване › Здравна каса (НЗОК) › Лекарства, медицински изделия и диетични храни › Оригинални (референтни) лекарства `h-nhif-med-reference` | 4 | leaf | blocked | НЗОК medicine reports 1 and 7 by active ingredient ("Lists" › "Medicines"): gross, before the ПРУ refunds (−1.09 bn lev… (script) |
 | 1,228.7 | 2.2% | Държавно управление, дълг и ЕС › Лихви по държавния дълг › Държавен бюджет (министерства и ведомства) › Лихви по външния дълг `g-interest.state.external` | 4 | leaf | todo | By instrument (each eurobond issue, loans): the MoF's monthly bulletin „Държавен дълг“ and annual report on government… (browser) |
-| 1,211.7 | 2.2% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › Борба с престъпността и обществен ред `o-police.moi-fighting-crime-and-keeping-public-order` | 3 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 1,177.1 | 2.1% | Комунални дейности, култура и околна среда › Жилища, благоустройство и комунални дейности `c-housing` | 2 | leaf | todo | 2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; n… (script) |
-| 986.2 | 1.8% | Държавно управление, дълг и ЕС › Общи държавни служби › Изпълнителна и законодателна власт › Други органи на изпълнителната и законодателната власт `g-executive-other` | 4 | remainder | todo | Big cities' year-end B3 by ЕБК activity (cities-2024/2025: Sofia, Plovdiv, Burgas); other municipalities publish B3 onl… (script) |
-| 974.7 | 1.7% | Образование › Други разходи за образование `ed-other` | 2 | remainder | todo | Municipalities' own funds for education: no national plan table; the big cities' B3 give actuals for 3 cities only (script) |
-| 897.4 | 1.6% | Комунални дейности, култура и околна среда › Опазване на околната среда › Други разходи за околна среда `c-environment.rest` | 3 | remainder | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 795.0 | 1.4% | Образование › Предучилищно и училищно образование `education.mes-pre-school-and-school-education` | 2 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
+| 1,162.2 | 2.1% | Комунални дейности, култура и околна среда › Жилища, благоустройство и комунални дейности › Други разходи за жилища и благоустройство `c-housing.rest` | 3 | remainder | todo | Investment Programme for Municipal Projects (ПМС № 103/2026, "Lists"): capital transfers whose functions are not given… (script) |
+| 1,029.9 | 1.8% | Отбрана › Управление на инвестиционни проекти `defence.p1200-01-09` | 2 | leaf | todo | Priority investment projects 2026 (State Budget Act annex 2; "Lists" › "Investment projects"): defence 34 projects, €84… (script) |
+| 972.2 | 1.7% | Държавно управление, дълг и ЕС › Общи държавни служби › Изпълнителна и законодателна власт › Други органи на изпълнителната и законодателната власт `g-executive-other` | 4 | remainder | todo | Big cities' year-end B3 by ЕБК activity (cities-2024/2025: Sofia, Plovdiv, Burgas); other municipalities publish B3 onl… (script) |
+| 897.4 | 1.6% | Комунални дейности, култура и околна среда › Опазване на околната среда › Други разходи за околна среда `c-environment.rest` | 3 | remainder | todo | MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects ("Lis… (script) |
+| 879.2 | 1.6% | Образование › Други разходи за образование `ed-other` | 2 | remainder | todo | Municipalities' own funds for education: no national plan table; the big cities' B3 give actuals for 3 cities only (script) |
+| 777.2 | 1.4% | Пенсии и социална защита › Социални услуги, програми за заетост и администрация › Механизъм лична помощ `s-services.p1500-04-01-personal-assistance-scheme` | 3 | leaf | todo | The mechanism by municipality (the Social Assistance Agency's allocations, or the municipalities' reports under ЕБК 562… (unknown) |
+| 717.0 | 1.3% | Пенсии и социална защита › Социални услуги, програми за заетост и администрация › Други социални услуги и програми за заетост `s-svc-other` | 3 | remainder | todo | MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects ("Lis… (script) |
 | 615.7 | 1.1% | Икономика и транспорт › Земеделие, гори, лов и риболов › Сметка за средствата от Европейския съюз на Държавния фонд „Земеделие“ `e-agriculture.sfa-eu` | 3 | leaf | todo | State Fund Agriculture's EU account by ЕБК activity or paragraph (its annual budget and report, or the MoF's КФП execut… (unknown) |
-| 590.3 | 1.1% | Здравеопазване › Диагностика и лечение `health.moh-diagnostics-and-treatment` | 2 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
 | 573.3 | 1.0% | Образование › Детски градини и училища (държавни стандарти чрез общините) › София (Столична община) `ed-municipal-sofiya-grad` | 3 | leaf | todo | Sofia's allocation of the state-delegated education money to each school and kindergarten (Plovdiv publishes one, "List… (unknown) |
-| 524.9 | 0.9% | Комунални дейности, култура и околна среда › Култура, спорт и религия › Култура › Други разходи за култура `c-culture-other` | 4 | remainder | todo | The State Budget Act's subsidies to the public media БНТ, БНР and БТА (data/sources/budget-2026/transfers-universities-… (script) |
-| 498.6 | 0.9% | Икономика и транспорт › Транспорт и съобщения › Транспорт `e-transport.motc-transport` | 3 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 484.2 | 0.9% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › Други разходи за полиция и сигурност `o-police.rest` | 3 | remainder | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
+| 559.5 | 1.0% | Икономика и транспорт › Транспорт и съобщения › Рехабилитация и изграждане на пътна инфраструктура › Текущ ремонт и поддръжка на републиканските пътища `e-transport.p2100-02-01.p2100-02-01-maintenance-of-national-roads` | 4 | leaf | todo | Road projects in the priority investment projects (State Budget Act annex 2; "Lists" › "Investment projects") and the R… (script) |
 | 422.4 | 0.8% | Ред, сигурност и правосъдие › Съдебна власт › Бюджет на съдебната власт › Правораздаване (съдилища) `o-judiciary.judiciary.judiciary-administration-of-justice-courts` | 4 | leaf | todo | State Budget Act, the judiciary's article: amounts by judicial body (Supreme Court of Cassation, Supreme Administrative… (script) |
-| 367.1 | 0.7% | Икономика и транспорт › Земеделие, гори, лов и риболов › Други разходи за земеделие, гори и риболов `e-agriculture.rest` | 3 | remainder | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 352.0 | 0.6% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › Пожарна безопасност и защита при бедствия `o-police.moi-fire-safety-and-civil-protection` | 3 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 339.7 | 0.6% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › Охрана на границите и миграция `o-police.moi-border-protection-and-migration` | 3 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 315.3 | 0.6% | Здравеопазване › Други разходи за здравеопазване `h-other` | 2 | remainder | todo | MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects ("Lis… (script) |
-| 314.5 | 0.6% | Държавно управление, дълг и ЕС › Общи държавни служби › Изпълнителна и законодателна власт › Събиране на данъци и мита (НАП, Митници) `g-executive.mof-collecting-taxes-and-customs-duties` | 4 | leaf | todo | The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes o… (unknown) |
-| 303.4 | 0.5% | Държавно управление, дълг и ЕС › Общи държавни служби › Наука › Друга наука `g-science-other` | 4 | remainder | todo | The Academy's own revenue and EU funds, university research: no source found (docs/data-depth.md §2.9) (unknown) |
-| 226.6 | 0.4% | Ред, сигурност и правосъдие › Затвори › Затвори и изпълнение на наказанията `o-prisons.moj-prisons-and-enforcement-of-sentences` | 3 | leaf | — |  |
+| 350.2 | 0.6% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › Други разходи за полиция и сигурност `o-police.rest` | 3 | remainder | todo | MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects ("Lis… (script) |
+| 341.4 | 0.6% | Образование › Предучилищно и училищно образование › Училищно образование › Персонал `education.mes-pre-school-and-school-education.p1700-01-03-staff` | 4 | leaf | todo | Each state school's own budget (the schools' sites); no central table found (docs/data-depth.md §2.1) (unknown) |
+| 322.4 | 0.6% | Икономика и транспорт › Транспорт и съобщения › Рехабилитация и изграждане на пътна инфраструктура › Изграждане и основен ремонт на републиканските пътища `e-transport.p2100-02-01.p2100-02-01-construction-and-major-repair-of-national-roads` | 4 | leaf | todo | Road projects in the priority investment projects (State Budget Act annex 2; "Lists" › "Investment projects") and the R… (script) |
+| 314.0 | 0.6% | Комунални дейности, култура и околна среда › Култура, спорт и религия › Култура › Други разходи за култура `c-culture-other` | 4 | remainder | todo | The State Budget Act's subsidies to the public media БНТ, БНР and БТА (data/sources/budget-2026/transfers-universities-… (script) |
+| 238.2 | 0.4% | Отбрана › Административно осигуряване, инфраструктура и управление на риска › Издръжка `defence.p1200-01-08.p1200-01-08-running` | 3 | leaf | — |  |
+| 222.3 | 0.4% | Икономика и транспорт › Земеделие, гори, лов и риболов › Държавни помощи, национални доплащания и САПАРД › Държавни помощи, преходна национална помощ и други плащания `e-agriculture.p8400-01-04.p8400-01-04-state-aid-transitional-national-aid-and-other` | 4 | leaf | — |  |
+| 221.9 | 0.4% | Държавно управление, дълг и ЕС › Общи държавни служби › Наука › Друга наука `g-science-other` | 4 | remainder | todo | The Academy's own revenue and EU funds, university research: no source found (docs/data-depth.md §2.9) (unknown) |
+| 187.4 | 0.3% | Здравеопазване › Диагностика и лечение › Спешна медицинска помощ › Персонал `health.moh-diagnostics-and-treatment.p1600-02-03-staff` | 4 | leaf | — |  |
+| 186.6 | 0.3% | Здравеопазване › Други разходи за здравеопазване `h-other` | 2 | remainder | todo | MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects ("Lis… (script) |
+| 171.6 | 0.3% | Икономика и транспорт › Транспорт и съобщения › Транспорт › Управление на транспорта, безопасност и сигурност › Поддръжка и експлоатация на железопътната инфраструктура `e-transport.motc-transport.p2300-01-02-running-and-maintaining-the-railway-network` | 5 | leaf | — |  |
+| 169.1 | 0.3% | Здравеопазване › Здравна каса (НЗОК) › Резерв за непредвидени разходи `h-nhif-reserve` | 3 | leaf | — |  |
+| 163.0 | 0.3% | Пенсии и социална защита › Социални помощи и обезщетения › Месечни помощи за дете с трайно увреждане `s-benefits.p1500-05-01-monthly-benefit-for-a-child-with-a-permanent` | 3 | leaf | — |  |
 | 161.2 | 0.3% | Образование › Детски градини и училища (държавни стандарти чрез общините) › Област Пловдив › Община Пловдив `ed-municipal-plovdiv-plovdiv` | 4 | leaf | — |  |
+| 160.9 | 0.3% | Пенсии и социална защита › Социални помощи и обезщетения › Месечни помощи за дете до завършване на средно образование `s-benefits.p1500-05-01-monthly-child-benefit-until-secondary-school` | 3 | leaf | — |  |
+| 154.6 | 0.3% | Отбрана › Други разходи за отбрана `defence.rest` | 2 | remainder | todo | Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the defence ministry's militar… (script) |
 | 151.2 | 0.3% | Образование › Детски градини и училища (държавни стандарти чрез общините) › Област Варна › Община Варна `ed-municipal-varna-varna` | 4 | leaf | — |  |
-| 150.7 | 0.3% | Икономика и транспорт › Земеделие, гори, лов и риболов › Земеделие и селски райони `e-agriculture.mafood-agriculture-and-rural-areas` | 3 | leaf | — |  |
 | 145.5 | 0.3% | Ред, сигурност и правосъдие › Защита при бедствия и аварии `o-civil` | 2 | leaf | — |  |
-| 144.3 | 0.3% | Държавно управление, дълг и ЕС › Общи държавни служби › Изпълнителна и законодателна власт › Дипломация (посолства и представителства) `g-executive.mfa-diplomacy-embassies-and-missions` | 4 | leaf | — |  |
 | 140.3 | 0.3% | Държавно управление, дълг и ЕС › Общи държавни служби › Наука › Българска академия на науките `g-science-bas` | 4 | leaf | — |  |
-| 131.9 | 0.2% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › ДАНС (Държавна агенция „Национална сигурност“) `o-police.dans` | 3 | leaf | — |  |
-| 120.9 | 0.2% | Образование › Детски градини и училища (държавни стандарти чрез общините) › Област Бургас › Община Бургас `ed-municipal-burgas-burgas` | 4 | leaf | — |  |
-| 118.3 | 0.2% | Ред, сигурност и правосъдие › Съдебна власт › Други разходи за съдебна власт `o-judiciary.rest` | 3 | remainder | todo | Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the justice ministry's „Правна… (script) |
-| 115.9 | 0.2% | Образование › Държавни университети (субсидия) › Софийски университет „Св. Климент Охридски“ `ed-uni-sofia-university` | 3 | leaf | — |  |
+| 140.0 | 0.2% | Ред, сигурност и правосъдие › Затвори › Затвори — изолация на правонарушителите › Персонал `o-prisons.p1400-02-01.p1400-02-01-staff` | 4 | leaf | — |  |
+| 138.2 | 0.2% | Здравеопазване › Здравна каса (НЗОК) › Лекарства, медицински изделия и диетични храни › Генерични лекарства `h-nhif-med-generic` | 4 | leaf | — |  |
+| 132.6 | 0.2% | Пенсии и социална защита › Социални помощи и обезщетения › Помощи за отопление `s-benefits.p1500-03-01-heating-aid` | 3 | leaf | — |  |
+| 131.9 | 0.2% | Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › ДАНС (Държавна агенция „Национална сигурност“) `o-police.dans` | 3 | economic split only | — |  |
 
 ### ministries-2024 — Ministries 2024
 
@@ -406,27 +406,27 @@ Largest first: the top 40 of each "by purpose" dataset and the top 15 of the oth
 | 253.2 | 1.9% | Министерство на финансите › Събиране на данъци и мита (НАП, Митници) › Персонал `p1000-02-01-staff` | 3 | leaf | — |  |
 | 223.9 | 1.7% | Държавен фонд „Земеделие“ › Земеделие и селски райони (субсидии) › Държавни помощи, национални доплащания и САПАРД › Държавни помощи, преходна национална помощ и други плащания `p8400-01-04-state-aid-transitional-national-aid-and-other` | 4 | leaf | — |  |
 
-### ministries-2027 — Ministries 2027 (draft)
+### ministries-2027 — Ministries 2027
 
-110 open boxes, €14,395.0 m (100.0% of the total).
+619 open boxes, €14,481.5 m (100.0% of the total).
 
 | € m | Share | Path | Depth | Why open | State | First lead |
 | ---: | ---: | --- | ---: | --- | --- | --- |
-| 2,884.0 | 20.0% | Министерство на отбраната › Отбранителни способности `mod-defence-capabilities` | 2 | leaf | — |  |
-| 1,460.4 | 10.1% | Министерство на труда и социалната политика › Хора с увреждания `molsp-people-with-disabilities` | 2 | leaf | — |  |
-| 1,211.7 | 8.4% | Министерство на вътрешните работи › Борба с престъпността и обществен ред `moi-fighting-crime-and-keeping-public-order` | 2 | leaf | — |  |
-| 1,186.1 | 8.2% | Министерство на регионалното развитие и благоустройството › Пътища и техническа инфраструктура `mrdpw-roads-and-technical-infrastructure` | 2 | leaf | — |  |
-| 795.0 | 5.5% | Министерство на образованието и науката › Предучилищно и училищно образование `mes-pre-school-and-school-education` | 2 | leaf | — |  |
-| 590.3 | 4.1% | Министерство на здравеопазването › Диагностика и лечение `moh-diagnostics-and-treatment` | 2 | leaf | — |  |
-| 498.6 | 3.5% | Министерство на транспорта и съобщенията › Транспорт `motc-transport` | 2 | leaf | — |  |
-| 494.6 | 3.4% | Министерство на труда и социалната политика › Социално включване `molsp-social-inclusion` | 2 | leaf | — |  |
+| 1,158.6 | 8.0% | Министерство на вътрешните работи › Борба с престъпността и обществен ред › Персонал `p1300-01-01-staff` | 3 | leaf | — |  |
+| 1,029.9 | 7.1% | Министерство на отбраната › Отбранителни способности › Управление на инвестиционни проекти `p1200-01-09` | 3 | leaf | — |  |
+| 1,004.9 | 6.9% | Министерство на отбраната › Отбранителни способности › Подготовка и използване на въоръжените сили › Персонал `p1200-01-01-staff` | 4 | leaf | — |  |
+| 777.2 | 5.4% | Министерство на труда и социалната политика › Хора с увреждания › Механизъм лична помощ `p1500-04-01-personal-assistance-scheme` | 3 | leaf | — |  |
+| 655.5 | 4.5% | Министерство на труда и социалната политика › Хора с увреждания › Финансова подкрепа за хора с трайни увреждания `p1500-04-01-financial-support-for-people-with-permanent` | 3 | leaf | — |  |
+| 559.5 | 3.9% | Министерство на регионалното развитие и благоустройството › Пътища и техническа инфраструктура › Рехабилитация и изграждане на пътна инфраструктура › Текущ ремонт и поддръжка на републиканските пътища `p2100-02-01-maintenance-of-national-roads` | 4 | leaf | — |  |
 | 422.4 | 2.9% | Съдебна власт › Правораздаване (съдилища) `judiciary-administration-of-justice-courts` | 2 | leaf | — |  |
-| 352.0 | 2.4% | Министерство на вътрешните работи › Пожарна безопасност и защита при бедствия `moi-fire-safety-and-civil-protection` | 2 | leaf | — |  |
-| 339.7 | 2.4% | Министерство на вътрешните работи › Охрана на границите и миграция `moi-border-protection-and-migration` | 2 | leaf | — |  |
-| 314.5 | 2.2% | Министерство на финансите › Събиране на данъци и мита (НАП, Митници) `mof-collecting-taxes-and-customs-duties` | 2 | leaf | — |  |
-| 288.1 | 2.0% | Министерство на труда и социалната политика › Социално подпомагане и равнопоставеност `molsp-social-assistance-and-gender-equality` | 2 | leaf | — |  |
-| 267.3 | 1.9% | Съдебна власт › Спазване на законността (прокуратура) `judiciary-upholding-the-law-prosecution` | 2 | leaf | — |  |
-| 257.9 | 1.8% | Държавен фонд „Земеделие“ › Земеделие и селски райони (субсидии) `state-fund-agriculture-agriculture-and-rural-areas-subsidies` | 2 | leaf | — |  |
+| 341.4 | 2.4% | Министерство на образованието и науката › Предучилищно и училищно образование › Училищно образование › Персонал `p1700-01-03-staff` | 4 | leaf | — |  |
+| 339.7 | 2.3% | Министерство на вътрешните работи › Охрана на границите и миграция `moi-border-protection-and-migration` | 2 | economic split only | — |  |
+| 338.6 | 2.3% | Министерство на вътрешните работи › Пожарна безопасност и защита при бедствия › Персонал `p1300-03-01-staff` | 3 | leaf | — |  |
+| 322.4 | 2.2% | Министерство на регионалното развитие и благоустройството › Пътища и техническа инфраструктура › Рехабилитация и изграждане на пътна инфраструктура › Изграждане и основен ремонт на републиканските пътища `p2100-02-01-construction-and-major-repair-of-national-roads` | 4 | leaf | — |  |
+| 267.3 | 1.8% | Съдебна власт › Спазване на законността (прокуратура) `judiciary-upholding-the-law-prosecution` | 2 | leaf | — |  |
+| 257.5 | 1.8% | Министерство на финансите › Събиране на данъци и мита (НАП, Митници) › Персонал `p1000-02-01-staff` | 3 | leaf | — |  |
+| 238.2 | 1.6% | Министерство на отбраната › Отбранителни способности › Административно осигуряване, инфраструктура и управление на риска › Издръжка `p1200-01-08-running` | 4 | leaf | — |  |
+| 222.3 | 1.5% | Държавен фонд „Земеделие“ › Земеделие и селски райони (субсидии) › Държавни помощи, национални доплащания и САПАРД › Държавни помощи, преходна национална помощ и други плащания `p8400-01-04-state-aid-transitional-national-aid-and-other` | 4 | leaf | — |  |
 
 ### municipalities-2024 — Municipalities 2024
 
@@ -494,26 +494,26 @@ Largest first: the top 40 of each "by purpose" dataset and the top 15 of the oth
 | 37.1 | 0.8% | Столична община (София) › Делегирани от държавата дейности › Здравеопазване (детски ясли, здравни кабинети и др.) `sofiya-grad-stolichna-obshtina-delegated-health` | 3 | leaf | — |  |
 | 36.4 | 0.7% | Област Велико Търново › Община Велико Търново › Делегирани от държавата дейности › Образование (детски градини и училища) `veliko-tarnovo-veliko-tarnovo-delegated-education` | 4 | leaf | — |  |
 
-### municipalities-2027 — Municipalities 2027 (draft)
+### municipalities-2027 — Municipalities 2027
 
-2631 open boxes, €5,162.1 m (100.0% of the total).
+2896 open boxes, €5,272.1 m (100.0% of the total).
 
 | € m | Share | Path | Depth | Why open | State | First lead |
 | ---: | ---: | --- | ---: | --- | --- | --- |
-| 573.3 | 11.1% | Столична община (София) › Делегирани от държавата дейности › Образование (детски градини и училища) `sofiya-grad-stolichna-obshtina-delegated-education` | 3 | leaf | — |  |
+| 573.3 | 10.9% | Столична община (София) › Делегирани от държавата дейности › Образование (детски градини и училища) `sofiya-grad-stolichna-obshtina-delegated-education` | 3 | leaf | — |  |
 | 161.2 | 3.1% | Област Пловдив › Община Пловдив › Делегирани от държавата дейности › Образование (детски градини и училища) `plovdiv-plovdiv-delegated-education` | 4 | leaf | — |  |
 | 151.2 | 2.9% | Област Варна › Община Варна › Делегирани от държавата дейности › Образование (детски градини и училища) `varna-varna-delegated-education` | 4 | leaf | — |  |
 | 120.9 | 2.3% | Област Бургас › Община Бургас › Делегирани от държавата дейности › Образование (детски градини и училища) `burgas-burgas-delegated-education` | 4 | leaf | — |  |
 | 65.9 | 1.3% | Област Стара Загора › Община Стара Загора › Делегирани от държавата дейности › Образование (детски градини и училища) `stara-zagora-stara-zagora-delegated-education` | 4 | leaf | — |  |
 | 63.6 | 1.2% | Столична община (София) › Делегирани от държавата дейности › Социални услуги `sofiya-grad-stolichna-obshtina-delegated-social` | 3 | leaf | — |  |
 | 56.4 | 1.1% | Област Русе › Община Русе › Делегирани от държавата дейности › Образование (детски градини и училища) `ruse-ruse-delegated-education` | 4 | leaf | — |  |
-| 54.4 | 1.1% | Област Сливен › Община Сливен › Делегирани от държавата дейности › Образование (детски градини и училища) `sliven-sliven-delegated-education` | 4 | leaf | — |  |
+| 54.4 | 1.0% | Област Сливен › Община Сливен › Делегирани от държавата дейности › Образование (детски градини и училища) `sliven-sliven-delegated-education` | 4 | leaf | — |  |
 | 51.9 | 1.0% | Област Плевен › Община Плевен › Делегирани от държавата дейности › Образование (детски градини и училища) `pleven-pleven-delegated-education` | 4 | leaf | — |  |
 | 48.6 | 0.9% | Столична община (София) › Делегирани от държавата дейности › Общинска администрация › Служители в общинската администрация `sofiya-grad-stolichna-obshtina-delegated-admin-staff` | 4 | leaf | — |  |
 | 45.7 | 0.9% | Област Пазарджик › Община Пазарджик › Делегирани от държавата дейности › Образование (детски градини и училища) `pazardzhik-pazardzhik-delegated-education` | 4 | leaf | — |  |
 | 41.3 | 0.8% | Област Шумен › Община Шумен › Делегирани от държавата дейности › Образование (детски градини и училища) `shumen-shumen-delegated-education` | 4 | leaf | — |  |
-| 39.4 | 0.8% | Област Хасково › Община Хасково › Делегирани от държавата дейности › Образование (детски градини и училища) `haskovo-haskovo-delegated-education` | 4 | leaf | — |  |
-| 39.0 | 0.8% | Столична община (София) › Делегирани от държавата дейности › Здравеопазване (детски ясли, здравни кабинети и др.) `sofiya-grad-stolichna-obshtina-delegated-health` | 3 | leaf | — |  |
+| 39.4 | 0.7% | Област Хасково › Община Хасково › Делегирани от държавата дейности › Образование (детски градини и училища) `haskovo-haskovo-delegated-education` | 4 | leaf | — |  |
+| 39.0 | 0.7% | Столична община (София) › Делегирани от държавата дейности › Здравеопазване (детски ясли, здравни кабинети и др.) `sofiya-grad-stolichna-obshtina-delegated-health` | 3 | leaf | — |  |
 | 38.7 | 0.7% | Област Велико Търново › Община Велико Търново › Делегирани от държавата дейности › Образование (детски градини и училища) `veliko-tarnovo-veliko-tarnovo-delegated-education` | 4 | leaf | — |  |
 
 ### cities-2024 — Big cities 2024
@@ -586,7 +586,7 @@ Largest first: the top 40 of each "by purpose" dataset and the top 15 of the oth
 
 No stale entries.
 
-Open boxes of €250 m or more with no ledger entry (106):
+Open boxes of €250 m or more with no ledger entry (103):
 
 - **report-2024**
   - €1,741.1 m Ред, сигурност и правосъдие › Полиция, вътрешен ред и сигурност › Държавен бюджет (министерства и ведомства) `o-police.state` (economic split only)
@@ -651,22 +651,19 @@ Open boxes of €250 m or more with no ledger entry (106):
   - €268.7 m Съдебна власт › Спазване на законността (прокуратура) `judiciary-upholding-the-law-prosecution` (leaf)
   - €253.2 m Министерство на финансите › Събиране на данъци и мита (НАП, Митници) › Персонал `p1000-02-01-staff` (leaf)
 - **ministries-2027**
-  - €2,884.0 m Министерство на отбраната › Отбранителни способности `mod-defence-capabilities` (leaf)
-  - €1,460.4 m Министерство на труда и социалната политика › Хора с увреждания `molsp-people-with-disabilities` (leaf)
-  - €1,211.7 m Министерство на вътрешните работи › Борба с престъпността и обществен ред `moi-fighting-crime-and-keeping-public-order` (leaf)
-  - €1,186.1 m Министерство на регионалното развитие и благоустройството › Пътища и техническа инфраструктура `mrdpw-roads-and-technical-infrastructure` (leaf)
-  - €795.0 m Министерство на образованието и науката › Предучилищно и училищно образование `mes-pre-school-and-school-education` (leaf)
-  - €590.3 m Министерство на здравеопазването › Диагностика и лечение `moh-diagnostics-and-treatment` (leaf)
-  - €498.6 m Министерство на транспорта и съобщенията › Транспорт `motc-transport` (leaf)
-  - €494.6 m Министерство на труда и социалната политика › Социално включване `molsp-social-inclusion` (leaf)
+  - €1,158.6 m Министерство на вътрешните работи › Борба с престъпността и обществен ред › Персонал `p1300-01-01-staff` (leaf)
+  - €1,029.9 m Министерство на отбраната › Отбранителни способности › Управление на инвестиционни проекти `p1200-01-09` (leaf)
+  - €1,004.9 m Министерство на отбраната › Отбранителни способности › Подготовка и използване на въоръжените сили › Персонал `p1200-01-01-staff` (leaf)
+  - €777.2 m Министерство на труда и социалната политика › Хора с увреждания › Механизъм лична помощ `p1500-04-01-personal-assistance-scheme` (leaf)
+  - €655.5 m Министерство на труда и социалната политика › Хора с увреждания › Финансова подкрепа за хора с трайни увреждания `p1500-04-01-financial-support-for-people-with-permanent` (leaf)
+  - €559.5 m Министерство на регионалното развитие и благоустройството › Пътища и техническа инфраструктура › Рехабилитация и изграждане на пътна инфраструктура › Текущ ремонт и поддръжка на републиканските пътища `p2100-02-01-maintenance-of-national-roads` (leaf)
   - €422.4 m Съдебна власт › Правораздаване (съдилища) `judiciary-administration-of-justice-courts` (leaf)
-  - €352.0 m Министерство на вътрешните работи › Пожарна безопасност и защита при бедствия `moi-fire-safety-and-civil-protection` (leaf)
-  - €339.7 m Министерство на вътрешните работи › Охрана на границите и миграция `moi-border-protection-and-migration` (leaf)
-  - €314.5 m Министерство на финансите › Събиране на данъци и мита (НАП, Митници) `mof-collecting-taxes-and-customs-duties` (leaf)
-  - €288.1 m Министерство на труда и социалната политика › Социално подпомагане и равнопоставеност `molsp-social-assistance-and-gender-equality` (leaf)
+  - €341.4 m Министерство на образованието и науката › Предучилищно и училищно образование › Училищно образование › Персонал `p1700-01-03-staff` (leaf)
+  - €339.7 m Министерство на вътрешните работи › Охрана на границите и миграция `moi-border-protection-and-migration` (economic split only)
+  - €338.6 m Министерство на вътрешните работи › Пожарна безопасност и защита при бедствия › Персонал `p1300-03-01-staff` (leaf)
+  - €322.4 m Министерство на регионалното развитие и благоустройството › Пътища и техническа инфраструктура › Рехабилитация и изграждане на пътна инфраструктура › Изграждане и основен ремонт на републиканските пътища `p2100-02-01-construction-and-major-repair-of-national-roads` (leaf)
   - €267.3 m Съдебна власт › Спазване на законността (прокуратура) `judiciary-upholding-the-law-prosecution` (leaf)
-  - €257.9 m Държавен фонд „Земеделие“ › Земеделие и селски райони (субсидии) `state-fund-agriculture-agriculture-and-rural-areas-subsidies` (leaf)
-  - €253.4 m Министерство на културата › Съвременно изкуство (театри, опери, оркестри) `moc-contemporary-arts-theatres-operas-orchestras` (leaf)
+  - €257.5 m Министерство на финансите › Събиране на данъци и мита (НАП, Митници) › Персонал `p1000-02-01-staff` (leaf)
 - **municipalities-2024**
   - €431.3 m Столична община (София) › Делегирани от държавата дейности › Образование (детски градини и училища) `sofiya-grad-stolichna-obshtina-delegated-education` (leaf)
 - **municipalities-2025**

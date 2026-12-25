@@ -1,9 +1,9 @@
 {
   "source": {
-    "bg": "Проект на Закон за държавния бюджет на Република България за 2027 г. (6.11.2026), чл. 1, ал. 2, ред 1.3 „Лихви“",
-    "en": "Draft State Budget Act 2027 (6.11.2026), art. 1(2), line 1.3 “Interest”"
+    "bg": "Закон за държавния бюджет на Република България за 2027 г. (ДВ, бр. 115/2026), чл. 1, ал. 2, ред 1.3 „Лихви“",
+    "en": "State Budget Act 2027 (State Gazette 115/2026), art. 1(2), line 1.3 “Interest”"
   },
-  "url": "https://www.minfin.bg/upload/65607/PZDBRB-2027.pdf",
+  "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248496",
   "basis": "mapped",
   "rest": {
     "name": {

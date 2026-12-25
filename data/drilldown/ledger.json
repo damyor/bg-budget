@@ -5,17 +5,18 @@
     "datasets": [
       "budget-2024",
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "no-source",
     "note": {
       "bg": "Бюджетът на ДОО планира пенсиите само по фондове. Разбивка по видове пенсии (за осигурителен стаж и възраст, за инвалидност …) НОИ публикува само за изпълнението — вж. отчетите за 2024 и 2025 г.",
       "en": "The social security budget plans pensions by fund only. The NSSI publishes the split by kind of pension (old-age, disability …) for actual spending only: see the 2024 and 2025 reports."
     },
-    "checked": "2026-11-14",
+    "checked": "2026-12-25",
     "leads": [
       {
-        "source": "Future ДОО budget bills and memoranda (2027: not in Parliament on 14.11.2026): check whether they add planned pensions by kind",
+        "source": "Future ДОО budget bills and memoranda: check whether they add planned pensions by kind",
         "basis": "exact",
         "access": "script"
       }
@@ -32,6 +33,10 @@
       {
         "date": "2026-11-14",
         "what": "noi.bg (answers scripts, 14.11.2026): the page „Бюджет на фондовете администрирани от НОИ“ is empty. The statistical report on the execution of the consolidated ДОО budget (Statisticheski-otchet_2025.xls, Statisticheski_otchet_2024.xls) gives an amended plan by ЕБК paragraph (§41-11 labour pensions, §41-12 Art. 69, §41-21 state-budget pensions …): the amended plan of the year reported, not the act, and by fund rather than kind. The yearbook „Пенсии“ (table 6.3) splits by kind of pension for actual spending only: used for the 2024 and 2025 reports (data/sources/pensions)."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Social Security Budget Act 2027 (ДВ 115/2026) and its memorandum (РМС № 870/16.11.2026): pensions by fund only, no kinds."
       }
     ]
   },
@@ -41,17 +46,18 @@
     "datasets": [
       "budget-2024",
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "no-source",
     "note": {
       "bg": "Бюджетът на ДОО планира пенсиите само по фондове. Разбивка по видове пенсии НОИ публикува само за изпълнението — вж. отчетите за 2024 и 2025 г.",
       "en": "The social security budget plans pensions by fund only. The NSSI publishes the split by kind of pension for actual spending only: see the 2024 and 2025 reports."
     },
-    "checked": "2026-11-14",
+    "checked": "2026-12-25",
     "leads": [
       {
-        "source": "Future ДОО budget bills and memoranda (2027: not in Parliament on 14.11.2026): check whether they add planned pensions by kind",
+        "source": "Future ДОО budget bills and memoranda: check whether they add planned pensions by kind",
         "basis": "exact",
         "access": "script"
       }
@@ -68,6 +74,10 @@
       {
         "date": "2026-11-14",
         "what": "noi.bg (answers scripts, 14.11.2026): the page „Бюджет на фондовете администрирани от НОИ“ is empty. The statistical report on the execution of the consolidated ДОО budget (Statisticheski-otchet_2025.xls, Statisticheski_otchet_2024.xls) gives an amended plan by ЕБК paragraph (§41-11 labour pensions, §41-12 Art. 69, §41-21 state-budget pensions …): the amended plan of the year reported, not the act, and by fund rather than kind. The yearbook „Пенсии“ (table 6.3) splits by kind of pension for actual spending only: used for the 2024 and 2025 reports (data/sources/pensions)."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Social Security Budget Act 2027 (ДВ 115/2026) and its memorandum (РМС № 870/16.11.2026): pensions by fund only, no kinds."
       }
     ]
   },
@@ -77,17 +87,18 @@
     "datasets": [
       "budget-2024",
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "no-source",
     "note": {
       "bg": "Бюджетът на ДОО планира пенсиите само по фондове. Разбивка по видове (социални пенсии за инвалидност и за старост, за военна инвалидност …) НОИ публикува само за изпълнението — вж. отчетите за 2024 и 2025 г.",
       "en": "The social security budget plans pensions by fund only. The NSSI publishes the split by kind (social disability and old-age pensions, military disability …) for actual spending only: see the 2024 and 2025 reports."
     },
-    "checked": "2026-11-14",
+    "checked": "2026-12-25",
     "leads": [
       {
-        "source": "Future ДОО budget bills and memoranda (2027: not in Parliament on 14.11.2026): check whether they add planned pensions by kind",
+        "source": "Future ДОО budget bills and memoranda: check whether they add planned pensions by kind",
         "basis": "exact",
         "access": "script"
       }
@@ -104,6 +115,10 @@
       {
         "date": "2026-11-14",
         "what": "noi.bg (answers scripts, 14.11.2026): the page „Бюджет на фондовете администрирани от НОИ“ is empty. The statistical report on the execution of the consolidated ДОО budget (Statisticheski-otchet_2025.xls, Statisticheski_otchet_2024.xls) gives an amended plan by ЕБК paragraph (§41-11 labour pensions, §41-12 Art. 69, §41-21 state-budget pensions …): the amended plan of the year reported, not the act, and by fund rather than kind. The yearbook „Пенсии“ (table 6.3) splits by kind of pension for actual spending only: used for the 2024 and 2025 reports (data/sources/pensions)."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Social Security Budget Act 2027 (ДВ 115/2026) and its memorandum (РМС № 870/16.11.2026): pensions by fund only, no kinds."
       }
     ]
   },
@@ -171,6 +186,10 @@
       {
         "date": "2026-11-14",
         "what": "Budget 2024: the decree on the 2024 programme budgets, ПМС № 13/29.01.2024 (strategy.bg/download/1288961, annex 1; data/sources/budget-2024/state-budget-2024-programmes.csv), gives the same items as 2025; grafted the labour ministry's benefits item by item (ЕБК 511–519) — €847.7 m; the sub-function's remainder €1,298.3 m → €450.6 m. Their staff (€73.2 m) and personal assistance (€405.8 m) went to social services."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the labour ministry's benefits item by item, as in 2026 — €1,345.2 m; €86.0 m of the sub-function is left (€842.4 m in 2026)."
       }
     ]
   },
@@ -190,6 +209,12 @@
         "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the labour ministry's running and capital costs of its benefit programmes (≈ €7 m), living standards and demography (€0.7 m)",
         "basis": "mapped",
         "access": "script"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — labour ministry: employment €220.9 m, social assistance €114.3 m, people with disabilities €76.0 m, social inclusion €51.2 m. Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script"
       }
     ],
     "tried": [
@@ -200,6 +225,10 @@
       {
         "date": "2026-11-14",
         "what": "Budget 2024: grafted the labour ministry's areas „Пазар на труда и заетост“ and „Трудови отношения“ (€95.6 m of €831.6 m); personal assistance and the benefit programmes' staff are inside mixed areas in 2024."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted personal assistance (€777.2 m), the staff of the benefit programmes and the labour ministry's employment areas — €1,744.7 m of €2,461.7 m with the social insurance institute's own costs."
       }
     ]
   },
@@ -209,7 +238,8 @@
     "datasets": [
       "budget-2024",
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "note": {
@@ -426,7 +456,7 @@
         "covers": "Education programme 2021–2027, Recovery Plan education investments"
       },
       {
-        "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the interior ministry's academy (inside 1300.04.03), sport for pupils and students (2500.01.01); in the 2027 draft the education ministry's „Висше образование и наука“ (mixed with science)",
+        "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the interior ministry's academy (inside 1300.04.03), sport for pupils and students (2500.01.01)",
         "basis": "mapped",
         "access": "script"
       }
@@ -584,6 +614,33 @@
   },
   {
     "family": "functions",
+    "node": "g-amendments",
+    "datasets": [
+      "budget-2027"
+    ],
+    "state": "todo",
+    "note": {
+      "bg": "Министерството на финансите е публикувало разпределението на разходите по функции само за законопроекта. Очаква се прогноза, съобразена с приетия закон; тогава тези пари ще отидат по областите си.",
+      "en": "The Ministry of Finance has published the split of spending by function only for the bill. A forecast aligned with the adopted act is expected; this money will then go to its areas."
+    },
+    "checked": "2026-12-25",
+    "leads": [
+      {
+        "source": "Updated medium-term budget forecast 2027–2029 aligned with the adopted act (in 2026: РМС № 597, a week after the law), Table III-1 — strategy.bg РМС listing; then scripts/extract/kfp_forecast.py replaces the bill’s table and the amendments are dropped",
+        "basis": "exact",
+        "access": "script",
+        "covers": "the whole box"
+      }
+    ],
+    "tried": [
+      {
+        "date": "2026-12-25",
+        "what": "strategy.bg listing up to ПМС № 378 and РМС № 1002 of 23.12.2026: neither the aligned forecast nor the decree on implementing the 2027 budget is published. The amounts are the act minus the bill (data/sources/budget-2027/parliament-amendments-2027.csv); neither text gives their function."
+      }
+    ]
+  },
+  {
+    "family": "functions",
     "node": "c-culture-other",
     "state": "todo",
     "leads": [
@@ -612,75 +669,22 @@
   },
   {
     "family": "functions",
-    "node": "s-pensions",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "note": {
-      "bg": "В проектобюджета за 2027 г. (6.11.2026) това е една сума. Разбивката по видове ще дойде със законопроекта за бюджета на ДОО за 2027 г. и програмните бюджети, когато бъдат внесени в Народното събрание.",
-      "en": "In the 2027 draft budget (6 Nov 2026) this is a single amount. The split by type will come with the 2027 social security budget bill and the programme budgets once they are submitted to Parliament."
-    },
-    "leads": [
-      {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP)",
-        "basis": "exact",
-        "access": "script",
-        "covers": "the same detail as Budget 2026"
-      }
-    ],
-    "checked": "2026-11-14",
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Draft State Budget Act 2027 and the updated medium-term budget forecast 2027–2029 (minfin.bg/bg/legislation7/632, 6.11.2026, browser only): this box is one amount there; no programme budgets, НЗОК or ДОО tables are published yet; the bills are not in Parliament (parliament.bg checked 14.11.2026)"
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "s-benefits",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "note": {
-      "bg": "В проектобюджета за 2027 г. (6.11.2026) това е една сума. Разбивката по видове ще дойде със законопроекта за бюджета на ДОО за 2027 г. и програмните бюджети, когато бъдат внесени в Народното събрание.",
-      "en": "In the 2027 draft budget (6 Nov 2026) this is a single amount. The split by type will come with the 2027 social security budget bill and the programme budgets once they are submitted to Parliament."
-    },
-    "leads": [
-      {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP)",
-        "basis": "exact",
-        "access": "script",
-        "covers": "the same detail as Budget 2026"
-      }
-    ],
-    "checked": "2026-11-14",
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Draft State Budget Act 2027 and the updated medium-term budget forecast 2027–2029 (minfin.bg/bg/legislation7/632, 6.11.2026, browser only): this box is one amount there; no programme budgets, НЗОК or ДОО tables are published yet; the bills are not in Parliament (parliament.bg checked 14.11.2026)"
-      }
-    ]
-  },
-  {
-    "family": "functions",
     "node": "e-other.rest",
     "datasets": [
       "budget-2027"
     ],
     "state": "todo",
     "note": {
-      "bg": "Проектобюджетът за 2027 г. предвижда тук 1 320,9 млн. €, а по отчета за 2025 г. цялата подфункция е 410,5 млн. €. Прогнозата 2027–2029 не казва какво стои зад тази сума; повече подробности може да дадат програмните бюджети на министерствата.",
-      "en": "The 2027 draft budget puts €1,320.9 m here, while in the 2025 actual the whole sub-function was €410.5 m. The forecast 2027–2029 does not say what is behind the amount; the ministries' programme budgets may say more."
+      "bg": "За 2027 г. тук са планирани 1 320,9 млн. €, а по отчета за 2025 г. цялата подфункция е 410,5 млн. €. Програмните бюджети на министерствата обясняват само 45,4 млн. € от тях (програми на Министерството на икономиката), а още 8,7 млн. € са за държавните язовири. За останалите 1 266,9 млн. € няма публикувана разбивка. Министерството на иновациите и дигиталната трансформация предвижда да изразходва още 740,4 млн. € по европейски и други сметки, но не е посочено дали те се отчитат тук.",
+      "en": "The 2027 plan here is €1,320.9 m, while in the 2025 actual the whole sub-function was €410.5 m. The ministries’ programme budgets explain only €45.4 m of it (programmes of the Ministry of Economy), and another €8.7 m is for the state dams. No breakdown of the remaining €1,266.9 m is published. The Ministry of Innovation and Digital Transformation plans to spend a further €740.4 m through EU and other accounts, but it is not stated whether they are counted here."
     },
     "leads": [
       {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP)",
-        "basis": "exact",
+        "source": "The innovation ministry’s programme budget 2027, summary table and programmes 7400.01.01 (€220.3 m) and 7400.01.02 „Конкурентоспособност“ (€520.1 m): spending „По други бюджети и сметки за средства от ЕС“ (EU programmes and the Recovery Plan), €740.4 m, of which €725.8 m administered; the economy ministry adds €8.9 m. Compare with the National Fund’s account (annex 7 of the forecast) and the 2025 actual by programme before using as parts — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
         "access": "script",
-        "covers": "the same detail as Budget 2026"
+        "covers": "up to 58% of the remainder in 2027"
       },
       {
         "source": "The National Fund's EU account and the Recovery Plan: the box's plan falls from €2,118.6 m (2026) to €1,320.9 m, €749.9 m and €631.3 m (2027–2029, Table III-1 of the forecast 2027–2029) as the account falls from €6,458.2 m to €2,823.1 m, €3,079.2 m and €2,453.7 m (annex 7) and the Recovery Plan ends (payments up to €3,960 m in 2026); in the 2025 actual 55% of the box was EU funds (€226.2 m). The RRP investments list (public/data/lists/rrp-investments.json) and the EU programme tables, mapped to ЕБК activities 888 „Структурни реформи“ and 897 (EU programmes in this group), are the next place to look — to verify",
@@ -694,7 +698,7 @@
         "access": "script"
       }
     ],
-    "checked": "2026-11-14",
+    "checked": "2026-12-25",
     "tried": [
       {
         "date": "2026-11-14",
@@ -707,68 +711,10 @@
       {
         "date": "2026-11-14",
         "what": "Annex 8 of the forecast 2027–2029 (PDF p. 199): ДП „Управление и стопанисване на язовири“, column 2.1 „Разходи“ 8 672,2 thousand EUR, is now a part (e-other.dpusya); the box (€1,320.9 m) is no longer a leaf and this entry moved from e-other to its remainder e-other.rest (€1,312.2 m)."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "defence",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "note": {
-      "bg": "В проектобюджета за 2027 г. (6.11.2026) това е една сума. Повече подробности ще има, когато законопроектът бъде внесен в Народното събрание с програмните бюджети на министерствата.",
-      "en": "In the 2027 draft budget (6 Nov 2026) this is a single amount. More detail will come when the bill reaches Parliament with the ministries’ programme budgets."
-    },
-    "leads": [
-      {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP)",
-        "basis": "exact",
-        "access": "script",
-        "covers": "the same detail as Budget 2026"
-      }
-    ],
-    "checked": "2026-11-14",
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Draft State Budget Act 2027 and the updated medium-term budget forecast 2027–2029 (minfin.bg/bg/legislation7/632, 6.11.2026, browser only): this box is one amount there; no programme budgets, НЗОК or ДОО tables are published yet; the bills are not in Parliament (parliament.bg checked 14.11.2026)"
       },
       {
-        "date": "2026-11-14",
-        "what": "\"Ministries 2027\" (draft) gives the defence ministry's two areas only; in 2026 both are mixed (military medicine, education and recreation, military police and intelligence), so nothing is grafted until the 2027 programme budgets."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "c-housing",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "note": {
-      "bg": "В проектобюджета за 2027 г. (6.11.2026) това е една сума. Повече подробности ще има, когато законопроектът бъде внесен в Народното събрание с програмните бюджети на министерствата.",
-      "en": "In the 2027 draft budget (6 Nov 2026) this is a single amount. More detail will come when the bill reaches Parliament with the ministries’ programme budgets."
-    },
-    "leads": [
-      {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP)",
-        "basis": "exact",
-        "access": "script",
-        "covers": "the same detail as Budget 2026"
-      }
-    ],
-    "checked": "2026-11-14",
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Draft State Budget Act 2027 and the updated medium-term budget forecast 2027–2029 (minfin.bg/bg/legislation7/632, 6.11.2026, browser only): this box is one amount there; no programme budgets, НЗОК or ДОО tables are published yet; the bills are not in Parliament (parliament.bg checked 14.11.2026)"
-      },
-      {
-        "date": "2026-11-14",
-        "what": "\"Ministries 2027\" (draft): the regional ministry's areas are mixed in 2026 (roads, water, landslides, construction control, housing), so nothing is grafted until the 2027 programme budgets."
+        "date": "2026-12-25",
+        "what": "The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the economy ministry's programmes 2000.01.01–.07 (€45.4 m); left out investment promotion (2000.01.08, €12.0 m) and the innovation ministry's area 7400.01 (€17.3 m), as in 2026. Nothing in the ministries' own budgets explains the rest."
       }
     ]
   },
@@ -1292,65 +1238,6 @@
   },
   {
     "family": "functions",
-    "node": "h-nhif",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "note": {
-      "bg": "Сумата е таванът на разходите на НЗОК за 2027 г. в средносрочната прогноза. Разбивката по дейности (болнична помощ, лекарства, общопрактикуващи лекари …) ще дойде със законопроекта за бюджета на НЗОК за 2027 г.: Надзорният съвет на НЗОК го прие на 10.11.2026 г., но текстът му още не е публикуван.",
-      "en": "The amount is the NHIF’s 2027 spending ceiling in the medium-term forecast. The split by activity (hospital care, medicines, GPs …) will come with the NHIF’s 2027 budget bill: the NHIF board adopted it on 10 Nov 2026, but its text is not published yet."
-    },
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "Закон за бюджета на НЗОК за 2027 г. — the bill and its memorandum once in Parliament (parliament.bg bill ZIP); art. 1 tables as used for Budget 2026 (budget-2026/nhif-2026-tables.csv)",
-        "basis": "exact",
-        "access": "script",
-        "covers": "the whole box, as in Budget 2026"
-      },
-      {
-        "source": "NHIF news 10.11.2026: the board adopted the draft (≈€5.68 bn, +8.1%); no text attached",
-        "url": "https://www.nhif.bg/bg/news/1106",
-        "basis": "exact",
-        "access": "script"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "nhif.bg news 1106 and the minfin.bg draft package (legislation7/632): no text of the NHIF bill; Annex 4 of the forecast gives only the total"
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "s-svc-rest",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP) — the ДОО bill (NOI administration) and the Ministry of Labour and Social Policy programmes (employment programmes, social services)",
-        "basis": "exact",
-        "access": "script"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Draft State Budget Act 2027 and the updated medium-term budget forecast 2027–2029 (minfin.bg/bg/legislation7/632, 6.11.2026, browser only): this box is one amount there; no programme budgets, НЗОК or ДОО tables are published yet; the bills are not in Parliament (parliament.bg checked 14.11.2026)"
-      },
-      {
-        "date": "2026-11-14",
-        "what": "Grafted from \"Ministries 2027\" (areas only) the labour ministry's areas „Пазар на труда и заетост“ and „Трудови отношения“ (€104.8 m); its other areas mix benefits and services in 2026 and wait for the 2027 programme budgets."
-      }
-    ]
-  },
-  {
-    "family": "functions",
     "node": "s-pen-accident",
     "state": "final",
     "checked": "2026-11-14",
@@ -1689,6 +1576,12 @@
         "source": "The rest (€29.5 m): EU-funded energy projects and other bodies — to verify",
         "basis": "mapped",
         "access": "unknown"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — energy ministry €30.4 m. Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script"
       }
     ],
     "tried": [
@@ -1702,7 +1595,11 @@
       },
       {
         "date": "2026-11-14",
-        "what": "Grafted the Ministry of Energy's area „Енергетика“ from \"Ministries 2027\" (draft, €36.8 m) at area level; its programmes come with the 2027 programme budgets."
+        "what": "Grafted the Ministry of Energy's area „Енергетика“ from \"Ministries 2027\" (draft, €36.8 m) at area level."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): the area „Енергетика“ now has its programmes (radioactive-waste and decommissioning funds …); the remainder does not change."
       }
     ]
   },
@@ -2186,7 +2083,8 @@
     "node": "e-transport.rest",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "note": {
@@ -2217,51 +2115,23 @@
         "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the transport ministry's area „Администрация, медицинска и психологическа експертиза“ (€17.7 m in 2026: central administration and the medical assessment of transport staff — mixed)",
         "basis": "mapped",
         "access": "script"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — transport ministry €1,261.5 m (transport infrastructure €881.6 m, transport management and safety €329.1 m, communications €46.5 m), roads €18.8 m. Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script",
+        "covers": "up to 80% of the remainder in 2027"
       }
     ],
     "tried": [
       {
         "date": "2026-11-14",
         "what": "Mapped by ЕБК activity and grafted from \"Ministries 2026\" / \"Ministries 2025\": the regional ministry's national-roads programme 2100.02.01 (€962.6 m in 2026), the transport ministry's areas „Транспорт“ (2300.01) and „Съобщения и цифрова свързаност“ (2300.02), and the Communications Regulation Commission (ЕБК 838) — €1,529.0 m of €3,449.4 m in 2026, €1,558.5 m of €2,921.5 m in 2025. In the 2025 actual the state-budget column of this sub-function was €1,914.0 m; the same mapping on the 2025 actuals (areas) and plan (split programmes) gives €1,708.5 m."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "e-transport.rest",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "note": {
-      "bg": "Проектобюджетът за 2027 г. дава само политиките на министерствата: тук са тези на транспортното министерство; пътищата (програма на регионалното министерство) ще се видят с програмните бюджети за 2027 г.",
-      "en": "The 2027 draft gives only the ministries’ policy areas: the transport ministry’s are shown; the national roads (a programme of the regional ministry) will show with the 2027 programme budgets."
-    },
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
       },
       {
-        "source": "2027 bills in Parliament — State Budget (with the ministries’ programme budgets), НЗОК and ДОО — and their memoranda; not yet submitted on 14.11.2026 (parliament.bg bill ZIP)",
-        "basis": "exact",
-        "access": "script",
-        "covers": "the same detail as Budget 2026"
-      },
-      {
-        "source": "MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects (\"Lists\" › \"EU funds\"), with a programme → sub-function mapping",
-        "basis": "mapped",
-        "access": "script",
-        "note": "paid amounts are cumulative per programme; yearly figures by difference of year ends",
-        "covers": "Transport Connectivity programme, Recovery Plan transport investments"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Grafted from \"Ministries 2027\" (draft, areas only) the areas that in 2026 go wholly to this box: the transport ministry's „Транспорт“ and „Съобщения и цифрова свързаност“ and the Communications Regulation Commission (€571.8 m). The regional ministry's area „Пътища и техническа инфраструктура“ (€1,186.1 m) mixes roads with water, landslides and construction control in 2026, so it waits for the programme budgets."
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the national roads (2100.02.01, €1,098.9 m) and the transport ministry's programmes — €1,722.5 m of €3,242.4 m with the Communications Regulation Commission."
       }
     ]
   },
@@ -2270,7 +2140,8 @@
     "node": "o-police.rest",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "note": {
@@ -2295,107 +2166,22 @@
         "basis": "exact",
         "access": "script",
         "covers": "municipal police and guards (ЕБК 239)"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — interior ministry €46.0 m (information systems €37.9 m, fire safety €8.0 m). Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script"
       }
     ],
     "tried": [
       {
         "date": "2026-11-14",
         "what": "Mapped by ЕБК activity and grafted: the interior ministry's areas „Борба с престъпността и обществен ред“, „Охрана на границите и миграция“, „Пожарна безопасност и защита при бедствия“ (fire service, ЕБК 224) and its programme 1300.04.01, ДАНС, НСО, ДА „Разузнаване“ and ДА „Технически операции“ — €2,344.8 m of €2,750.3 m in 2026, €2,357.6 m of €2,750.4 m in 2025. The ministry's hospital (1300.04.02) went to health. Cross-check: on the 2025 actuals the same mapping gives €2,351.7 m against a state-budget column of €2,402.2 m; adding the Information Security Commission or the military services would exceed it."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "o-police.rest",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
       },
       {
-        "source": "MoF EU programme tables (data.egov.bg 4226, 18860), the Recovery Plan by investment (18958) and the ИСУН projects (\"Lists\" › \"EU funds\"), with a programme → sub-function mapping",
-        "basis": "mapped",
-        "access": "script",
-        "note": "paid amounts are cumulative per programme; yearly figures by difference of year ends",
-        "covers": "EU home-affairs funds — to verify"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Grafted from \"Ministries 2027\" (areas only): the interior ministry's three operational areas and the four security agencies (€2,186.3 m of €2,670.5 m). The ministry's area „Управление и развитие на МВР“ (€201.4 m) holds its hospital and academy in 2026, so it waits for the 2027 programme budgets."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "o-police.moi-fighting-crime-and-keeping-public-order",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into staff, running and capital costs (ПМС № 102/2026)."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "o-police.moi-fire-safety-and-civil-protection",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into staff, running and capital costs (ПМС № 102/2026)."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "o-police.moi-border-protection-and-migration",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into staff, running and capital costs (ПМС № 102/2026)."
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the interior ministry's information systems and administrative services (1300.04.01, €134.5 m) and the programmes of its three operational areas — €2,320.3 m of €2,670.5 m with the security agencies."
       }
     ]
   },
@@ -2426,7 +2212,8 @@
     "node": "o-police.moi-border-protection-and-migration",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "final",
     "tried": [
@@ -2441,7 +2228,8 @@
     "node": "defence.rest",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "leads": [
@@ -2453,12 +2241,22 @@
       {
         "source": "Other bodies' defence-mobilisation preparation (ЕБК 207) and EU funds: no table found",
         "access": "unknown"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — defence ministry €27.5 m. Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script"
       }
     ],
     "tried": [
       {
         "date": "2026-11-14",
         "what": "Mapped by ЕБК activity and grafted the defence ministry's programmes for the armed forces (1200.01.01), administration and infrastructure (.08), investment projects (.09), human resources (.02), research (.06) and NATO/EU membership (1200.02.01) — €2,354.7 m of €2,467.8 m in 2026, €2,018.0 m of €2,126.8 m in 2025. Military medicine (.04) went to health, military education (.07) to education; recreation and military clubs (.05) are left out (culture and recreation). Cross-check: in the 2025 actual the defence column (€2,129.7 m) is €82.6 m less than the ministry's actual minus the three programmes placed elsewhere, so about that much more of its spending is booked under other functions — not identified, which is why the military police and intelligence are left out."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the defence ministry's programmes 1200.01.01, .02, .06, .08, .09 and 1200.02.01 — €2,752.6 m of €2,907.2 m. Military police (€41.9 m), military intelligence (€60.1 m) and the military clubs and holiday homes (€30.7 m) are left out as in 2026."
       }
     ]
   },
@@ -2570,7 +2368,8 @@
     "node": "c-housing.rest",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "note": {
@@ -2600,12 +2399,22 @@
         "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the regional ministry's programme 2100.02.02 (spatial planning, water and sewerage, landslide protection, €44.8 m in 2026: housing and environment mixed)",
         "basis": "mapped",
         "access": "script"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — regional ministry's programme 2100.02.02 €5.6 m, housing programmes to be read. Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script"
       }
     ],
     "tried": [
       {
         "date": "2026-11-14",
         "what": "Mapped by ЕБК activity and grafted the regional ministry's construction control (2100.02.03, ДНСК, ЕБК 601) and housing renovation (2100.01.02) — €28.2 m of €1,886.4 m in 2026, €17.4 m of €1,259.2 m in 2025."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the regional ministry's construction control (2100.02.03) and housing renovation (2100.01.02) — €14.9 m of €1,177.1 m. Its programme 2100.02.02 (spatial planning, water supply, landslides, €76.1 m) is left out as in 2026."
       }
     ]
   },
@@ -2614,7 +2423,8 @@
     "node": "e-agriculture.rest",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "note": {
@@ -2638,6 +2448,12 @@
         "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): State Fund Agriculture's VAT refunds to municipalities on rural-development projects (€25.0 m in 2026, a transfer spent under the projects' own functions)",
         "basis": "mapped",
         "access": "script"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — agriculture ministry €86.8 m; State Fund Agriculture's €715.7 m is mostly the EU account already shown. Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script"
       }
     ],
     "tried": [
@@ -2652,37 +2468,14 @@
       {
         "date": "2026-11-14",
         "what": "Budget 2025: annex 7 of the forecast 2025–2028 (РМС № 88/24.02.2025; strategy.bg/download/1296995), row 1, column 2.1 „Разходи“ 2 312 830,3 thousand BGN (€1,182.5 m) is now a part (e-agriculture.sfa-eu, data/sources/budget-2025/mtbf-2025-2028-sfa-eu.parts.csv); remainder €1,498.5 m → €316.0 m."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "e-agriculture.rest",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      },
-      {
-        "source": "State Fund Agriculture payments by measure (\"Lists\" › \"EU funds\" › farm subsidies): financial years 16 Oct – 15 Oct, actuals — for the report years; scope against the КФП to verify",
-        "basis": "payments",
-        "access": "script"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Grafted from \"Ministries 2027\" (areas only) the agriculture ministry's three areas (€182.5 m). State Fund Agriculture's subsidies area (€257.9 m) includes a transfer to municipalities in 2026, so it waits for the 2027 programme budgets."
       },
       {
         "date": "2026-11-14",
         "what": "Annex 7 of the forecast 2027–2029 (PDF p. 198): State Fund Agriculture's EU account, column 2.1 „Разходи“ 615 744,3 thousand EUR, is now a part (e-agriculture.sfa-eu; remainder €982.9 m → €367.1 m). The rest includes State Fund Agriculture's subsidies area (€257.9 m), which waits for the 2027 programme budgets."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted State Fund Agriculture's programmes (€257.9 m) and those of the agriculture ministry — €1,056.1 m of €1,165.4 m with the Fund's EU account."
       }
     ]
   },
@@ -2692,7 +2485,7 @@
     "state": "todo",
     "leads": [
       {
-        "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the justice ministry's „Правна рамка“ (1400.01.01, incl. subsidies to political parties) and the Registry Agency (1400.01.02): function I and housing (property register); in the 2027 draft the whole „Правосъдие“ area waits for the programme budgets",
+        "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the justice ministry's „Правна рамка“ (1400.01.01, incl. subsidies to political parties) and the Registry Agency (1400.01.02): function I and housing (property register)",
         "basis": "mapped",
         "access": "script"
       }
@@ -2743,7 +2536,8 @@
     "node": "c-environment.rest",
     "datasets": [
       "budget-2025",
-      "budget-2026"
+      "budget-2026",
+      "budget-2027"
     ],
     "state": "todo",
     "note": {
@@ -2768,6 +2562,13 @@
         "source": "Left out of the programme mapping (data/drilldown/programme-map.csv, target „left out“): the environment ministry's meteorology and hydrology (НИМХ, €19.5 m in 2026: ЕБК not certain), the regional ministry's landslide protection inside programme 2100.02.02 (mixed)",
         "basis": "mapped",
         "access": "script"
+      },
+      {
+        "source": "The same documents give, in their summary tables, what each programme spends „По други бюджети и сметки за средства от ЕС“ (not extracted) — environment ministry €379.5 m (water €167.1 m, air quality €74.6 m, climate €62.6 m, nature €38.1 m, waste €26.5 m). Transfers between accounts and money already in the tree have to come out first — to verify",
+        "url": "https://www.parliament.bg/bg/bills/ID/167645",
+        "basis": "mapped",
+        "access": "script",
+        "covers": "about 40% of the remainder in 2027"
       }
     ],
     "tried": [
@@ -2782,32 +2583,14 @@
       {
         "date": "2026-11-14",
         "what": "Budget 2025: annex 8 of the forecast 2025–2028 (РМС № 88/24.02.2025; strategy.bg/download/1296995): ПУДООС, column 2.1 69 729,9 thousand BGN (€35.7 m; net transfers 36 200,0 = the environment ministry's 42 200,0 to it less 6 000,0 back, State Budget Act 2025) is now a part (c-environment.pudoos); remainder €785.9 m → €750.3 m."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "c-environment.rest",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "Grafted from \"Ministries 2027\" the environment ministry's two areas (€40.7 m)."
       },
       {
         "date": "2026-11-14",
         "what": "Annex 8 of the forecast 2027–2029 (PDF p. 199): ПУДООС, column 2.1 „Разходи“ 47 753,4 thousand EUR, is now a part (c-environment.pudoos; remainder €945.2 m → €897.4 m)."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): grafted the environment ministry's programmes in its two areas (€40.7 m)."
       }
     ]
   },
@@ -2843,6 +2626,10 @@
       {
         "date": "2026-11-14",
         "what": "Budget 2024: grafted the justice ministry's area „Затвори и изпълнение на наказанията“ (€149.7 m of €154.3 m)."
+      },
+      {
+        "date": "2026-12-25",
+        "what": "Budget 2027: The programme budgets that came with the 2027 bill (sign. 52-602-01-71, data/sources/budget-2027/state-budget-2027-programmes.csv): the justice ministry’s area is now split into prisons (1400.02.01, €159.2 m) and arrests and probation (1400.02.02, €67.4 m), as in 2026."
       }
     ]
   },
@@ -3107,94 +2894,6 @@
       {
         "date": "2026-11-14",
         "what": "Staff costs of the revenue agency and customs (ПМС annex 1): a kind of spending."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "education.mes-pre-school-and-school-education",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into its six programmes (ПМС № 102/2026)."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "health.moh-diagnostics-and-treatment",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into its six programmes (ПМС № 102/2026)."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "e-transport.motc-transport",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into its four programmes (ПМС № 102/2026)."
-      }
-    ]
-  },
-  {
-    "family": "functions",
-    "node": "g-executive.mof-collecting-taxes-and-customs-duties",
-    "datasets": [
-      "budget-2027"
-    ],
-    "state": "todo",
-    "checked": "2026-11-14",
-    "leads": [
-      {
-        "source": "The decree on the execution of the State Budget 2027 (programme budgets, like ПМС № 102/2026 annex 1): the programmes of the areas grafted now, and of the areas that are mixed in 2026 (data/drilldown/programme-map.csv)",
-        "basis": "exact",
-        "access": "unknown"
-      }
-    ],
-    "tried": [
-      {
-        "date": "2026-11-14",
-        "what": "The 2027 draft gives the area only; in 2026 it splits into staff, running and capital costs (ПМС № 102/2026)."
       }
     ]
   },

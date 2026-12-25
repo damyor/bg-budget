@@ -213,6 +213,56 @@ export function readKfpTotals(file: URL, dataset: string): KfpTotals {
   return totals
 }
 
+// ---------- Parliament's changes to a bill ----------
+
+/** An amount the National Assembly changed in the State Budget bill (scripts/extract/budget_amendments.py). */
+export interface Amendment {
+  scope: 'revenue' | 'unit' | 'central' | 'municipal'
+  item: string
+  /** EUR, positive = more than in the bill. */
+  change: number
+  /** КФП function and sub-function as printed in the forecasts; empty where the documents do not say. */
+  fn: string
+  sub: string
+}
+
+const SCOPES: Amendment['scope'][] = ['revenue', 'unit', 'central', 'municipal']
+
+export function readAmendments(file: URL): Amendment[] {
+  return readCsv(file).map((r) => {
+    const scope = r.scope as Amendment['scope']
+    const change = toEur(num(r.change_kEUR), 'kEUR')
+    if (!SCOPES.includes(scope) || Number.isNaN(change)) throw new Error(`${file.pathname}: bad row ${r.scope} ${r.item_bg}`)
+    if (Math.abs(toEur(num(r.act_kEUR), 'kEUR') - toEur(num(r.bill_kEUR), 'kEUR') - change) > 100) throw new Error(`${file.pathname}: ${r.item_bg}: act − bill ≠ change`)
+    return { scope, item: r.item_bg, change, fn: r.kfp_function, sub: r.kfp_subfunction }
+  })
+}
+
+/**
+ * The КФП of an adopted act while the Ministry of Finance has published it only for the bill: the bill's table and
+ * totals plus Parliament's changes to spending. A change goes to its box where the act itself says what the money is
+ * for; `unplaced` is the sum of the others, which the tree shows as a box of its own — it is never spread over boxes.
+ */
+export function amendPlan(plan: KfpPlan, totals: KfpTotals, changes: Amendment[]): { kfp: KfpPlan; totals: KfpTotals; unplaced: number } {
+  const spending = changes.filter((c) => c.scope !== 'revenue')
+  const sum = (list: Amendment[]) => list.reduce((s, c) => s + c.change, 0)
+  const placed = spending.filter((c) => c.fn)
+  for (const c of placed) {
+    // Both names must exist in the table, or the change would silently vanish.
+    const key = (Object.keys(F) as FunctionKey[]).find((k) => F[k] === c.fn)
+    if (!key) throw new Error(`Amendment "${c.item}": unknown КФП function "${c.fn}"`)
+    plan.sub(key, c.sub)
+  }
+  return {
+    kfp: {
+      fn: (key) => plan.fn(key) + sum(placed.filter((c) => c.fn === F[key])),
+      sub: (key, name) => plan.sub(key, name) + sum(placed.filter((c) => c.fn === F[key] && c.sub === name)),
+    },
+    totals: { ...totals, expenditure: totals.expenditure + sum(spending), totalWithEu: totals.totalWithEu + sum(spending) },
+    unplaced: sum(spending.filter((c) => !c.fn)),
+  }
+}
+
 // ---------- execution reports ----------
 
 /** Economic lines of the report tables. */

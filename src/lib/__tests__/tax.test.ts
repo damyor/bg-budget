@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calculateTaxes, taxFreedomDay, type TaxInputs } from '../tax/calc'
-import { paramsFor, TAX_2026 as P, TAX_YEARS } from '../tax/params'
+import { paramsFor, TAX_2026 as P, TAX_YEARS, taxYearOn } from '../tax/params'
 
 const base: TaxInputs = {
   gross: 1000,
@@ -70,11 +70,17 @@ describe('taxFreedomDay', () => {
 })
 
 describe('tax rules by year', () => {
-  it('has rules for 2024–2027, with 2027 marked as a proposal', () => {
+  it('has adopted rules for 2024–2027', () => {
     expect(TAX_YEARS).toEqual([2024, 2025, 2026, 2027])
-    expect(paramsFor(2027)!.status).toBe('proposed')
-    expect(paramsFor(2026)!.status).toBe('law')
+    for (const year of TAX_YEARS) expect(paramsFor(year)!.status, String(year)).toBe('law')
     expect(paramsFor(2023)).toBeNull()
+  })
+
+  it('starts with the rules of the calendar year, within the years it knows', () => {
+    expect(taxYearOn(new Date(2026, 11, 31))).toBe(2026)
+    expect(taxYearOn(new Date(2027, 0, 1))).toBe(2027)
+    expect(taxYearOn(new Date(2023, 5, 1))).toBe(2024)
+    expect(taxYearOn(new Date(2031, 5, 1))).toBe(2027)
   })
 
   it('converts the leva amounts of 2024 and 2025 at the fixed rate', () => {
@@ -92,20 +98,21 @@ describe('tax rules by year', () => {
     expect(at(2500, 2026)).toBeLessThan(at(2500, 2027))
   })
 
-  it('follows the November 2026 drafts for 2027: new minimum wage, unchanged rates', () => {
+  it('follows the acts for 2027: new minimum wage and ceiling, unchanged rates', () => {
     const p27 = paramsFor(2027)!
     expect(p27.minWageMonthly).toBe(660)
-    expect(p27.maxInsurableMonthly).toBe(2400) // from 1 January 2027, per the medium-term budget forecast 2027–2029
+    expect(p27.maxInsurableMonthly).toBe(2400) // Social Security Budget Act 2027, art. 9
     expect(p27.notes.maxInsurable.en).toContain('1 January 2027')
-    expect(p27.sources.some((s) => s.url.endsWith('UMTBF-2027-2029-motivi.pdf'))).toBe(true)
     expect(p27.validFrom).toBe('2027-03-01')
-    // The tax bills restate the leva excise rates in euro without changing them.
+    // The tax acts restate the leva excise rates in euro without changing them.
     expect(p27.incomeTaxRate).toBe(P.incomeTaxRate)
     expect(p27.vat).toEqual(P.vat)
     expect(p27.contributions).toEqual(P.contributions)
     expect(p27.excise.petrolPerLitre).toBeCloseTo(0.36302, 9) // €363.02 per 1000 l
     expect(p27.excise.dieselPerLitre).toBeCloseTo(0.33029, 9) // €330.29 per 1000 l
-    expect(p27.sources.some((s) => s.url.includes('parliament.bg/bg/bills/ID/'))).toBe(true)
+    // Cites acts in the State Gazette, not bills.
+    expect(p27.sources.some((s) => s.url.includes('idMat=248405'))).toBe(true)
+    expect(p27.sources.some((s) => s.url.includes('/bills/'))).toBe(false)
   })
 
   it('applies the minimum tobacco excise where it binds', () => {

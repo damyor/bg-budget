@@ -1,6 +1,6 @@
 // Named capital projects as lists (format: ListFile in src/lib/types.ts), from the
 // CSV extracts in data/sources/projects/ (see its README):
-//   national-projects-2027          draft State Budget Act 2027, Annex 2: 226 priority projects, 2027–2029
+//   national-projects-2027          State Budget Act 2027, Annex 2: 225 priority projects, 2027–2029
 //   national-projects-2026          State Budget Act 2026, Annex 2: 199 priority projects, 2026–2028
 //   national-projects-2025          2025 report, attachment pr.6, section I: plan vs actual
 //   national-projects-2025-reserve  the same, section II: the reserve list
@@ -32,12 +32,9 @@ const ZDB_2026 = {
   name: t('Закон за държавния бюджет на Република България за 2026 г., приложение № 2 към чл. 110 (ДВ, бр. 69/2026)', 'State Budget Act 2026, Annex 2 to art. 110 (State Gazette 69/2026)'),
   url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041',
 }
-const DRAFT_2027 = {
-  name: t(
-    'Проект на Закон за държавния бюджет на Република България за 2027 г., приложение № 2 към чл. 108 (публикуван за обществено обсъждане на 6.11.2026 г.)',
-    'Draft State Budget Act 2027, Annex 2 to art. 108 (published for public consultation on 6 Nov 2026)',
-  ),
-  url: 'https://www.minfin.bg/upload/65607/PZDBRB-2027.pdf',
+const ZDB_2027 = {
+  name: t('Закон за държавния бюджет на Република България за 2027 г., приложение № 2 към чл. 107 (ДВ, бр. 115/2026)', 'State Budget Act 2027, Annex 2 to art. 107 (State Gazette 115/2026)'),
+  url: 'https://dv.parliament.bg/DVPics/2026/115_26/7288.pdf',
 }
 const ZDB_2025 = {
   name: t('Закон за държавния бюджет на Република България за 2025 г., приложение № 2 към чл. 110 (ДВ, бр. 26/2025)', 'State Budget Act 2025, Annex 2 to art. 110 (State Gazette 26/2025)'),
@@ -134,7 +131,7 @@ const NOTE_2026: Record<string, LocalizedText> = {
 
 // ---------- national priority projects ----------
 
-/** Company names compared without quotes, dashes and spaces (the 2027 draft prints “БДЖ- Пътнически превози“). */
+/** Company names compared without quotes, dashes and spaces (the 2027 act prints “БДЖ- Пътнически превози“). */
 const companyKey = (name: string) => name.replace(/[„“”"\s–-]/g, '')
 
 function institutionOf(printed: string, where: string): { unit: string; implementer: string | null } {
@@ -276,7 +273,7 @@ function national2027(dir: URL, datasets: Dataset[]): ListSpec {
       label: t('Капиталови разходи (2028–2029: прогноза)', 'Capital spending (2028–2029: forecast)'),
       periods: ['2027', '2028', '2029'],
       total: true,
-      source: t('Проект на Закон за държавния бюджет за 2027 г., приложение № 2 (6.11.2026 г.)', 'Draft State Budget Act 2027, Annex 2 (6 Nov 2026)'),
+      source: ZDB_2027.name,
     },
     INDICATOR,
     { id: 'plan2026', type: 'money', label: t('По закона за 2026 г.: 2026', 'In the 2026 act: 2026'), detail: true, source: ZDB_2026.name },
@@ -299,30 +296,33 @@ function national2027(dir: URL, datasets: Dataset[]): ListSpec {
   return {
     id: 'national-projects-2027',
     group: PROJECTS.id,
-    title: t('Приоритетни инвестиционни проекти 2027–2029 (проект)', 'Priority investment projects 2027–2029 (draft)'),
-    short: t('Национални 2027–2029 (проект)', 'National 2027–2029 (draft)'),
+    title: t('Приоритетни инвестиционни проекти 2027–2029', 'Priority investment projects 2027–2029'),
+    short: t('Национални 2027–2029', 'National 2027–2029'),
     description: t(
-      `Програмата за приоритетни стратегически инвестиционни проекти с национално финансиране за 2027–2029 г. от проекта на Закона за държавния бюджет за 2027 г., публикуван за обществено обсъждане на 6 ноември 2026 г.: ${rows2027.length} проекта на министерствата и ведомствата с капиталовите разходи по всеки за 2027 г. и прогнозата за 2028 и 2029 г., индикатор за резултат и отговорна институция. Това е проект, не закон.`,
-      `The programme of priority strategic investment projects with national funding for 2027–2029, from the draft 2027 State Budget Act published for public consultation on 6 November 2026: ${rows2027.length} projects of ministries and agencies with the capital spending on each in 2027 and the forecast for 2028 and 2029, a result indicator and the responsible institution. This is a draft, not a law.`,
+      `Програмата за приоритетни стратегически инвестиционни проекти с национално финансиране за 2027–2029 г. от Закона за държавния бюджет за 2027 г.: ${rows2027.length} проекта на министерствата и ведомствата с капиталовите разходи по всеки за 2027 г. и прогнозата за 2028 и 2029 г., индикатор за резултат и отговорна институция.`,
+      `The programme of priority strategic investment projects with national funding for 2027–2029, from the 2027 State Budget Act: ${rows2027.length} projects of ministries and agencies with the capital spending on each in 2027 and the forecast for 2028 and 2029, a result indicator and the responsible institution.`,
     ),
-    sources: [DRAFT_2027, ZDB_2026],
+    sources: [ZDB_2027, ZDB_2026],
     caveats: [
       t(
-        'Парите за 2027 г. са част от капиталовите разходи на министерствата по законопроекта (чл. 108, ал. 2), а не допълнителни; за всяка институция сборът на проектите ѝ е в рамките на капиталовите ѝ разходи. Между проектите може да се преразпределя (ал. 3).',
-        'The 2027 money is part of the ministries’ capital spending in the bill (art. 108(2)), not extra; each institution’s projects stay within its capital spending. It can be moved between projects (para. 3).',
+        'Парите за 2027 г. са част от капиталовите разходи на министерствата по закона (чл. 107, ал. 2), а не допълнителни; за всяка институция сборът на проектите ѝ е в рамките на капиталовите ѝ разходи. Между проектите може да се преразпределя (ал. 3).',
+        'The 2027 money is part of the ministries’ capital spending in the act (art. 107(2)), not extra; each institution’s projects stay within its capital spending. It can be moved between projects (para. 3).',
       ),
-      CLASSIFIED,
+      t(
+        'За проектите на Министерството на отбраната приложението не дава индикатор за резултат (в закона за 2026 г. е отбелязано, че индикаторите са класифицирана информация).',
+        'The annex gives no result indicator for the Ministry of Defence’s projects (the 2026 act notes that their indicators are classified).',
+      ),
       t(
         `Сумите по закона за 2026 г. (в подробностите на проекта) са по същия номер на проект; ${inBoth} от проектите са и в програмата за 2026–2028 г.`,
         `The amounts in the 2026 act (in a project’s details) are matched on the project code; ${inBoth} of the projects were also in the 2026–2028 programme.`,
       ),
     ],
-    asOf: '2026-11-06',
-    retrieved: '2026-11-14',
+    asOf: '2026-12-22',
+    retrieved: '2026-12-25',
     unit: UNIT,
     summary: ['capex.2027', 'capex.2028', 'capex.2029'],
     sort: '-capex.2027',
-    links: [{ family: 'ministries', column: 'institution', years: [2027], value: 'capex.2027', label: t('за 2027 г. (проект)', 'in 2027 (draft)') }],
+    links: [{ family: 'ministries', column: 'institution', years: [2027], value: 'capex.2027', label: t('за 2027 г.', 'in 2027') }],
     columns,
     key: 'code',
     rows,

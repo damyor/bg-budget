@@ -37,11 +37,6 @@ export interface PlanDetails {
   /** Unit of the law tables and the municipal table. */
   unit: 'kEUR' | 'kBGN'
   nhif?: { file: string; citation: LocalizedText }
-  /**
-   * Before the fund's budget act or bill: its total expenditure from the expenditure ceilings of the
-   * medium-term budget forecast (organisation, `<year>_kEUR`), without a split by type of care.
-   */
-  nhifCeiling?: { file: string; note: LocalizedText }
   socialSecurity?: { file: string; citation: LocalizedText; benefits?: { file: string; unit: Unit; citation: LocalizedText } }
   /**
    * State Budget Act article with the per-municipality funding of state-delegated
@@ -108,32 +103,23 @@ function nhifSpec(details: PlanDetails, year: number): Spec {
   )
 }
 
-function nhifCeilingSpec(details: PlanDetails, year: number): Spec {
-  const { file, note } = details.nhifCeiling!
-  const row = readCsv(new URL(file, details.dir)).find((r) => r.organisation.startsWith('Национална здравноосигурителна каса'))
-  if (!row) throw new Error(`${file}: no NHIF row`)
-  return {
-    id: 'h-nhif',
-    kind: KIND.fund,
-    name: t('Здравна каса (НЗОК)', 'Health Insurance Fund (NHIF)'),
-    value: toEur(num(row[`${year}_kEUR`]), 'kEUR'),
-    note,
-  }
-}
-
 /**
  * The Health Insurance Fund by expense line. `v` returns a line (EUR) by its
- * row number in the fund's budget act; `medicinesYear` picks the numbering of
- * the "of which" rows under 1.1.3.5. `hospitals` gives the hospital-care line its
- * children (the actuals only: each hospital, see scripts/health.ts), from the line's value.
+ * row number in the fund's budget act; `actYear` picks the act's numbering: the
+ * "of which" rows under 1.1.3.5 differ every year, and from 2027 the fund pays the
+ * aids for people with disabilities (1.1.3.6.2) and the treatment of children
+ * (1.1.3.8.2) itself, no longer from a transfer of the Ministry of Health (1.1.4.5
+ * and 1.1.4.4). `hospitals` gives the hospital-care line its children (the actuals
+ * only: each hospital, see scripts/health.ts), from the line's value.
  */
 export function nhifTree(
   v: (rowNo: string, label?: string) => number,
-  medicinesYear: number,
+  actYear: number,
   note: LocalizedText,
   hospitals?: (line: number) => Partial<Spec>,
 ): Spec {
   const hospitalCare = v('1.1.3.7.')
+  const ownAids = actYear >= 2027
   return {
     id: 'h-nhif',
     kind: KIND.fund,
@@ -147,7 +133,7 @@ export function nhifTree(
         kind: KIND.item,
         name: t('Лекарства, медицински изделия и диетични храни', 'Medicines, medical devices & dietary foods'),
         value: v('1.1.3.5.'),
-        children: medicines(medicinesYear).map((m) => ({ id: m.id, kind: KIND.item, name: MEDICINES[m.id], value: m.rows.reduce((sum, row) => sum + v(row), 0) })),
+        children: medicines(actYear).map((m) => ({ id: m.id, kind: KIND.item, name: MEDICINES[m.id], value: m.rows.reduce((sum, row) => sum + v(row), 0) })),
         rest: { id: 'h-nhif-med-other', kind: KIND.item, name: t('Други', 'Other') },
       },
       { id: 'h-nhif-specialists', kind: KIND.item, name: t('Специалисти извън болница', 'Outpatient specialists'), value: v('1.1.3.2.') },
@@ -155,26 +141,64 @@ export function nhifTree(
       { id: 'h-nhif-dental', kind: KIND.item, name: t('Дентална помощ', 'Dental care'), value: v('1.1.3.3.') },
       { id: 'h-nhif-labs', kind: KIND.item, name: t('Изследвания (медико-диагностична дейност)', 'Lab tests & diagnostics'), value: v('1.1.3.4.') },
       { id: 'h-nhif-reserve', kind: KIND.item, name: t('Резерв за непредвидени разходи', 'Contingency reserve'), value: v('1.3.') },
-      { id: 'h-nhif-devices', kind: KIND.item, name: t('Медицински изделия в болниците', 'Medical devices used in hospitals'), value: v('1.1.3.6.') },
+      {
+        id: 'h-nhif-devices',
+        kind: KIND.item,
+        name: t('Медицински изделия в болниците', 'Medical devices used in hospitals'),
+        value: v(ownAids ? '1.1.3.6.1.' : '1.1.3.6.'),
+      },
+      ...(ownAids
+        ? [
+            {
+              id: 'h-nhif-children',
+              kind: KIND.item,
+              name: t('Лечение на деца (и продължаващо лечение след 18 г.)', 'Treatment of children (and treatment continued after 18)'),
+              value: v('1.1.3.8.2.'),
+              note: t(
+                'Медицински и други услуги по чл. 45, ал. 1а – 1г от Закона за здравното осигуряване. До 2026 г. НЗОК ги плащаше с пари от Министерството на здравеопазването и те са в „Дейности, финансирани от Министерството на здравеопазването“.',
+                'Medical and other services under Art. 45(1а)–(1г) of the Health Insurance Act. Until 2026 the NHIF paid for them with money from the Ministry of Health, and they are under “Activities funded by the Ministry of Health”.',
+              ),
+            },
+            {
+              id: 'h-nhif-aids',
+              kind: KIND.item,
+              name: t('Помощни средства и изделия за хора с увреждания', 'Aids and devices for people with disabilities'),
+              value: v('1.1.3.6.2.'),
+              note: t(
+                'До 2026 г. НЗОК ги плащаше с пари от Министерството на здравеопазването и те са в „Дейности, финансирани от Министерството на здравеопазването“.',
+                'Until 2026 the NHIF paid for them with money from the Ministry of Health, and they are under “Activities funded by the Ministry of Health”.',
+              ),
+            },
+          ]
+        : []),
       {
         id: 'h-nhif-moh',
         kind: KIND.item,
         name: t('Дейности, финансирани от Министерството на здравеопазването', 'Activities funded by the Ministry of Health'),
         value: v('1.1.4.'),
-        note: t(
-          'Ваксини, лечение на деца до 18 г., помощни средства за хора с увреждания и др., платени чрез НЗОК.',
-          'Vaccines, treatment of children under 18, aids for people with disabilities etc., paid through the NHIF.',
-        ),
+        note: ownAids
+          ? t(
+              'Ваксини, лечение на здравно неосигурени лица и др., платени чрез НЗОК. От 2027 г. НЗОК плаща лечението на деца и помощните средства за хора с увреждания от собствения си бюджет — те са на отделни редове.',
+              'Vaccines, treatment of uninsured people etc., paid through the NHIF. From 2027 the NHIF pays for the treatment of children and the aids for people with disabilities from its own budget — they have lines of their own.',
+            )
+          : t(
+              'Ваксини, лечение на деца до 18 г., помощни средства за хора с увреждания и др., платени чрез НЗОК.',
+              'Vaccines, treatment of children under 18, aids for people with disabilities etc., paid through the NHIF.',
+            ),
         children: [
-          { id: 'h-nhif-moh-children', kind: KIND.item, name: t('Лечение на деца до 18 години', 'Treatment of children under 18'), value: v('1.1.4.4.') },
-          { id: 'h-nhif-moh-aids', kind: KIND.item, name: t('Помощни средства и изделия за хора с увреждания', 'Aids and devices for people with disabilities'), value: v('1.1.4.5.') },
+          ...(ownAids
+            ? []
+            : [
+                { id: 'h-nhif-moh-children', kind: KIND.item, name: t('Лечение на деца до 18 години', 'Treatment of children under 18'), value: v('1.1.4.4.') },
+                { id: 'h-nhif-moh-aids', kind: KIND.item, name: t('Помощни средства и изделия за хора с увреждания', 'Aids and devices for people with disabilities'), value: v('1.1.4.5.') },
+              ]),
           { id: 'h-nhif-moh-vaccines', kind: KIND.item, name: t('Ваксини', 'Vaccines'), value: v('1.1.4.1.') },
           { id: 'h-nhif-moh-uninsured', kind: KIND.item, name: t('Лечение на здравно неосигурени лица', 'Treatment of uninsured people'), value: v('1.1.4.2.') },
           { id: 'h-nhif-moh-art37', kind: KIND.item, name: t('Други плащания (чл. 37, ал. 6 от ЗЗО)', 'Other payments (Art. 37(6) Health Insurance Act)'), value: v('1.1.4.3.') },
         ],
         rest: { id: 'h-nhif-moh-other', kind: KIND.item, name: t('Други (скрининг и др.)', 'Other (screening etc.)') },
       },
-      { id: 'h-nhif-abroad', kind: KIND.item, name: t('Лечение в други страни от ЕС', 'Treatment in other EU countries'), value: v('1.1.3.8.') },
+      { id: 'h-nhif-abroad', kind: KIND.item, name: t('Лечение в други страни от ЕС', 'Treatment in other EU countries'), value: v(ownAids ? '1.1.3.8.1.' : '1.1.3.8.') },
       {
         id: 'h-nhif-admin',
         kind: KIND.item,
@@ -413,14 +437,17 @@ export interface PlanConfig {
   sourceShort: LocalizedText
   retrieved: string
   sourceCurrency: 'BGN' | 'EUR'
-  /** Why the fund is not itemised (no budget act or bill yet), shown on the rest that holds it. */
-  unsplit?: { socialSecurity?: LocalizedText }
+  /**
+   * Parliament's changes whose function is not known while the КФП table is published only for the bill (lib/kfp.ts,
+   * amendPlan): a box next to the function "not classified in the other functions" (interest).
+   */
+  unplaced?: { value: number; note: LocalizedText }
 }
 
 export function buildBudgetPlan(config: PlanConfig): Dataset {
   const { kfp: k, totals, details, year } = config
   // The health rest is "outside the NHIF", so the fund must be there whenever health is itemised.
-  if (details?.municipal && !details.nhif && !details.nhifCeiling) throw new Error(`${config.id}: no NHIF budget or ceiling`)
+  if (details?.municipal && !details.nhif) throw new Error(`${config.id}: no NHIF budget`)
   // A draft cites the bill, not the act.
   const act =
     config.stage === 'draft'
@@ -479,13 +506,7 @@ export function buildBudgetPlan(config: PlanConfig): Dataset {
                 ...delegated('social_services(6)', 's-svc-municipal', t('Социални услуги, делегирани на общините', 'Social services delegated to municipalities')),
                 ...(ss ? [{ id: 's-svc-noi', name: t('Администрация на НОИ', 'Social Security Institute administration'), value: ss.administration }] : []),
               ],
-              ss
-                ? { id: 's-svc-other', name: t('Програми за заетост, социални услуги и др.', 'Employment programmes, social services etc.') }
-                : {
-                    id: 's-svc-rest',
-                    name: t('Програми за заетост, социални услуги, администрация на НОИ и др.', 'Employment programmes, social services, Social Security Institute administration etc.'),
-                    note: config.unsplit?.socialSecurity,
-                  },
+              { id: 's-svc-other', name: t('Програми за заетост, социални услуги и др.', 'Employment programmes, social services etc.') },
             ),
           ),
         ],
@@ -504,7 +525,7 @@ export function buildBudgetPlan(config: PlanConfig): Dataset {
         value: k.fn('health'),
         ...itemised(
           [
-            ...(details?.nhif ? [nhifSpec(details, year)] : details?.nhifCeiling ? [nhifCeilingSpec(details, year)] : []),
+            ...(details?.nhif ? [nhifSpec(details, year)] : []),
             ...delegated(
               'health(5)',
               'h-municipal',
@@ -600,6 +621,17 @@ export function buildBudgetPlan(config: PlanConfig): Dataset {
             ),
           },
           { id: 'g-interest', kind: KIND.func, name: t('Лихви по държавния дълг', 'Interest on public debt'), value: interest },
+          ...(config.unplaced
+            ? [
+                {
+                  id: 'g-amendments',
+                  kind: KIND.func,
+                  name: t('Добавено от парламента, още неразпределено по области', 'Added by Parliament, not yet split by area'),
+                  value: config.unplaced.value,
+                  note: config.unplaced.note,
+                },
+              ]
+            : []),
         ],
       },
       {

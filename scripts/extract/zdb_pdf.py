@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Reads a State Budget Act (or bill) published as a PDF with a text layer — the
-form of the draft State Budget Act 2027 — as a stream of text lines and tables in
-reading order, for the extractors that otherwise read the State Gazette HTML.
+"""Reads a State Budget Act (or bill) as a stream of text lines and tables in
+reading order: from a PDF with a text layer — the form of the draft State Budget
+Act 2027 — from the State Gazette's HTML of the adopted act, or from a .docx (the
+annexes of Council of Ministers decisions on strategy.bg: the bill and the forecast).
 
 The 2027 draft prints two versions of art. 1 and art. 2: one with the Supreme
 Judicial Council's own draft of the judiciary's budget ("ЧЛ. 1. С ВКЛЮЧЕН ПРОЕКТ
@@ -9,8 +10,9 @@ Judicial Council's own draft of the judiciary's budget ("ЧЛ. 1. С ВКЛЮЧ�
 Ministers' opinion ("СТАНОВИЩЕ НА МИНИСТЕРСКИЯ СЪВЕТ ПО ЧЛ. 1." / "ПО ЧЛ. 2"),
 which is the government's proposal. `split_versions` separates them.
 
-Needs pdfplumber; the stream is cached next to the PDF (<name>.stream.json),
-keyed by the PDF's SHA-256, because finding the tables takes a while.
+Needs lxml (HTML), python-docx (DOCX) or pdfplumber (PDF). A PDF's stream is cached next to it
+(<name>.stream.json), keyed by the PDF's SHA-256, because finding the tables takes
+a while.
 """
 
 import hashlib
@@ -54,12 +56,54 @@ def _inside(line, bbox):
     return top - 1 <= mid <= bottom + 1 and line['x0'] < x1 and line['x1'] > x0
 
 
+def html_stream(path):
+    """The stream of a State Gazette page (dv.parliament.bg showMaterialDV): paragraphs and tables, empty cells dropped; page 0."""
+    from lxml import html
+
+    def text(element):
+        return clean(element.text_content())
+
+    items = []
+    for element in html.fromstring(open(path, 'rb').read().decode('utf-8')).iter('p', 'table'):
+        # The page wraps the whole act in layout tables: only the innermost tables are the act's own.
+        if element.tag == 'table':
+            if element.xpath('.//table'):
+                continue
+            rows = [[c for c in (text(td) for td in tr.xpath('./td|./th')) if c] for tr in element.iter('tr')]
+            items.append({'page': 0, 'kind': 'table', 'rows': [r for r in rows if r]})
+        elif not any(a.tag == 'table' and not a.xpath('.//table') for a in element.iterancestors()) and text(element):
+            items.append({'page': 0, 'kind': 'text', 'text': text(element)})
+    return items
+
+
+def docx_stream(path):
+    """The stream of a .docx: paragraphs and tables, empty cells dropped; page 0."""
+    import docx
+    from docx.oxml.ns import qn
+
+    def text(element):
+        return clean(''.join((n.text or '') if n.tag == qn('w:t') else ' ' for n in element.iter(qn('w:t'), qn('w:tab'), qn('w:br'), qn('w:p'))))
+
+    items = []
+    for element in docx.Document(path).element.body.iterchildren(qn('w:p'), qn('w:tbl')):
+        if element.tag == qn('w:tbl'):
+            rows = [[c for c in (text(tc) for tc in tr.iterchildren(qn('w:tc'))) if c] for tr in element.iter(qn('w:tr'))]
+            items.append({'page': 0, 'kind': 'table', 'rows': [r for r in rows if r]})
+        elif text(element):
+            items.append({'page': 0, 'kind': 'text', 'text': text(element)})
+    return items
+
+
 def stream(path):
     """[{'page', 'kind': 'text', 'text'} | {'page', 'kind': 'table', 'rows'}] in reading order.
 
     Text lines that fall inside a table are left out (the table has them); table
     cells are cleaned (line breaks inside a cell become spaces) and empty columns dropped.
     """
+    if path.endswith('.html'):
+        return html_stream(path)
+    if path.endswith('.docx'):
+        return docx_stream(path)
     digest = hashlib.sha256(open(path, 'rb').read()).hexdigest()
     cache = f'{path}.stream.json'
     if os.path.exists(cache):
@@ -146,17 +190,18 @@ def split_versions(items):
 
 
 def articles(items):
-    """Article number → its items (from "Чл. N." to the next article)."""
-    result, current = {}, None
+    """Article number → its items (from "Чл. N." to the next article).
+
+    Only the next number in order starts an article: the final provisions quote articles of the acts they amend.
+    """
+    result, current = {}, 0
     for item in items:
         if item['kind'] == 'text':
             m = re.match(r'^Чл\. (\d+)\.', item['text'])
-            if m:
-                current = int(m.group(1))
-                if current in result:
-                    raise ValueError(f'art. {current} twice')
+            if m and int(m.group(1)) == current + 1:
+                current += 1
                 result[current] = []
-        if current is not None:
+        if current:
             result[current].append(item)
     return result
 

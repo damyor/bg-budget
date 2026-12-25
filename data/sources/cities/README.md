@@ -2,10 +2,10 @@
 
 The three biggest cities' budgets at the level no national table publishes — the **ЕБК activity** (kindergartens,
 general schools, street lighting, street cleaning …) × **paragraph** of expenditure — from each city's own year-end
-report, plus Plovdiv's allocation of the state budget to each school and kindergarten, and the 2026 cost standards of
+report, plus Plovdiv's allocation of the state budget to each school and kindergarten, and the 2026 and 2027 cost standards of
 state-delegated education. Used by `scripts/cities.ts`: the datasets "Big cities 2024" and "Big cities 2025"
 (`cities-<year>`, family `cities`) and the lists "Plovdiv: state funding of each school and kindergarten" and
-"Uniform cost standards for education, 2026" ("Lists" › "City budgets"). Made by `scripts/extract/city_budgets.py`
+"Uniform cost standards for education, 2026" and "… 2027" ("Lists" › "City budgets"). Made by `scripts/extract/city_budgets.py`
 from the downloads in `data/cache/cities/` (not committed; `MANIFEST.md` there has every file's URL and date).
 Everything was retrieved on 6 Oct 2026.
 
@@ -19,6 +19,7 @@ Everything was retrieved on 6 Oct 2026.
 | `ebk-activities.csv` | The ЕБК 2026 functional classification, section VI: every activity (302, one closed) with its `function` (1–9), `group` and official `name`; `status` = `closed` for the closed one. English names are ours, in `scripts/lib/ebk.ts` |
 | `plovdiv-schools.csv` | Plovdiv's allocation of the state budget to its schools, kindergartens and dormitories, 2024–2026: `year`, `activity` (311, 312, 318, 322, 326, 332, 338), `key` (the institution's name normalised, the same in every year), `institution` (name as published that year), `part` (`formula` — the formula's components, or the standards of activity 338; `above` — the standards paid on top of the formula; `count` — children or pupils the formula counts), `component` (an id per column of the sheets, e.g. `pupils`, `classes`, `institution`, `meals-school`; names in `scripts/cities.ts`), `value`, `currency` (BGN 2024–2025, EUR 2026; whole units) |
 | `standards-2026-education.csv` | The 75 cost standards of state-delegated education for 2026 (Council of Ministers decision 497/2026, annex 2, section III): `section_no` and `section` (the numbered heading), `standard` (name as printed; a band such as "до 10 места" is joined to its heading), `measure` (the natural indicator: брой институции, групи, паралелки, деца, ученици …), `count` (the national count printed with it; empty for 14), `euro` (the standard per unit) |
+| `standards-2027-education.csv` | The same 75-row table for 2027 (Council of Ministers decision 873/2026, annex 4, section III; 14 without a count). |
 
 ## Sources
 
@@ -44,8 +45,10 @@ Everything was retrieved on 6 Oct 2026.
   2025 order 25ОА-1347/28.04.2025 (`…/2025/05/formuli2025.xls`), 2026 order 26ОА-2326/28.08.2026
   (`…/2026/09/Informatsia-za-razpredelenieto-na-sredstvata-ot-darzhavniya-byudzhet-za-2026-godina.xls`). One sheet per
   activity, one row per institution, one column per formula component.
-- **Cost standards** — РМС № 497/03.07.2026, DOCX at https://strategy.bg/download/1323211 (`26RH497pr.docx`), the
-  seventh table (annex 2: standards of the state-delegated activities with natural and value indicators).
+- **Cost standards** — 2026: РМС № 497/03.07.2026, DOCX at https://strategy.bg/download/1323211 (`26RH497pr.docx`), annex 2;
+  2027: РМС № 873/16.11.2026, DOCX at https://strategy.bg/download/1330298 (`26RH873pr.1-8.docx`), annex 4, retrieved
+  25.12.2026. The standards of the state-delegated activities with natural and value indicators, section III „Образование“ of
+  the table for municipalities.
 
 ## How the reports are read (`parse_otchet`)
 
@@ -123,7 +126,10 @@ the 2026 file prints twice keep their first meaning.
   cleaning 2025 30,408,453 leva; Burgas general schools 2024 117,924,029 leva.
 - **Standards:** the standards times the counts printed with them come to €2.78 bn, 95% of the €2,914.9 m that the 2026
   State Budget Act (art. 52) gives municipalities for education; the rest are sums the annex lists without a per-unit
-  standard and the 14 standards printed without a count.
+  standard and the 14 standards printed without a count. In 2027 it is €2.95 bn, 95% of €3,103.9 m, again with 14
+  standards without a count. The 2027 annex has one standard more (section 15: upper-secondary pupils with special needs in
+  individual education, so later sections move down by one), one scholarship rate where 2026 had two, and two standards
+  with a new wording: the list compares 73 of the 75 with 2026.
 
 ## Totals
 

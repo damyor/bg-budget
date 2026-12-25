@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """Extracts every first-level spending unit's expenditure by policy / functional
-area (para. 2 of each unit's article) from a State Budget Act or bill published
-as a PDF (the draft State Budget Act 2027), in the format of
+area (para. 2 of each unit's article) from a State Budget Act (State Gazette HTML)
+or a bill published as a PDF, in the format of
 data/sources/budget-<year>/state-budget-<year>-spending-units.csv.
 
-  python3 -P scripts/extract/spending_units.py data/cache/zdb-2027-draft/PZDBRB-2027.pdf 2027 \
+  python3 -P scripts/extract/spending_units.py data/cache/zdb-2027/zdb-2027.html 2027 \
       data/sources/budget-2027/state-budget-2027-spending-units.csv
 
-Uses the Council of Ministers' version of art. 1 and art. 2 (see zdb_pdf.py) and
-prints the judiciary's own version for the record. Checks, stopping on any
+A bill may print the judiciary's budget twice: the script then uses the Council of
+Ministers' version of art. 1 and art. 2 (see zdb_pdf.py) and prints the
+judiciary's own version for the record. Checks, stopping on any
 failure: every unit's top-level areas add up to its "Всичко:" row, which equals
 the unit's expenditure (para. 1, row II. РАЗХОДИ); every split area ("7.1.",
 "7.2." …) equals the sum of its parts; art. 1(2) rows 5.2 and 5.3 (the reserves
 of the judiciary and the National Assembly) equal the units' own reserves; all
 units together stay below art. 1(2) II. РАЗХОДИ (the rest is the central budget:
-interest, the disaster reserve …); and the judiciary's two versions differ in
-art. 1(2) by exactly as much as in art. 2.
+interest, the disaster reserve …); and, in a bill, the judiciary's two versions
+differ in art. 1(2) by exactly as much as in art. 2.
 """
 
 import csv
@@ -31,7 +32,7 @@ COLUMNS = ['article', 'spending_unit', 'breakdown_type', 'row_no', 'policy_area_
 
 def unit_budget(items, year):
     """(unit name, para. 1 rows, para. 2 caption, para. 2 rows) of a unit's article."""
-    m = re.match(rf'^Чл\. \d+\. \(1\) Приема бюджета на (.+?) за {year} г\., както следва:', text_of(items))
+    m = re.match(rf'^Чл\. \d+\. \(1\) Приема бюджета на (.+?) за {year} г\., както следва:?', text_of(items))
     if not m:
         raise ValueError(f'not a unit budget: {items[0]["text"][:100]}')
     p2 = paragraph(items, 2, 'Утвърждава')
@@ -74,8 +75,8 @@ def check_unit(article, unit, spending, areas):
 
 
 def main():
-    pdf, year, target = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-    government, judiciary, versions = split_versions(stream(pdf))
+    source, year, target = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+    government, judiciary, versions = split_versions(stream(source))
     arts = articles(government)
 
     # Art. 1 (2): the state budget's expenditure.

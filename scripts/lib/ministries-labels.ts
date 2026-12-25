@@ -1,5 +1,5 @@
-// Display names for the first-level spending units of the 2024–2026 State Budget
-// Acts (and the 2027 draft) and their policy / functional areas. The law's wording ("бюджета на
+// Display names for the first-level spending units of the 2024–2027 State Budget
+// Acts and their policy / functional areas. The law's wording ("бюджета на
 // Министерството на …", "Политика в областта на …") is shortened for charts;
 // the official wording is kept in each node's note.
 

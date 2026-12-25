@@ -4,7 +4,7 @@ Parts files (docs/drilldown.md) for two boxes of „Държавно управ�
 (`g-interest`) and „Вноска в бюджета на ЕС“ (`g-eu`). Written by `scripts/extract/interest_eu.py`: the figures are
 typed in from the documents below (a few sentences and one small table each), and `python3
 scripts/extract/interest_eu.py --verify` finds every one of them, as printed, in the cached copies
-(`data/cache/interest-eu/`, `data/cache/zdb-*`, `data/cache/mtbf-2027-2029/`; macOS `textutil` for the Word files).
+(`data/cache/interest-eu/`, `data/cache/zdb-*`, `data/cache/bill-2027/`; macOS `textutil` for the Word files).
 
 | File | Datasets › box | Source |
 | --- | --- | --- |
@@ -13,11 +13,11 @@ scripts/extract/interest_eu.py --verify` finds every one of them, as printed, in
 | `zdb-2024-interest.parts.csv` | `budget-2024` › `g-interest` | Закон за държавния бюджет на Република България за 2024 г., чл. 1, ал. 2, ред 1.3 „Лихви“ (ДВ бр. 108/2023) — https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168 |
 | `zdb-2025-interest.parts.csv` | `budget-2025` › `g-interest` | The 2025 Act, the same line (ДВ бр. 26/2025) — https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694 |
 | `zdb-2026-interest.parts.csv` | `budget-2026` › `g-interest` | The 2026 Act, the same line (ДВ бр. 69/2026) — https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041 |
-| `zdb-2027-draft-interest.parts.csv` | `budget-2027` › `g-interest` | Проект на Закон за държавния бюджет за 2027 г. (6.11.2026), the same line — https://www.minfin.bg/upload/65607/PZDBRB-2027.pdf (cached by hand, data/cache/zdb-2027-draft/) |
-| `mtbf-2027-2029-interest.parts.csv` | `budget-2027` › `g-interest.state` | Актуализирана средносрочна бюджетна прогноза 2027–2029 (motives to the 2027 draft), section „Държавен дълг. Обслужване и финансиране“, p. 152: „… през 2027 г. да достигнат до 1 396,1 млн. евро (1 228,7 млн. евро по външния и 167,4 млн. евро по вътрешния държавен дълг)“ — https://www.minfin.bg/upload/65608/UMTBF-2027-2029-motivi.pdf (cached by hand, data/cache/mtbf-2027-2029/) |
+| `zdb-2027-interest.parts.csv` | `budget-2027` › `g-interest` | The 2027 Act, the same line (ДВ бр. 115/2026) — https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248496. Retrieved 25.12.2026 |
+| `mtbf-2027-2029-interest.parts.csv` | `budget-2027` › `g-interest.state` | Актуализирана средносрочна бюджетна прогноза 2027–2029 (attachment 2 to РМС № 868/16.11.2026, the memorandum to the 2027 bill), section „Държавен дълг. Обслужване и финансиране“: „… през 2027 г. да достигнат до 1 396,1 млн. евро (1 228,7 млн. евро по външния и 167,4 млн. евро по вътрешния държавен дълг)“ — https://strategy.bg/download/1330255 (decision: https://strategy.bg/bg/pris/legal-information/reseniia/171496). Retrieved 25.12.2026 |
 
 Units: the reports and the 2024–2025 Acts are in leva (million in the reports, thousand in the Acts), converted
-at 1.95583; the 2026 Act, the 2027 draft and the 2027–2029 forecast are in euro.
+at 1.95583; the 2026 and 2027 Acts and the 2027–2029 forecast are in euro.
 
 ## Interest
 
@@ -31,7 +31,7 @@ The КФП box `g-interest` is consolidated. In the reports it is already split 
 | `g-interest.state` (КФП, column ДБ) | 1 386,5 | 953,4 | „Лихвените плащания по държавния бюджет за 2025 г. са в общ размер на 1 386,5 млн. лв.“ |
 
 In the plans the box is one amount (the forecast's КФП interest). The State Budget's part is the Act's line 1.3
-„Лихви“ (2024: 966 835,0 thousand BGN = €494.3 m; 2025: 1 567 008,8 = €801.2 m; 2026: €1,030.7 m; 2027 draft:
+„Лихви“ (2024: 966 835,0 thousand BGN = €494.3 m; 2025: 1 567 008,8 = €801.2 m; 2026: €1,030.7 m; 2027:
 €1,396.1 m), with the same id and name as the reports' state-budget column; the rest, `g-interest.rest` (€22–30 m),
 is the interest of the municipalities and the other budgets. Only the 2027 forecast splits the plan year's interest
 by kind of debt (above); the 2024–2026 plans are `no-source` for that split in the ledger (the forecasts 2025–2027
@@ -67,7 +67,7 @@ the Acts and both medium-term forecasts give totals only (ledger: `todo`, lead: 
   Budget's interest in euro: „през 2024 г. възлизат на 487,4 млн. евро (424,8 млн. евро по външния и 62,6 млн. евро по
   вътрешния), а през 2025 г. - на 708,9 млн. евро (602,5 млн. евро по външния и 106,4 млн. евро по вътрешния …)“ — the
   parts here, converted, are €424.8 m + €62.6 m and €602.5 m + €106.4 m. The 2027 forecast's 1 396,1 m EUR equals the
-  draft Act's line 1.3 (1 396 089,2 thousand EUR). The forecasts' sections on the EU contribution give the same
+  Act's line 1.3 (1 396 089,2 thousand EUR). The forecasts' sections on the EU contribution give the same
   totals (1 041,0 m EUR paid in 2025; 814,1 in 2024).
 - **Spot-checks** (document → part): 2025 GNI-based 1 162,8 m BGN → `g-eu.gni` €594.5 m; 2024 customs 247,2 → `g-eu.tor`
   €126.4 m; 2025 external interest 1 178,4 → €602.5 m; 2026 Act line 1.3 1 030 666,2 thousand EUR → `g-interest.state`

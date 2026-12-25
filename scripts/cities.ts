@@ -515,10 +515,10 @@ function plovdivSchools(dir: URL, datasets: Dataset[]): ListSpec {
   }
 }
 
-// ---------- list: the cost standards of state-delegated education (РМС № 497/2026) ----------
+// ---------- lists: the cost standards of state-delegated education (2026: РМС № 497/2026, 2027: РМС № 873/2026) ----------
 
-/** The numbered sections of the education part of Annex 2 (data/sources/cities/standards-2026-education.csv, `section_no`). */
-const STANDARD_SECTIONS: Record<string, LocalizedText> = {
+/** The numbered sections of the education part of the 2026 annex (data/sources/cities/standards-2026-education.csv, `section_no`). */
+const SECTIONS_2026: Record<string, LocalizedText> = {
   1: t('Детски градини', 'Kindergartens'),
   2: t('Неспециализирани училища, без професионални гимназии', 'General schools (other than vocational high schools)'),
   3: t('Специализирани училища по изкуства и по култура', 'Specialised schools of the arts and of culture'),
@@ -543,6 +543,12 @@ const STANDARD_SECTIONS: Record<string, LocalizedText> = {
   26: t('Издръжка на дете в общинска или държавна детска градина или училище', 'Per child in a municipal or state kindergarten or school'),
 }
 
+/** The 2027 annex has one more section, no. 15; the ones after it moved down by one. */
+const SECTIONS_2027: Record<string, LocalizedText> = {
+  ...Object.fromEntries(Object.entries(SECTIONS_2026).map(([no, name]) => [Number(no) < 15 ? no : Number(no) + 1, name])),
+  15: t('Ученици със специални потребности в гимназиален етап, индивидуална форма', 'Upper-secondary pupils with special needs, individual education'),
+}
+
 /** What a standard is paid per, as the annex names its natural indicators. */
 const MEASURES: Record<string, LocalizedText> = {
   'брой институции': t('институция', 'institution'),
@@ -554,51 +560,110 @@ const MEASURES: Record<string, LocalizedText> = {
   'брой автобуси': t('автобус', 'bus'),
 }
 
+interface StandardsYear {
+  year: number
+  sections: Record<string, LocalizedText>
+  source: { name: LocalizedText; url: string }
+  /** The State Budget Act's money for state-delegated education (art. 52), thousand EUR: what the standards are compared with. */
+  delegated: number
+  asOf: string
+  retrieved: string
+}
+
+const STANDARDS_2026: StandardsYear = {
+  year: 2026,
+  sections: SECTIONS_2026,
+  source: {
+    name: t(
+      'РМС № 497 от 03.07.2026 г. за приемане на стандарти за делегираните от държавата дейности с натурални и стойностни показатели през 2026 г., приложение № 2, раздел III „Образование“',
+      'Council of Ministers decision 497 of 3 Jul 2026 on the standards of state-delegated activities with natural and value indicators in 2026, annex 2, section III “Education”',
+    ),
+    url: 'https://strategy.bg/download/1323211',
+  },
+  delegated: 2_914_900,
+  asOf: '2026-07-03',
+  retrieved: '2026-10-06',
+}
+
+const STANDARDS_2027: StandardsYear = {
+  year: 2027,
+  sections: SECTIONS_2027,
+  source: {
+    name: t(
+      'РМС № 873 от 16.11.2026 г. за приемане на стандарти за делегираните от държавата дейности с натурални и стойностни показатели през 2027 г., приложение № 4, раздел III „Образование“',
+      'Council of Ministers decision 873 of 16 Nov 2026 on the standards of state-delegated activities with natural and value indicators in 2027, annex 4, section III “Education”',
+    ),
+    url: 'https://strategy.bg/download/1330298',
+  },
+  delegated: 3_103_944.8,
+  asOf: '2026-11-16',
+  retrieved: '2026-12-25',
+}
+
+/** Standards the 2027 annex renamed: name in 2027 → name in 2026 (the same measure and national count). */
+const RENAMED_2027: Record<string, string> = {
+  'Стандарт за полудневна група за задължително предучилищно образование': 'Стандарт за подготвителна полудневна група',
+  'Норматив за подпомагане храненето на децата от групи за задължителното предучилищно образование и учениците от I до IV клас':
+    'Норматив за подпомагане храненето на децата от подготвителните групи и учениците от I-IV клас',
+}
+
 /**
- * The uniform cost standards by which the state funds the education municipalities carry out for it in 2026
- * (Council of Ministers decision 497/2026, Annex 2, section III): the amount per institution, class, pupil, child …,
- * the national count it is applied to and their product. Linked from "Budget 2026" › Education › kindergartens and
- * schools through the municipalities.
+ * The uniform cost standards by which the state funds the education municipalities carry out for it in a year
+ * (the Council of Ministers' decision, section III of the annex for municipalities): the amount per institution, class,
+ * pupil, child …, the national count it is applied to and their product. Linked from the year's budget › Education ›
+ * kindergartens and schools through the municipalities. With `previous`, last year's amount of the same standard.
  */
-function educationStandards(dir: URL, datasets: Dataset[]): ListSpec {
-  const budget = datasets.find((d) => d.id === 'budget-2026')
-  if (!budget) throw new Error('Education standards: no budget-2026 dataset')
+function educationStandards(dir: URL, datasets: Dataset[], config: StandardsYear, previous?: StandardsYear): ListSpec {
+  const { year, sections } = config
+  const budget = datasets.find((d) => d.id === `budget-${year}`)
+  if (!budget) throw new Error(`Education standards: no budget-${year} dataset`)
   const node = 'ed-municipal'
-  const rows: ListCell[][] = readCsv(new URL('standards-2026-education.csv', dir)).map((r, i) => {
-    if (!STANDARD_SECTIONS[r.section_no]) throw new Error(`Education standards: no name for section ${r.section_no} (${r.section})`)
-    const measure = MEASURES[r.measure]
-    if (!measure) throw new Error(`Education standards: unknown measure "${r.measure}"`)
+  const read = (y: number) => readCsv(new URL(`standards-${y}-education.csv`, dir))
+  // A standard's identity across years: its section's name, its own name without punctuation, and what it is paid per.
+  const key = (section: LocalizedText, name: string, measure: string) => [section.bg, name.toLowerCase().replace(/[^а-яa-z0-9]/g, ''), measure].join('|')
+  const before = new Map(previous ? read(previous.year).map((r) => [key(previous.sections[r.section_no], r.standard, r.measure), Number(r.euro)]) : [])
+  const source = read(year)
+  const rows: ListCell[][] = source.map((r, i) => {
+    const section = sections[r.section_no]
+    if (!section) throw new Error(`Education standards ${year}: no name for section ${r.section_no} (${r.section})`)
+    if (!MEASURES[r.measure]) throw new Error(`Education standards ${year}: unknown measure "${r.measure}"`)
     const euro = Number(r.euro)
     const count = r.count ? Number(r.count) : null
-    return [String(i + 1), r.standard, r.section_no, r.measure, euro, count, count === null ? null : Math.round(count * euro), node]
+    const amount = count === null ? null : Math.round(count * euro)
+    const row: ListCell[] = [String(i + 1), r.standard, r.section_no, r.measure, euro, count, amount, node]
+    return previous ? [...row, before.get(key(section, RENAMED_2027[r.standard] ?? r.standard, r.measure)) ?? null] : row
   })
-  return {
-    id: 'education-standards-2026',
+  const general = (measure: string) => {
+    const found = source.find((r) => r.section_no === '2' && r.measure === measure)
+    if (!found) throw new Error(`Education standards ${year}: no general-school standard per "${measure}"`)
+    return Number(found.euro)
+  }
+  const bg = (v: number) => `${v.toLocaleString('en-US').replaceAll(',', ' ')} €`
+  const en = (v: number) => `€${v.toLocaleString('en-US')}`
+  const [school, perClass, pupil] = ['брой институции', 'брой паралелки', 'брой ученици'].map(general)
+  const covered = rows.reduce((sum, r) => sum + ((r[6] as number | null) ?? 0), 0)
+  const share = Math.round((covered / (config.delegated * 1000)) * 100)
+  const billions = (v: number) => (v / 1e9).toFixed(2)
+  const matched = rows.filter((r) => r[8] != null).length
+  const list: ListSpec = {
+    id: `education-standards-${year}`,
     group: CITY_BUDGETS.id,
-    title: t('Единни разходни стандарти за образованието, 2026 г.', 'Uniform cost standards for education, 2026'),
-    short: t('Стандарти за образованието 2026', 'Education cost standards 2026'),
+    title: t(`Единни разходни стандарти за образованието, ${year} г.`, `Uniform cost standards for education, ${year}`),
+    short: t(`Стандарти за образованието ${year}`, `Education cost standards ${year}`),
     description: t(
-      `С колко пари държавата финансира всяко училище, детска градина, паралелка, ученик и дете в общините през 2026 г.: ${rows.length} единни разходни стандарта и норматива за делегираните от държавата дейности в образованието, с броя, по който се прилагат в цялата страна. Например неспециализирано училище получава 44 500 € за институцията, 9 438 € на паралелка и 1 859 € на ученик. Общините ги разпределят между училищата и детските градини по свои формули (вижте Пловдив).`,
-      `How much the state pays municipalities for each school, kindergarten, class, pupil and child in 2026: ${rows.length} uniform cost standards for the education the state delegates to municipalities, with the national count each is applied to. A general school, for example, gets €44,500 for the institution, €9,438 per class and €1,859 per pupil. Municipalities share the money among their schools and kindergartens by formulas of their own (see Plovdiv).`,
+      `С колко пари държавата финансира всяко училище, детска градина, паралелка, ученик и дете в общините през ${year} г.: ${rows.length} единни разходни стандарта и норматива за делегираните от държавата дейности в образованието, с броя, по който се прилагат в цялата страна. Например неспециализирано училище получава ${bg(school)} за институцията, ${bg(perClass)} на паралелка и ${bg(pupil)} на ученик. Общините ги разпределят между училищата и детските градини по свои формули (вижте Пловдив).`,
+      `How much the state pays municipalities for each school, kindergarten, class, pupil and child in ${year}: ${rows.length} uniform cost standards for the education the state delegates to municipalities, with the national count each is applied to. A general school, for example, gets ${en(school)} for the institution, ${en(perClass)} per class and ${en(pupil)} per pupil. Municipalities share the money among their schools and kindergartens by formulas of their own (see Plovdiv).`,
     ),
-    sources: [
-      {
-        name: t(
-          'РМС № 497 от 03.07.2026 г. за приемане на стандарти за делегираните от държавата дейности с натурални и стойностни показатели през 2026 г., приложение № 2, раздел III „Образование“',
-          'Council of Ministers decision 497 of 3 Jul 2026 on the standards of state-delegated activities with natural and value indicators in 2026, annex 2, section III “Education”',
-        ),
-        url: 'https://strategy.bg/download/1323211',
-      },
-    ],
+    sources: [config.source],
     caveats: [
       t(
-        'Стандартите по броя, с който са отпечатани, дават 2,78 млрд. € — 95% от 2,91 млрд. €, които Законът за държавния бюджет за 2026 г. дава на общините за образование (чл. 52); останалото са суми без стандарт на единица (защитени училища и детски градини, частни детски градини и училища, центрове за подкрепа за личностно развитие …) и стандарти, отпечатани без брой.',
-        'The standards times the counts printed with them come to €2.78 bn — 95% of the €2.91 bn the 2026 State Budget Act gives municipalities for education (art. 52); the rest are sums without a per-unit standard (protected schools and kindergartens, private kindergartens and schools, centres for personal development …) and standards printed without a count.',
+        `Стандартите по броя, с който са отпечатани, дават ${billions(covered).replace('.', ',')} млрд. € — ${share}% от ${billions(config.delegated * 1000).replace('.', ',')} млрд. €, които Законът за държавния бюджет за ${year} г. дава на общините за образование (чл. 52); останалото са суми без стандарт на единица (защитени училища и детски градини, частни детски градини и училища, центрове за подкрепа за личностно развитие …) и стандарти, отпечатани без брой.`,
+        `The standards times the counts printed with them come to €${billions(covered)} bn — ${share}% of the €${billions(config.delegated * 1000)} bn the ${year} State Budget Act gives municipalities for education (art. 52); the rest are sums without a per-unit standard (protected schools and kindergartens, private kindergartens and schools, centres for personal development …) and standards printed without a count.`,
       ),
       t('Имената на стандартите са такива, каквито са в решението.', 'The names of the standards are as the decision prints them.'),
     ],
-    asOf: '2026-07-03',
-    retrieved: '2026-10-06',
+    asOf: config.asOf,
+    retrieved: config.retrieved,
     unit: { one: t('стандарт', 'standard'), other: t('стандарта', 'standards') },
     summary: ['amount'],
     sort: '-amount',
@@ -606,17 +671,17 @@ function educationStandards(dir: URL, datasets: Dataset[]): ListSpec {
       {
         family: 'functions',
         column: 'node',
-        years: [2026],
+        years: [year],
         stages: ['law'],
         value: 'amount',
-        label: t('за 2026 г.', 'for 2026'),
-        text: t('Единните разходни стандарти за 2026 г.: {count}', 'The uniform cost standards for 2026: {count}'),
+        label: t(`за ${year} г.`, `for ${year}`),
+        text: t(`Единните разходни стандарти за ${year} г.: {count}`, `The uniform cost standards for ${year}: {count}`),
       },
     ],
     columns: [
       { id: 'id', type: 'code', label: t('№', 'No.'), hidden: true },
       { id: 'standard', type: 'text', label: t('Стандарт', 'Standard'), search: true },
-      { id: 'section', type: 'category', label: t('Вид', 'Kind'), filter: true, ordered: true, labels: STANDARD_SECTIONS },
+      { id: 'section', type: 'category', label: t('Вид', 'Kind'), filter: true, ordered: true, labels: sections },
       { id: 'measure', type: 'category', label: t('На', 'Per'), labels: MEASURES },
       { id: 'euro', type: 'money', label: t('Стандарт на единица', 'Standard per unit') },
       { id: 'count', type: 'number', label: t('Брой в страната', 'National count') },
@@ -626,8 +691,24 @@ function educationStandards(dir: URL, datasets: Dataset[]): ListSpec {
     key: 'id',
     rows,
   }
+  if (previous) {
+    const y = previous.year
+    list.columns.push({ id: 'before', type: 'money', label: t(`Същият стандарт за ${y} г.`, `The same standard in ${y}`), detail: true, source: previous.source.name })
+    list.sources.push(previous.source)
+    list.caveats.push(
+      t(
+        `Сумата за ${y} г. (в подробностите на стандарта) е на същия стандарт; ${matched} от ${rows.length} имат съответствие, останалите са нови или обединени.`,
+        `The ${y} amount (in a standard’s details) is that of the same standard; ${matched} of the ${rows.length} have one, the others are new or merged.`,
+      ),
+    )
+  }
+  return list
 }
 
 export function buildCityLists(config: { dir: URL; datasets: Dataset[] }): ListSpec[] {
-  return [plovdivSchools(config.dir, config.datasets), educationStandards(config.dir, config.datasets)]
+  return [
+    plovdivSchools(config.dir, config.datasets),
+    educationStandards(config.dir, config.datasets, STANDARDS_2027, STANDARDS_2026),
+    educationStandards(config.dir, config.datasets, STANDARDS_2026),
+  ]
 }

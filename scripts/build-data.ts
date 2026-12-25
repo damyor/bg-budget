@@ -17,7 +17,7 @@ import { buildEuFundsLists, EU_FUNDS } from './eufunds.ts'
 import { buildEurostatDataset } from './eurostat.ts'
 import { buildHealthLists, HEALTH, hospitalCare, readHospitals } from './health.ts'
 import { applyDrilldown, applyLedger, frontierReport, readGrafts, readLedger, readPartsFiles } from './lib/drilldown.ts'
-import { readKfpPlan, readKfpTotals } from './lib/kfp.ts'
+import { amendPlan, readAmendments, readKfpPlan, readKfpTotals } from './lib/kfp.ts'
 import { checkLinks, checkList, datasetLinks, writeLists } from './lib/lists.ts'
 import { loadMacro } from './lib/macro.ts'
 import { buildMinistries } from './ministries.ts'
@@ -264,39 +264,28 @@ const budget2026 = buildBudgetPlan({
   sourceCurrency: 'EUR',
 })
 
-// ---------- the 2027 draft budget (published for consultation on 6.11.2026) ----------
+// ---------- the 2027 budget acts (State Gazette 115 of 22.12.2026) ----------
 
-const DRAFT_2027 = {
-  name: t(
-    'Проект на Закон за държавния бюджет на Република България за 2027 г. — материали към проекта на РМС за одобряването му, публикувани за обществено обсъждане на 6.11.2026 г.',
-    'Draft State Budget Act of the Republic of Bulgaria for 2027 — published with the draft government decision approving it for public consultation on 6 Nov 2026',
-  ),
-  url: 'https://www.minfin.bg/bg/legislation7/632',
-}
-const DRAFT_2027_PDF = { name: t('Законопроектът (PDF)', 'The bill (PDF)'), url: 'https://www.minfin.bg/upload/65607/PZDBRB-2027.pdf' }
+const ZDB_2027 = 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248496'
+const DV_2027 = t('ДВ, бр. 115/2026', 'State Gazette 115/2026')
 const MTBF_2027 = {
   name: t(
-    'Актуализирана средносрочна бюджетна прогноза за периода 2027–2029 г. (мотиви към законопроекта, приложение към т. 4 от проекта на РМС) — КФП по функции (табл. III-1) и основни показатели (табл. II-1)',
-    'Updated medium-term budget forecast 2027–2029 (the explanatory memorandum to the bill, annex to item 4 of the draft government decision) — КФП by function (table III-1) and main indicators (table II-1)',
+    'Актуализирана средносрочна бюджетна прогноза 2027–2029 (РМС № 868/16.11.2026, мотиви към законопроекта) — консолидирана фискална програма по функции (табл. III-1) и основни показатели (табл. II-1)',
+    'Updated medium-term budget forecast 2027–2029 (Council of Ministers decision 868 of 16 Nov 2026, the memorandum to the bill) — consolidated fiscal programme by function (table III-1) and main indicators (table II-1)',
   ),
-  url: 'https://www.minfin.bg/upload/65608/UMTBF-2027-2029-motivi.pdf',
+  url: 'https://strategy.bg/bg/pris/legal-information/reseniia/171496',
 }
-const DRAFT_2027_NOTE = t(
-  'Това е проект, не закон: Министерството на финансите го публикува за обществено обсъждане на 6 ноември 2026 г.; Министерският съвет още не го е внесъл в Народното събрание и сумите може да се променят.',
-  'This is a draft, not a law: the Ministry of Finance published it for public consultation on 6 November 2026; the government has not yet submitted it to Parliament, and the amounts may change.',
-)
 
 const details2027: PlanDetails = {
   dir: src('budget-2027/'),
   unit: 'kEUR',
-  municipal: { file: 'municipal-delegated-2027.csv', article: t('чл. 53', 'Art. 53'), register: municipalRegister },
-  nhifCeiling: {
-    file: 'expenditure-ceilings-2027-2029.csv',
-    note: t(
-      'Разходите на НЗОК за 2027 г. — таванът им по средносрочната бюджетна прогноза 2027–2029 г. (приложение № 4), същата сума, която НЗОК обяви за проектобюджета си на 10.11.2026 г. Разделянето по видове медицинска помощ и лекарства ще дойде със законопроекта за бюджета на НЗОК за 2027 г., който още не е публикуван.',
-      'The NHIF’s 2027 expenditure — its ceiling in the medium-term budget forecast 2027–2029 (annex 4), the amount the NHIF announced for its draft budget on 10 Nov 2026. The split by type of care and medicines will come with the 2027 NHIF budget bill, not yet published.',
-    ),
+  nhif: { file: 'nhif-2027-tables.csv', citation: t('ДВ, бр. 115 от 2026 г.', 'State Gazette 115/2026') },
+  socialSecurity: {
+    file: 'social-security-2027-tables.csv',
+    citation: t('ДВ, бр. 115 от 2026 г.', 'State Gazette 115/2026'),
+    benefits: { file: 'social-security-2027-benefits.csv', unit: 'mEUR', citation: t('мотивите към законопроекта', 'the explanatory memorandum to the bill') },
   },
+  municipal: { file: 'municipal-delegated-2027.csv', article: t('чл. 53', 'Art. 53'), register: municipalRegister },
   universities: {
     file: 'transfers-universities-media.csv',
     column: '2027 г.',
@@ -305,46 +294,43 @@ const details2027: PlanDetails = {
   },
 }
 
+// The Ministry of Finance has published the split by function only for the bill. Until it publishes one for the act
+// (in 2026: a week after the law), "Budget 2027" is the bill's table plus the changes Parliament made to it.
+const plan2027 = amendPlan(
+  readKfpPlan(kfp2027, '2027_bill_mEUR', 'mEUR'),
+  readKfpTotals(totalsFile, 'budget-2027'),
+  readAmendments(src('budget-2027/parliament-amendments-2027.csv')),
+)
+
 const budget2027 = buildBudgetPlan({
   id: 'budget-2027',
   year: 2027,
-  stage: 'draft',
-  kfp: readKfpPlan(kfp2027, '2027_draft_mEUR', 'mEUR'),
-  totals: readKfpTotals(totalsFile, 'budget-2027'),
-  details: details2027,
-  macro: macro(2027),
-  title: t('Бюджет 2027 (проект)', 'Budget 2027 (draft)'),
-  subtitle: t('Консолидирана фискална програма, проект на правителството от 6.11.2026 г.', 'Consolidated fiscal programme, government draft of 6 Nov 2026'),
-  description: {
-    bg: [
-      'Публичните разходи през 2027 г. по проектобюджета на правителството — държава, общини, НОИ, НЗОК и европейски средства — по функции и подфункции на консолидираната фискална програма, плюс вноската в бюджета на ЕС — от актуализираната средносрочна бюджетна прогноза 2027–2029 г., публикувана с проекта на Закона за държавния бюджет.',
-      DRAFT_2027_NOTE.bg,
-      'Средствата за делегираните дейности в общините, за всеки от 33-те държавни университета и за БАН са по законопроекта (чл. 53 и чл. 16, ал. 4). Здравната каса е с общите си разходи по прогнозата (таванът ѝ в приложение № 4, който НЗОК потвърди за проектобюджета си). Законопроектите за бюджета на НЗОК и на ДОО за 2027 г. още не са публикувани, затова здравната каса, пенсиите и обезщетенията не са разделени по видове разходи.',
-    ].join(' '),
-    en: [
-      'Public spending in 2027 under the government’s draft budget — central government, municipalities, social security, health insurance and EU funds — by function and sub-function of the consolidated fiscal programme, plus the contribution to the EU budget — from the updated medium-term budget forecast 2027–2029 published with the draft State Budget Act.',
-      DRAFT_2027_NOTE.en,
-      'The funding of state-delegated activities in municipalities, of each of the 33 state universities and of the Academy of Sciences comes from the bill (art. 53 and art. 16(4)). The health insurance fund is shown with its total expenditure from the forecast (its ceiling in annex 4, which the NHIF confirmed for its draft budget). The 2027 health insurance and social security budget bills are not published yet, so the health fund, pensions and benefits are not split by type of spending.',
-    ].join(' '),
-  },
-  sources: [
-    MTBF_2027,
-    DRAFT_2027,
-    DRAFT_2027_PDF,
-    {
-      name: t('НЗОК — Проект на Закон за бюджета на НЗОК за 2027 г. (новина от 10.11.2026 г.)', 'NHIF — draft NHIF Budget Act 2027 (news of 10 Nov 2026)'),
-      url: 'https://www.nhif.bg/bg/news/1106',
-    },
-  ],
-  sourceShort: t('Проектобюджет 2027 (6.11.2026) — Министерство на финансите', 'Draft 2027 budget (6 Nov 2026) — Ministry of Finance'),
-  retrieved: '2026-11-14',
-  sourceCurrency: 'EUR',
-  unsplit: {
-    socialSecurity: t(
-      'Законопроектът за бюджета на ДОО за 2027 г. още не е публикуван, затова администрацията на НОИ не е отделена.',
-      'The 2027 social security budget bill is not published yet, so the Social Security Institute’s administration is not shown separately.',
+  stage: 'law',
+  kfp: plan2027.kfp,
+  totals: plan2027.totals,
+  unplaced: {
+    value: plan2027.unplaced,
+    note: t(
+      'Народното събрание увеличи парите за общините със 110,0 млн. € спрямо законопроекта: 45,5 млн. € за минималната заплата в местните дейности, 40,0 млн. € изравнителна субсидия, 19,5 млн. € за капиталови разходи и 5,0 млн. € за зимното поддържане на пътищата. Собствените разходи на централния бюджет намаляха с 9,9 млн. €. Министерството на финансите още не е публикувало разпределението им по области, затова разликата е тук. По общини парите са в „Общини 2027“.',
+      'Parliament raised the money for municipalities by €110.0 m over the bill: €45.5 m for the minimum wage in local activities, €40.0 m of equalising subsidy, €19.5 m for capital spending and €5.0 m for the winter maintenance of roads. The central budget’s own spending went down by €9.9 m. The Ministry of Finance has not published their split by area yet, so the difference is here. The money by municipality is in “Municipalities 2027”.',
     ),
   },
+  details: details2027,
+  macro: macro(2027),
+  title: t('Бюджет 2027', 'Budget 2027'),
+  subtitle: t('Консолидирана фискална програма, план', 'Consolidated fiscal programme, plan'),
+  description: planDescription(
+    2027,
+    t(
+      `Бюджетът е приет от Народното събрание на 11 декември 2026 г. и е в сила от 1 януари 2027 г. Министерството на финансите е публикувало разпределението по функции за законопроекта на правителството (16.11.2026 г.); към него са добавени промените на Народното събрание — 114,0 млн. € повече разходи. От тях 13,9 млн. € са за вероизповеданията, а останалите 100,1 млн. €, главно за общините, са отделно в „Държавно управление, дълг и ЕС“, докато излезе разпределението за приетия закон. ${DETAILS_NOTE.bg}`,
+      `Parliament adopted the budget on 11 December 2026 and it takes effect on 1 January 2027. The Ministry of Finance has published the split by function for the government’s bill (16 Nov 2026); Parliament’s changes are added to it — €114.0 m more spending. Of that, €13.9 m is for religious denominations, and the other €100.1 m, mostly for municipalities, is shown separately under “Government, debt & EU” until the split for the adopted act is published. ${DETAILS_NOTE.en}`,
+    ),
+    false,
+  ),
+  sources: [MTBF_2027, ...lawSources(2027, { zdb: 248496, doo: 248405, nhif: 248406 }, { zdb: DV_2027, funds: DV_2027 })],
+  sourceShort: t('Бюджет 2027 (план) — Министерство на финансите, Държавен вестник', '2027 budget (plan) — Ministry of Finance, State Gazette'),
+  retrieved: '2026-12-25',
+  sourceCurrency: 'EUR',
 })
 
 const NHIF_REPORT = {
@@ -584,11 +570,11 @@ const NSI_MUNICIPALITIES = {
   url: 'https://www.nsi.bg/statistical-data/206/651',
 }
 
-const municipalitiesDescription = (year: number, articles: { transfers: LocalizedText; delegated: LocalizedText }, leva: boolean): LocalizedText => ({
+const municipalitiesDescription = (year: number, articles: { transfers: LocalizedText; delegated: LocalizedText }, leva: boolean, residentsAt: number): LocalizedText => ({
   bg: [
     `Парите, които държавният бюджет за ${year} г. превежда на всяка от 265-те общини (${articles.transfers.bg} от Закона за държавния бюджет): обща субсидия за делегираните от държавата дейности — училища, детски градини, социални услуги, общинска администрация и др., по функции според ${articles.delegated.bg}; обща изравнителна субсидия; целева субсидия за капиталови разходи; средства за зимното поддържане на общинските пътища и целеви трансфер за минималната работна заплата.`,
     'Това са само трансферите от централния бюджет. Общините харчат и собствени приходи (местни данъци и такси) и европейски средства, които не са тук, както и пари, отпуснати през годината с решения на Министерския съвет или по Инвестиционната програма за общински проекти.',
-    `Сумите на жител са спрямо населението на общината към 31 декември ${year - 1} г. (НСИ).`,
+    `Сумите на жител са спрямо населението на общината към 31 декември ${residentsAt} г. (НСИ${residentsAt < year - 1 ? ', последните данни' : ''}).`,
     leva ? LEVA.bg : null,
   ]
     .filter(Boolean)
@@ -596,14 +582,14 @@ const municipalitiesDescription = (year: number, articles: { transfers: Localize
   en: [
     `The money the ${year} State Budget sends to each of the 265 municipalities (${articles.transfers.en} of the State Budget Act): the general subsidy for state-delegated activities — schools, kindergartens, social services, municipal administration etc., by function as set in ${articles.delegated.en}; the general equalising subsidy; the targeted subsidy for capital spending; funds for the winter maintenance of municipal roads; and a targeted transfer for the minimum wage.`,
     'These are transfers from the central budget only. Municipalities also spend their own revenue (local taxes and fees) and EU funds, which are not here, as well as money granted during the year by government decisions or through the municipal investment programme.',
-    `Amounts per resident use the municipality’s population on 31 December ${year - 1} (NSI).`,
+    `Amounts per resident use the municipality’s population on 31 December ${residentsAt} (NSI${residentsAt < year - 1 ? ', the latest figures' : ''}).`,
     leva ? LEVA.en : null,
   ]
     .filter(Boolean)
     .join(' '),
 })
 
-const municipalities = (year: number, idMat: number, gazette: LocalizedText, articles: { transfers: LocalizedText; delegated: LocalizedText }, budget: Dataset, retrieved: string) =>
+const municipalities = (year: number, idMat: number, gazette: LocalizedText, articles: { transfers: LocalizedText; delegated: LocalizedText }, budget: Dataset, retrieved: string, residentsAt = year - 1) =>
   buildMunicipalities({
     id: `municipalities-${year}`,
     year,
@@ -611,12 +597,12 @@ const municipalities = (year: number, idMat: number, gazette: LocalizedText, art
     delegated: src(`budget-${year}/municipal-delegated-${year}.csv`),
     register: municipalRegister,
     articles,
-    residentsAt: year - 1,
+    residentsAt,
     publicTotal: publicTotal(budget),
     macro: macro(year),
     title: t(`Общини ${year}`, `Municipalities ${year}`),
     subtitle: t('Трансфери от централния бюджет към общините', 'Transfers from the central budget to municipalities'),
-    description: municipalitiesDescription(year, articles, year < 2026),
+    description: municipalitiesDescription(year, articles, year < 2026, residentsAt),
     sources: [
       {
         name: t(
@@ -643,84 +629,67 @@ const municipalities2026 = municipalities(
   '2026-07-31',
 )
 
-// ---------- the 2027 draft State Budget Act (Council of Ministers' version) ----------
-
 const ministries2027 = buildMinistries({
   id: 'ministries-2027',
   year: 2027,
-  stage: 'draft',
+  stage: 'law',
   file: src('budget-2027/state-budget-2027-spending-units.csv'),
   unit: 'kEUR',
+  programmes: {
+    structure: src('budget-2027/state-budget-2027-programmes.csv'),
+    lines: src('budget-2027/state-budget-2027-programme-lines.csv'),
+    idsBefore: [2026, 2025, 2024].map((year) => src(`budget-${year}/state-budget-${year}-programmes.csv`)),
+  },
   transfers: {
     file: src('budget-2027/state-budget-2027-university-transfers.csv'),
     seeAlso: {
       '1700': t(
-        'Всеки университет е показан поотделно в „Бюджет 2027 (проект)“ › Образование › Държавни университети (субсидия), а БАН — в Държавно управление, дълг и ЕС › Общи държавни служби › Наука.',
-        'Each university is shown in “Budget 2027 (draft)” › Education › State universities (subsidy), and the Academy in Government, debt & EU › General public services › Science.',
+        'Всеки университет е показан поотделно в „Бюджет 2027“ › Образование › Държавни университети (субсидия), а БАН — в Държавно управление, дълг и ЕС › Общи държавни служби › Наука.',
+        'Each university is shown in “Budget 2027” › Education › State universities (subsidy), and the Academy in Government, debt & EU › General public services › Science.',
       ),
     },
   },
   unitNotes: {
     judiciary: t(
-      'Законопроектът съдържа и варианта на Висшия съдебен съвет: 868,1 млн. € разходи. Тук е вариантът на Министерския съвет — 752,2 млн. €.',
-      'The bill also prints the Supreme Judicial Council’s own version: €868.1 m of spending. Shown here is the Council of Ministers’ version, €752.2 m.',
+      'По органи (чл. 2, ал. 3 от закона): съдилища 380,6 млн. €; прокуратура 267,6 млн. €; Висш съдебен съвет 47,0 млн. €; Върховен административен съд 24,1 млн. €; Върховен касационен съд 20,4 млн. €; Инспекторат към Висшия съдебен съвет 8,5 млн. €; Национален институт на правосъдието 3,6 млн. €; резерв 0,5 млн. €.',
+      'By body (art. 2(3) of the act): courts €380.6 m; prosecution €267.6 m; Supreme Judicial Council €47.0 m; Supreme Administrative Court €24.1 m; Supreme Court of Cassation €20.4 m; Inspectorate to the Supreme Judicial Council €8.5 m; National Institute of Justice €3.6 m; reserve €0.5 m.',
     ),
   },
   publicTotal: publicTotal(budget2027),
   macro: macro(2027),
-  title: t('Министерства 2027 (проект)', 'Ministries 2027 (draft)'),
-  subtitle: t('Разходи на министерствата и ведомствата по проекта на Закона за държавния бюджет', 'Spending of ministries and agencies in the draft State Budget Act'),
-  description: {
-    bg: [
-      'Бюджетите на 47-те министерства и ведомства (първостепенни разпоредители) по проекта на Закона за държавния бюджет за 2027 г. (чл. 2–48), по политики и функционални области — по варианта на Министерския съвет.',
-      DRAFT_2027_NOTE.bg,
-      'Бюджетните програми се определят едва след приемането на закона (с постановлението за изпълнението на бюджета), затова тук няма разделяне по програми.',
-      'Не включва пенсиите (НОИ), здравната каса, общините, европейските средства, лихвите и вноската в ЕС.',
-    ].join(' '),
-    en: [
-      'The budgets of the 47 ministries and agencies (first-level spending units) in the draft 2027 State Budget Act (art. 2–48), by policy and functional area — in the Council of Ministers’ version.',
-      DRAFT_2027_NOTE.en,
-      'Budget programmes are set only after the act is adopted (by the decree on implementing the budget), so there is no split by programme here.',
-      'Pensions, the health insurance fund, municipalities, EU funds, interest and the EU contribution are not included.',
-    ].join(' '),
-  },
-  sources: [DRAFT_2027, DRAFT_2027_PDF],
-  sourceShort: t('Проект на Закон за държавния бюджет 2027 (6.11.2026) — министерства', 'Draft 2027 State Budget Act (6 Nov 2026) — ministries'),
-  retrieved: '2026-11-14',
+  title: t('Министерства 2027', 'Ministries 2027'),
+  subtitle: t('Разходи на министерствата и ведомствата по Закона за държавния бюджет', 'Spending of ministries and agencies under the State Budget Act'),
+  description: ministriesDescription(
+    2027,
+    47,
+    false,
+    t(
+      'За 43 от тях — и по бюджетни програми, а всяка програма — по ведомствени разходи (персонал, издръжка, капиталови разходи) и администрирани разходи (помощи, субсидии, вноски и други плащания, които ведомството управлява). Това са програмните бюджети, внесени със законопроекта: постановлението с окончателните още не е обнародвано. Сборът им е равен на закона; единствената промяна, направена от Народното събрание — повече средства за вероизповеданията — е показана отделно. Народното събрание, съдебната власт, Държавната агенция „Разузнаване“ и Комисията за финансов надзор са без програми.',
+      'For 43 of them also by budget programme, and each programme by departmental spending (staff, running costs, capital) and administered spending (benefits, subsidies, contributions and other payments the body manages). These are the programme budgets submitted with the bill: the decree with the final ones is not published yet. They add up to the act; the one change Parliament made — more money for religious denominations — is shown separately. Parliament, the judiciary, the State Intelligence Agency and the Financial Supervision Commission have no programmes.',
+    ),
+  ),
+  sources: [
+    {
+      name: t('Закон за държавния бюджет на Република България за 2027 г., чл. 2–48 (ДВ, бр. 115/2026)', 'State Budget Act 2027, art. 2–48 (State Gazette 115/2026)'),
+      url: ZDB_2027,
+    },
+    {
+      name: t(
+        'Законопроект за държавния бюджет за 2027 г. (№ 52-602-01-71), приложени проекти на бюджети на първостепенните разпоредители в програмен формат',
+        'State Budget bill 2027 (no. 52-602-01-71), the spending units’ draft budgets in programme format attached to it',
+      ),
+      url: 'https://www.parliament.bg/bg/bills/ID/167645',
+    },
+  ],
+  sourceShort: t(
+    'Закон за държавния бюджет 2027 и програмните бюджети към законопроекта — министерства и програми',
+    '2027 State Budget Act and the programme budgets from the bill — ministries and programmes',
+  ),
+  retrieved: '2026-12-25',
 })
 
-const municipalities2027 = buildMunicipalities({
-  id: 'municipalities-2027',
-  year: 2027,
-  stage: 'draft',
-  transfers: src('budget-2027/municipal-transfers-2027.csv'),
-  delegated: src('budget-2027/municipal-delegated-2027.csv'),
-  register: municipalRegister,
-  articles: { transfers: t('чл. 52', 'Art. 52'), delegated: t('чл. 53', 'Art. 53') },
-  // The latest population figures (NSI) are for 31 December 2025.
-  residentsAt: 2025,
-  publicTotal: publicTotal(budget2027),
-  macro: macro(2027),
-  title: t('Общини 2027 (проект)', 'Municipalities 2027 (draft)'),
-  subtitle: t('Трансфери от централния бюджет към общините по проектобюджета', 'Transfers from the central budget to municipalities in the draft budget'),
-  description: {
-    bg: [
-      'Парите, които проектът на държавния бюджет за 2027 г. предвижда за всяка от 265-те общини (чл. 52 от законопроекта): обща субсидия за делегираните от държавата дейности — училища, детски градини, социални услуги, общинска администрация и др., по функции според чл. 53; обща изравнителна субсидия; целева субсидия за капиталови разходи и средства за зимното поддържане на общинските пътища. За разлика от 2024–2026 г. проектът няма отделен целеви трансфер за други разходи за местни дейности (досега — за минималната работна заплата).',
-      DRAFT_2027_NOTE.bg,
-      'Това са само трансферите от централния бюджет. Общините харчат и собствени приходи (местни данъци и такси) и европейски средства, които не са тук, както и пари, отпуснати през годината с решения на Министерския съвет или по Инвестиционната програма за общински проекти.',
-      'Сумите на жител са спрямо населението на общината към 31 декември 2025 г. (НСИ, последните данни).',
-    ].join(' '),
-    en: [
-      'The money the draft 2027 State Budget plans for each of the 265 municipalities (art. 52 of the bill): the general subsidy for state-delegated activities — schools, kindergartens, social services, municipal administration etc., by function as set in art. 53; the general equalising subsidy; the targeted subsidy for capital spending; and funds for the winter maintenance of municipal roads. Unlike 2024–2026, the draft has no separate targeted transfer for other spending on local activities (so far, for the minimum wage).',
-      DRAFT_2027_NOTE.en,
-      'These are transfers from the central budget only. Municipalities also spend their own revenue (local taxes and fees) and EU funds, which are not here, as well as money granted during the year by government decisions or through the municipal investment programme.',
-      'Amounts per resident use the municipality’s population on 31 December 2025 (NSI, the latest figures).',
-    ].join(' '),
-  },
-  sources: [DRAFT_2027, DRAFT_2027_PDF, NSI_MUNICIPALITIES],
-  sourceShort: t('Проект на Закон за държавния бюджет 2027 (6.11.2026), чл. 52 — трансфери за общините', 'Draft 2027 State Budget Act (6 Nov 2026), art. 52 — transfers to municipalities'),
-  retrieved: '2026-11-14',
-})
+// The latest population figures (NSI) are for 31 December 2025.
+const municipalities2027 = municipalities(2027, 248496, DV_2027, { transfers: t('чл. 52', 'Art. 52'), delegated: t('чл. 53', 'Art. 53') }, budget2027, '2026-12-25', 2025)
 
 // ---------- the big cities' whole budgets, by ЕБК activity (their own year-end reports) ----------
 

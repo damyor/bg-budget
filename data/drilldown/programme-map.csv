@@ -434,106 +434,201 @@ budget-2025,ministries-2025,cem,,Съвет за електронни медии
 budget-2025,ministries-2025,auditor-oversight,,Комисия за публичен надзор над регистрираните одитори,1460352,g-executive-other,control body: ЕБК 111
 budget-2025,ministries-2025,surveillance-oversight,,Бюро за контрол на специалните разузнавателни средства,1319491,g-executive-other,control body: ЕБК 111
 budget-2027,ministries-2027,mod,,Министерство на отбраната,2987033500,split,
-budget-2027,ministries-2027,mod-defence-capabilities,,Отбранителни способности,2884047100,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,mod-allied-and-international-security,,Съюзна и международна сигурност,102986400,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
+budget-2027,ministries-2027,mod-defence-capabilities,1200.01.00,Отбранителни способности,2884047100,split,
+budget-2027,ministries-2027,p1200-01-01,1200.01.01,Подготовка и използване на въоръжените сили,1179809500,defence,the armed forces: ЕБК 201 defence activities
+budget-2027,ministries-2027,p1200-01-09,1200.01.09,Управление на инвестиционни проекти,1029941200,defence,armament and modernisation projects: ЕБК 201
+budget-2027,ministries-2027,p1200-01-08,1200.01.08,"Административно осигуряване, инфраструктура и управление на риска",472037900,defence,"the ministry's administration, infrastructure and risk management: ЕБК 201/219 (defence administration belongs to the defence function)"
+budget-2027,ministries-2027,p1200-01-04,1200.01.04,Медицинско осигуряване,90852500,h-other,military medicine (the Military Medical Academy and its hospitals): ЕБК 4xx health activities
+budget-2027,ministries-2027,p1200-01-03,1200.01.03,Военна полиция,41851300,left out,"military police: a service under the minister, outside the armed forces; ЕБК activity not certain (defence 201/219 or internal security 239), and about €83 m of the ministry's 2025 actual was booked outside the defence function, not identified"
+budget-2027,ministries-2027,p1200-01-05,1200.01.05,Военно-патриотично възпитание и военно-почивно дело,30732100,left out,"mixed: military clubs, museum and ensembles (culture, ЕБК 7xx) and military holiday homes (recreation, 701)"
+budget-2027,ministries-2027,p1200-01-02,1200.01.02,Управление на човешките ресурси и резерв,18352300,defence,human resources and the reserve: ЕБК 201/207
+budget-2027,ministries-2027,p1200-01-07,1200.01.07,Военно образование,10895800,ed-other,"military education: ЕБК 3xx (the schools themselves get transfers, art. 11(4), not counted here)"
+budget-2027,ministries-2027,p1200-01-06,1200.01.06,Изследвания и технологии,9574500,defence,defence research and technology: ЕБК 215
+budget-2027,ministries-2027,mod-allied-and-international-security,1200.02.00,Съюзна и международна сигурност,102986400,split,
+budget-2027,ministries-2027,p1200-02-02,1200.02.02,Военно разузнаване,60143400,left out,"military intelligence: a service under the minister, outside the armed forces; ЕБК activity not certain (defence 201/219 or internal security 239), and about €83 m of the ministry's 2025 actual was booked outside the defence function, not identified"
+budget-2027,ministries-2027,p1200-02-01,1200.02.01,Членство в НАТО и ЕС и международно сътрудничество,42843000,defence,"NATO and EU membership, contributions to their budgets: ЕБК 205"
 budget-2027,ministries-2027,molsp,,Министерство на труда и социалната политика,2357706100,split,
-budget-2027,ministries-2027,molsp-people-with-disabilities,,Хора с увреждания,1460375200,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,molsp-social-inclusion,,Социално включване,494577400,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,molsp-social-assistance-and-gender-equality,,Социално подпомагане и равнопоставеност,288141900,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,molsp-labour-market-and-employment,,Пазар на труда и заетост,86086000,s-svc-rest,employment programmes and the Employment Agency: ЕБК 532/533/559
-budget-2027,ministries-2027,molsp-labour-relations,,Трудови отношения,18704500,s-svc-rest,working conditions and labour inspection: ЕБК 531 (prevention of accidents at work and occupational diseases)
-budget-2027,ministries-2027,molsp-administration,,Администрация,9089700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,molsp-living-standards-and-demography,,Жизнено равнище и демография,731400,left out,"demography and incomes policy: small, ЕБК uncertain (142 planning or 559)"
+budget-2027,ministries-2027,molsp-people-with-disabilities,1500.04.00,Хора с увреждания,1460375200,split,
+budget-2027,ministries-2027,p1500-04-01-personal-assistance-scheme,,Механизъм лична помощ,777205400,s-svc-other,"personal assistance (Закон за личната помощ): ЕБК 562 personal assistants, sub-function В (services); paid through the municipalities — not part of the delegated social services shown separately"
+budget-2027,ministries-2027,p1500-04-01-financial-support-for-people-with-permanent,,Финансова подкрепа за хора с трайни увреждания,655458700,s-ben-assistance,benefits under the Persons with Disabilities Act: ЕБК 513
+budget-2027,ministries-2027,p1500-04-01-staff,,Персонал,15562400,s-svc-other,"staff administering disability benefits: ЕБК 522 (social assistance directorates, sub-function В)"
+budget-2027,ministries-2027,p1500-04-01-subsidies-to-companies-under-the-persons-with,,Субсидии за предприятия по Закона за хората с увреждания,4563100,left out,"small item of the programme (subsidies to organisations and enterprises, rehabilitation), or its running and capital costs: ЕБК uncertain or too small, left out"
+budget-2027,ministries-2027,p1500-04-01-targeted-aid-for-people-with-permanent,,Целеви помощи за хора с трайни увреждания,2695500,s-ben-assistance,benefits under the Persons with Disabilities Act: ЕБК 513
+budget-2027,ministries-2027,p1500-04-01-subsidies-to-national-disability-organisations,,Субсидии за национално представителните организации на хората с увреждания,2607300,left out,"small item of the programme (subsidies to organisations and enterprises, rehabilitation), or its running and capital costs: ЕБК uncertain or too small, left out"
+budget-2027,ministries-2027,p1500-04-01-accessible-housing-and-personal-mobility,,Достъпна жилищна среда и лична мобилност,1278200,s-ben-assistance,targeted aid under the Persons with Disabilities Act: ЕБК 513
+budget-2027,ministries-2027,p1500-04-01-running,,Издръжка,774500,left out,"small item of the programme (subsidies to organisations and enterprises, rehabilitation), or its running and capital costs: ЕБК uncertain or too small, left out"
+budget-2027,ministries-2027,p1500-04-01-rehabilitation-and-integration-of-people-with,,Рехабилитация и интеграция на хората с увреждания,204500,left out,"small item of the programme (subsidies to organisations and enterprises, rehabilitation), or its running and capital costs: ЕБК uncertain or too small, left out"
+budget-2027,ministries-2027,p1500-04-01-capital,,Капиталови разходи,25600,left out,"small item of the programme (subsidies to organisations and enterprises, rehabilitation), or its running and capital costs: ЕБК uncertain or too small, left out"
+budget-2027,ministries-2027,molsp-social-inclusion,1500.05.00,Социално включване,494577400,split,
+budget-2027,ministries-2027,p1500-05-01-monthly-benefit-for-a-child-with-a-permanent,,Месечни помощи за дете с трайно увреждане,163014700,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-monthly-child-benefit-until-secondary-school,,Месечни помощи за дете до завършване на средно образование,160887000,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-staff,,Персонал,53139700,s-svc-other,staff administering family and child benefits: ЕБК 522
+budget-2027,ministries-2027,p1500-05-01-one-off-grant-for-pupils-art-10a,,Еднократна помощ за ученици (чл. 10а),36399600,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-one-off-birth-grant,,Еднократна помощ при раждане на дете,28092600,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-monthly-benefit-for-a-child-under-1,,Месечни помощи за дете до 1 година,22743200,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-child-protection-assistance,,Помощи за закрила на детето,10689200,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-one-off-grant-for-pupils-enrolled-in-8th-grade,,"Еднократна помощ за ученици, записани в осми клас",8749900,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-monthly-benefit-for-a-child-without-a-survivor-s,,Месечни помощи за дете без наследствена пенсия,3650900,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-running,,Издръжка,2573300,left out,"the programme's running costs: small, left out"
+budget-2027,ministries-2027,p1500-05-01-one-off-pregnancy-grant,,Еднократна помощ при бременност,1815000,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-one-off-grant-for-twins,,Еднократна помощ за отглеждане на близнаци,1288500,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-one-off-grant-for-student-mothers,,Еднократна помощ за майки студентки,736200,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-one-free-trip-a-year-for-mothers-of-large,,Безплатно пътуване веднъж годишно за многодетни майки,341000,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-one-off-adoption-grant,,Еднократна помощ при осиновяване на дете,165300,s-ben-assistance,family and child benefits: ЕБК 511 (Family Allowances for Children Act) / 515 (Child Protection Act)
+budget-2027,ministries-2027,p1500-05-01-national-child-helpline-116-111,,Национална телефонна линия за деца 116 111,161000,left out,"child-protection service (ЕБК 538): small, left out"
+budget-2027,ministries-2027,p1500-05-01-children-s-council-and-inspections,,Съвет на децата и проверки в страната,92000,left out,"child-protection activity (ЕБК 538): small, left out"
+budget-2027,ministries-2027,p1500-05-01-capital,,Капиталови разходи,38300,left out,"the programme's capital costs: small, left out"
+budget-2027,ministries-2027,molsp-social-assistance-and-gender-equality,1500.03.00,Социално подпомагане и равнопоставеност,288141900,split,
+budget-2027,ministries-2027,p1500-03-01,1500.03.01,Социални помощи,287993900,split,
+budget-2027,ministries-2027,p1500-03-01-heating-aid,,Помощи за отопление,132611600,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-monthly-social-assistance,,Месечни социални помощи,89553100,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-staff,,Персонал,35445800,s-svc-other,staff administering social assistance: ЕБК 522
+budget-2027,ministries-2027,p1500-03-01-one-off-social-assistance,,Еднократни социални помощи,19935000,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-social-inclusion-programmes-and-projects,,Социални програми и проекти за включване,2740500,left out,"programmes and projects, not benefits: ЕБК uncertain, small"
+budget-2027,ministries-2027,p1500-03-01-medicines-dental-care-and-death-grants-for,,"Лекарства, зъболечение и помощ при смърт за ветерани и военноинвалиди",1865200,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-assistance-for-diagnosis-and-treatment,,Помощи за диагностика и лечение,1789500,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-running,,Издръжка,1595500,left out,"the programme's running costs: small, left out"
+budget-2027,ministries-2027,p1500-03-01-capital,,Капиталови разходи,1062100,left out,"the programme's capital costs: small, left out"
+budget-2027,ministries-2027,p1500-03-01-aid-when-an-unemployed-member-of-a-family-on,,Помощ за започнал работа член на семейство на социални помощи,945800,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-aid-for-young-people-leaving-residential-care,,"Помощ за младежи, напуснали резидентна грижа",398700,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-01-rent-assistance,,Помощи за наем,51100,s-ben-assistance,social assistance: ЕБК 512 (Social Assistance Act) / 514 / 516–519
+budget-2027,ministries-2027,p1500-03-02,1500.03.02,Равнопоставеност на жените и мъжете,148000,left out,"gender equality: small, ЕБК uncertain"
+budget-2027,ministries-2027,molsp-labour-market-and-employment,1500.01.00,Пазар на труда и заетост,86086000,s-svc-other,employment programmes and the Employment Agency: ЕБК 532/533/559
+budget-2027,ministries-2027,molsp-labour-relations,1500.02.00,Трудови отношения,18704500,s-svc-other,working conditions and labour inspection: ЕБК 531 (prevention of accidents at work and occupational diseases)
+budget-2027,ministries-2027,molsp-administration,1500.07.00,Администрация,9089700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,molsp-living-standards-and-demography,1500.06.00,Жизнено равнище и демография,731400,left out,"demography and incomes policy: small, ЕБК uncertain (142 planning or 559)"
 budget-2027,ministries-2027,moi,,Министерство на вътрешните работи,2104824300,split,
-budget-2027,ministries-2027,moi-fighting-crime-and-keeping-public-order,,Борба с престъпността и обществен ред,1211741100,o-police,police: ЕБК 221
-budget-2027,ministries-2027,moi-fire-safety-and-civil-protection,,Пожарна безопасност и защита при бедствия,351975200,o-police,"the fire service: ЕБК 224 (fire protection, in the police group); its civil-protection share is not separable and small (the state budget spent €13.5 m on civil protection in 2025)"
-budget-2027,ministries-2027,moi-border-protection-and-migration,,Охрана на границите и миграция,339674600,o-police,border police and migration: ЕБК 221/239
-budget-2027,ministries-2027,moi-running-and-developing-the-interior-ministry,,Управление и развитие на МВР,201433400,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
+budget-2027,ministries-2027,moi-fighting-crime-and-keeping-public-order,1300.01.00,Борба с престъпността и обществен ред,1211741100,o-police,police: ЕБК 221
+budget-2027,ministries-2027,moi-fire-safety-and-civil-protection,1300.03.00,Пожарна безопасност и защита при бедствия,351975200,o-police,"the fire service: ЕБК 224 (fire protection, in the police group); its civil-protection share is not separable and small (the state budget spent €13.5 m on civil protection in 2025)"
+budget-2027,ministries-2027,moi-border-protection-and-migration,1300.02.00,Охрана на границите и миграция,339674600,o-police,border police and migration: ЕБК 221/239
+budget-2027,ministries-2027,moi-running-and-developing-the-interior-ministry,1300.04.00,Управление и развитие на МВР,201433400,split,
+budget-2027,ministries-2027,p1300-04-01,1300.04.01,Информационно осигуряване и административно обслужване,134490200,o-police,the ministry's information systems and administrative services: the interior ministry's spending is in the police function apart from its hospital and academy (2025 cross-check)
+budget-2027,ministries-2027,p1300-04-02,1300.04.02,Медицинско обслужване,37847200,h-other,the ministry's Medical Institute (a hospital): ЕБК 4xx
+budget-2027,ministries-2027,p1300-04-03,1300.04.03,"Научни изследвания, обучение и квалификация",29096000,left out,"mixed: the ministry's academy (higher education, ЕБК 341) and research institutes (ЕБК 225)"
 budget-2027,ministries-2027,mrdpw,,Министерство на регионалното развитие и благоустройството,1210251600,split,
-budget-2027,ministries-2027,mrdpw-roads-and-technical-infrastructure,,Пътища и техническа инфраструктура,1186103700,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,mrdpw-administration-and-coordination,,Администрация и координация,17407700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,mrdpw-regional-development,,Регионално развитие,6740200,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
+budget-2027,ministries-2027,mrdpw-roads-and-technical-infrastructure,2100.02.00,Пътища и техническа инфраструктура,1186103700,split,
+budget-2027,ministries-2027,p2100-02-01,2100.02.01,Рехабилитация и изграждане на пътна инфраструктура,1098885600,e-transport,national roads (Road Infrastructure Agency): ЕБК 832
+budget-2027,ministries-2027,p2100-02-02,2100.02.02,"Устройство на територията, геозащита, водоснабдяване и канализация",76085000,left out,"mixed: spatial planning, water supply and sewerage (ЕБК 601/603, housing) and landslide protection (624, environment)"
+budget-2027,ministries-2027,p2100-02-03,2100.02.03,Контрол на строителните продукти и инвестиционния процес,11133100,c-housing,construction control (ДНСК): ЕБК 601; not 852 — the whole industry-and-construction sub-function is €1.5 m
+budget-2027,ministries-2027,mrdpw-administration-and-coordination,2100.03.00,Администрация и координация,17407700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,mrdpw-regional-development,2100.01.00,Регионално развитие,6740200,split,
+budget-2027,ministries-2027,p2100-01-02,2100.01.02,Жилищни условия на маргинализирани групи,3789400,c-housing,"renovation of residential buildings, housing of marginalised groups: ЕБК 601/619"
+budget-2027,ministries-2027,p2100-01-01,2100.01.01,"Стратегическо планиране, децентрализация и териториално сътрудничество",1622700,left out,"strategic planning and territorial cooperation: small, ЕБК uncertain (106 or 619)"
+budget-2027,ministries-2027,p2100-01-03,2100.01.03,"Държавна собственост, публично-частно партньорство и концесии",1328100,left out,"state property, PPP and concessions: small, ЕБК uncertain"
 budget-2027,ministries-2027,mes,,Министерство на образованието и науката,918253400,split,
-budget-2027,ministries-2027,mes-pre-school-and-school-education,,Предучилищно и училищно образование,794972900,ed-other,"state schools, national education programmes, textbooks, Bulgarian schools abroad: ЕБК 3xx; none of it is the delegated school funding shown by municipality"
-budget-2027,ministries-2027,mes-higher-education-and-research,,Висше образование и наука,116324800,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,mes-administration,,Администрация,6955700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,mes-pre-school-and-school-education,1700.01.00,Предучилищно и училищно образование,794972900,ed-other,"state schools, national education programmes, textbooks, Bulgarian schools abroad: ЕБК 3xx; none of it is the delegated school funding shown by municipality"
+budget-2027,ministries-2027,mes-higher-education-and-research,1700.02.00,Висше образование и наука,116324800,split,
+budget-2027,ministries-2027,p1700-02-04,1700.02.04,Национален научен потенциал и връзка образование – наука – бизнес,71377700,g-science-other,national research capacity: ЕБК 161/162 (science)
+budget-2027,ministries-2027,p1700-02-02,1700.02.02,Студентско подпомагане,16366500,ed-other,"student support (canteens, dormitories, loans): ЕБК 341/389"
+budget-2027,ministries-2027,p1700-02-01,1700.02.01,Достъп и качество във висшето образование,15431600,ed-other,higher education: ЕБК 341 (its investment grants to universities are not the art. 16(4) subsidies shown under the universities)
+budget-2027,ministries-2027,p1700-02-05,1700.02.05,Интегриране в европейското изследователско пространство,10151900,g-science-other,"European research area, CERN and other memberships, scientific institutes: ЕБК 162/168 (science)"
+budget-2027,ministries-2027,p1700-02-03,1700.02.03,Международен образователен обмен,2997100,ed-other,international educational exchange: ЕБК 388/389
+budget-2027,ministries-2027,mes-administration,1700.03.00,Администрация,6955700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
 budget-2027,ministries-2027,judiciary,,Съдебна власт,752184000,o-judiciary,"the judiciary (courts, prosecution, Supreme Judicial Council …): ЕБК 241–259"
 budget-2027,ministries-2027,moh,,Министерство на здравеопазването,724948700,split,
-budget-2027,ministries-2027,moh-diagnostics-and-treatment,,Диагностика и лечение,590264300,h-other,"emergency care, state hospitals, blood centres, homes for children: ЕБК 4xx; hospital subsidies go to hospitals (companies), not to the NHIF"
-budget-2027,ministries-2027,moh-public-health-and-prevention,,Обществено здраве и профилактика,86041800,h-other,"regional health inspectorates, national centres, prevention: ЕБК 430/436/467"
-budget-2027,ministries-2027,moh-medicines-and-medical-devices,,Лекарства и медицински изделия,25793900,h-other,"central purchase of medicines, drug agency: ЕБК 4xx"
-budget-2027,ministries-2027,moh-administration,,Администрация,22848700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,motc,,Министерство на транспорта и съобщенията,575982700,split,
-budget-2027,ministries-2027,motc-transport,,Транспорт,498576800,e-transport,"rail, ports, air and road transport: ЕБК 831–837; subsidies to state railway companies, which are outside the КФП"
-budget-2027,ministries-2027,motc-communications-and-digital-connectivity,,Съобщения и цифрова свързаност,59129900,e-transport,postal services: ЕБК 839
-budget-2027,ministries-2027,motc-administration-medical-and-psychological-assessm,,"Администрация, медицинска и психологическа експертиза",18276000,left out,"mixed: central administration (ЕБК 108, function I) and the medical and psychological assessment of transport staff"
+budget-2027,ministries-2027,moh-diagnostics-and-treatment,1600.02.00,Диагностика и лечение,590264300,h-other,"emergency care, state hospitals, blood centres, homes for children: ЕБК 4xx; hospital subsidies go to hospitals (companies), not to the NHIF"
+budget-2027,ministries-2027,moh-public-health-and-prevention,1600.01.00,Обществено здраве и профилактика,86041800,h-other,"regional health inspectorates, national centres, prevention: ЕБК 430/436/467"
+budget-2027,ministries-2027,moh-medicines-and-medical-devices,1600.03.00,Лекарства и медицински изделия,25793900,h-other,"central purchase of medicines, drug agency: ЕБК 4xx"
+budget-2027,ministries-2027,moh-administration,1600.04.00,Администрация,22848700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,motc,,Министерство на транспорта и съобщенията,627729100,split,
+budget-2027,ministries-2027,motc-transport,2300.01.00,Транспорт,550323200,e-transport,"rail, ports, air and road transport: ЕБК 831–837; subsidies to state railway companies, which are outside the КФП"
+budget-2027,ministries-2027,motc-communications-and-digital-connectivity,2300.02.00,Съобщения и цифрова свързаност,59129900,e-transport,postal services: ЕБК 839
+budget-2027,ministries-2027,motc-administration-medical-and-psychological-assessm,2300.03.00,"Администрация, медицинска и психологическа експертиза",18276000,left out,"mixed: central administration (ЕБК 108, function I) and the medical and psychological assessment of transport staff"
 budget-2027,ministries-2027,mof,,Министерство на финансите,442821700,split,
-budget-2027,ministries-2027,mof-collecting-taxes-and-customs-duties,,"Събиране на данъци и мита (НАП, Митници)",314539700,g-executive-other,"the National Revenue Agency and Customs: central government bodies, ЕБК 101 (function I)"
-budget-2027,ministries-2027,mof-sustainable-and-transparent-public-finances,,Устойчиви и прозрачни публични финанси,56503700,g-executive-other,"budget, financial control, legal costs of the state: ЕБК 101/111"
-budget-2027,ministries-2027,mof-fighting-financial-fraud-smuggling-and-money-lau,,"Борба с финансови измами, контрабанда и пране на пари",45282400,g-executive-other,Customs' non-fiscal control and EU financial integration: ЕБК 101 (the Customs Agency is one body)
-budget-2027,ministries-2027,mof-administration,,Администрация,22470700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,mof-debt-management,,Управление на дълга,4025200,g-executive-other,debt management staff and credit-rating fees (not interest): ЕБК 101
+budget-2027,ministries-2027,mof-collecting-taxes-and-customs-duties,1000.02.00,"Събиране на данъци и мита (НАП, Митници)",314539700,g-executive-other,"the National Revenue Agency and Customs: central government bodies, ЕБК 101 (function I)"
+budget-2027,ministries-2027,mof-sustainable-and-transparent-public-finances,1000.01.00,Устойчиви и прозрачни публични финанси,56503700,g-executive-other,"budget, financial control, legal costs of the state: ЕБК 101/111"
+budget-2027,ministries-2027,mof-fighting-financial-fraud-smuggling-and-money-lau,1000.03.00,"Борба с финансови измами, контрабанда и пране на пари",45282400,g-executive-other,Customs' non-fiscal control and EU financial integration: ЕБК 101 (the Customs Agency is one body)
+budget-2027,ministries-2027,mof-administration,1000.06.00,Администрация,22470700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,mof-debt-management,1000.04.00,Управление на дълга,4025200,g-executive-other,debt management staff and credit-rating fees (not interest): ЕБК 101
 budget-2027,ministries-2027,moj,,Министерство на правосъдието,369566900,split,
-budget-2027,ministries-2027,moj-prisons-and-enforcement-of-sentences,,Затвори и изпълнение на наказанията,226557600,o-prisons,all its 2026 programmes go to this box (ПМС № 102/2026); the draft gives the area only
-budget-2027,ministries-2027,moj-justice,,Правосъдие,135288100,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,moj-administration,,Администрация,7721200,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,moc,,Министерство на културата,285724800,split,
-budget-2027,ministries-2027,moc-contemporary-arts-theatres-operas-orchestras,,"Съвременно изкуство (театри, опери, оркестри)",253397100,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,moc-cultural-heritage,,Културно наследство,28547000,c-culture-other,"museums, heritage protection and restoration: ЕБК 739/740/755"
-budget-2027,ministries-2027,moc-administration,,Администрация,3780700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,moj-prisons-and-enforcement-of-sentences,1400.02.00,Затвори и изпълнение на наказанията,226557600,split,
+budget-2027,ministries-2027,p1400-02-01,1400.02.01,Затвори — изолация на правонарушителите,159183900,o-prisons,prisons: ЕБК 261
+budget-2027,ministries-2027,p1400-02-02,1400.02.02,Арести и пробация,67373700,o-prisons,arrests and probation: ЕБК 279
+budget-2027,ministries-2027,moj-justice,1400.01.00,Правосъдие,135288100,split,
+budget-2027,ministries-2027,p1400-01-03,1400.01.03,Охрана на съдебната власт,85195600,o-judiciary,security of the courts (ГД „Охрана“): judicial function (2025 cross-check)
+budget-2027,ministries-2027,p1400-01-02,1400.01.02,Регистри,24260500,left out,"mixed: the Registry Agency keeps the property register (ЕБК 602, housing) and the commercial register (general services)"
+budget-2027,ministries-2027,p1400-01-01,1400.01.01,Правна рамка за функционирането на съдебната система,18978500,left out,mixed: the ministry's legislative work (function I) and state subsidies to political parties; the 2025 actual leaves no room for it in the judicial column
+budget-2027,ministries-2027,p1400-01-04,1400.01.04,Равен достъп до правосъдие,6853500,o-judiciary,legal aid (National Legal Aid Bureau): ЕБК 259
+budget-2027,ministries-2027,moj-administration,1400.03.00,Администрация,7721200,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,moc,,Министерство на културата,307024800,split,
+budget-2027,ministries-2027,moc-contemporary-arts-theatres-operas-orchestras,1800.02.00,"Съвременно изкуство (театри, опери, оркестри)",274697100,split,
+budget-2027,ministries-2027,p1800-02-03,1800.02.03,Сценични изкуства,158688500,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,p1800-02-08,1800.02.08,Обучение на кадри в изкуството и културата,50209000,ed-other,state schools of art and culture: ЕБК 323 (education)
+budget-2027,ministries-2027,p1800-02-02,1800.02.02,Филмово изкуство,32553400,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,p1800-02-04,1800.02.04,"Фестивали, конкурси, събития и чествания",15389200,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,p1800-02-06,1800.02.06,"Българска култура, книжен сектор, библиотеки и читалища",8742100,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,p1800-02-01,1800.02.01,Национален фонд „Култура“,5582100,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,p1800-02-07,1800.02.07,Популяризиране на българската култура в чужбина,3184700,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,p1800-02-05,1800.02.05,Авторско право и сродните му права,348100,c-culture-other,"arts: ЕБК 732–748, 751 (theatres, operas, orchestras, film, libraries, the National Culture Fund, festivals)"
+budget-2027,ministries-2027,moc-cultural-heritage,1800.01.00,Културно наследство,28547000,c-culture-other,"museums, heritage protection and restoration: ЕБК 739/740/755"
+budget-2027,ministries-2027,moc-administration,1800.03.00,Администрация,3780700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
 budget-2027,ministries-2027,state-fund-agriculture,,Държавен фонд „Земеделие“,276560100,split,
-budget-2027,ministries-2027,state-fund-agriculture-agriculture-and-rural-areas-subsidies,,Земеделие и селски райони (субсидии),257853500,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,state-fund-agriculture-administration,,Администрация,18441200,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,state-fund-agriculture-fisheries-and-aquaculture-subsidies,,Рибарство и аквакултури (субсидии),265400,left out,mostly a transfer to municipalities (VAT on fisheries projects); small
+budget-2027,ministries-2027,state-fund-agriculture-agriculture-and-rural-areas-subsidies,8400.01.00,Земеделие и селски райони (субсидии),257853500,split,
+budget-2027,ministries-2027,p8400-01-04,8400.01.04,"Държавни помощи, национални доплащания и САПАРД",228539600,e-agriculture,"state aid, transitional national aid: ЕБК 824/829"
+budget-2027,ministries-2027,p8400-01-01,8400.01.01,Развитие на селските райони,18175700,e-agriculture,the paying agency's rural-development staff (the whole programme in 2027): ЕБК 827
+budget-2027,ministries-2027,p8400-01-02,8400.01.02,Селскостопански пазарни механизми,9389900,e-agriculture,agricultural market measures: ЕБК 829
+budget-2027,ministries-2027,p8400-01-03,8400.01.03,Директни плащания и специфично подпомагане,1748300,e-agriculture,direct payments: ЕБК 824
+budget-2027,ministries-2027,state-fund-agriculture-administration,8400.03.00,Администрация,18441200,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,state-fund-agriculture-fisheries-and-aquaculture-subsidies,8400.02.00,Рибарство и аквакултури (субсидии),265400,left out,mostly a transfer to municipalities (VAT on fisheries projects); small
 budget-2027,ministries-2027,mafood,,Министерство на земеделието и храните,200754800,split,
-budget-2027,ministries-2027,mafood-agriculture-and-rural-areas,,Земеделие и селски райони,150733400,e-agriculture,"farming, food-chain safety and veterinary services, irrigation: ЕБК 811–829"
-budget-2027,ministries-2027,mafood-forests-and-wildlife,,Гори и дивеч,26520800,e-agriculture,forests and game: ЕБК 814
-budget-2027,ministries-2027,mafood-administration,,Администрация,18239600,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,mafood-fisheries-and-aquaculture,,Рибарство и аквакултури,5261000,e-agriculture,fisheries agency: ЕБК 815/826
+budget-2027,ministries-2027,mafood-agriculture-and-rural-areas,2200.01.00,Земеделие и селски райони,150733400,e-agriculture,"farming, food-chain safety and veterinary services, irrigation: ЕБК 811–829"
+budget-2027,ministries-2027,mafood-forests-and-wildlife,2200.03.00,Гори и дивеч,26520800,e-agriculture,forests and game: ЕБК 814
+budget-2027,ministries-2027,mafood-administration,2200.04.00,Администрация,18239600,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,mafood-fisheries-and-aquaculture,2200.02.00,Рибарство и аквакултури,5261000,e-agriculture,fisheries agency: ЕБК 815/826
 budget-2027,ministries-2027,mfa,,Министерство на външните работи,146085500,split,
-budget-2027,ministries-2027,mfa-diplomacy-embassies-and-missions,,Дипломация (посолства и представителства),144260600,g-executive-other,"foreign affairs and embassies: ЕБК 115/116; contributions and aid abroad 128 (all in function I, executive bodies)"
-budget-2027,ministries-2027,mfa-public-diplomacy,,Публична дипломация,984500,g-executive-other,public and cultural diplomacy: ЕБК 115
-budget-2027,ministries-2027,mfa-support-for-bulgarian-communities-abroad,,Подкрепа за българите в чужбина,840400,g-services,Bulgarians abroad: ЕБК 144 (general services)
+budget-2027,ministries-2027,mfa-diplomacy-embassies-and-missions,1100.01.00,Дипломация (посолства и представителства),144260600,g-executive-other,"foreign affairs and embassies: ЕБК 115/116; contributions and aid abroad 128 (all in function I, executive bodies)"
+budget-2027,ministries-2027,mfa-public-diplomacy,1100.02.00,Публична дипломация,984500,g-executive-other,public and cultural diplomacy: ЕБК 115
+budget-2027,ministries-2027,mfa-support-for-bulgarian-communities-abroad,1100.03.00,Подкрепа за българите в чужбина,840400,g-services,Bulgarians abroad: ЕБК 144 (general services)
 budget-2027,ministries-2027,dans,,ДАНС (Държавна агенция „Национална сигурност“),131917800,o-police,state security: ЕБК 239 other internal security
-budget-2027,ministries-2027,council-of-ministers,,Министерски съвет,115622000,split,
-budget-2027,ministries-2027,council-of-ministers-religious-denominations,,Вероизповедания,36744200,c-religion,subsidies to religious denominations: ЕБК 762
-budget-2027,ministries-2027,council-of-ministers-regional-governors-administrations,,Областни администрации,28337000,g-executive-other,regional governors: ЕБК 121
-budget-2027,ministries-2027,council-of-ministers-other-programmes,,Други програми,21709900,g-services,refugees agency (ЕБК 145) and other services (149): general services; in the 2025 actual they fit its state-budget column
-budget-2027,ministries-2027,council-of-ministers-running-the-council-of-ministers,,Работа на Министерския съвет,11757500,g-executive-other,the government itself: ЕБК 101
-budget-2027,ministries-2027,council-of-ministers-administration,,Администрация,8628700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,council-of-ministers-state-archives,,Държавни архиви,8143200,c-culture-other,state archives: ЕБК 747 (culture)
-budget-2027,ministries-2027,council-of-ministers-managing-eu-funds,,Управление на средствата от ЕС,301500,g-services,management of foreign aid: ЕБК 146 (general services)
+budget-2027,ministries-2027,council-of-ministers,,Министерски съвет,129556900,split,
+budget-2027,ministries-2027,council-of-ministers-religious-denominations,0300.04.00,Вероизповедания,50679100,c-religion,subsidies to religious denominations: ЕБК 762
+budget-2027,ministries-2027,council-of-ministers-regional-governors-administrations,0300.03.00,Областни администрации,28337000,g-executive-other,regional governors: ЕБК 121
+budget-2027,ministries-2027,council-of-ministers-other-programmes,0300.07.00,Други програми,21709900,g-services,refugees agency (ЕБК 145) and other services (149): general services; in the 2025 actual they fit its state-budget column
+budget-2027,ministries-2027,council-of-ministers-running-the-council-of-ministers,0300.01.00,Работа на Министерския съвет,11757500,g-executive-other,the government itself: ЕБК 101
+budget-2027,ministries-2027,council-of-ministers-administration,0300.06.00,Администрация,8628700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,council-of-ministers-state-archives,0300.05.00,Държавни архиви,8143200,c-culture-other,state archives: ЕБК 747 (culture)
+budget-2027,ministries-2027,council-of-ministers-managing-eu-funds,0300.02.00,Управление на средствата от ЕС,301500,g-services,management of foreign aid: ЕБК 146 (general services)
 budget-2027,ministries-2027,moys,,Министерство на младежта и спорта,107032900,split,
-budget-2027,ministries-2027,moys-elite-sport,,Спорт за високи постижения,69823300,c-sport,elite sport and Olympic preparation: ЕБК 711–719
-budget-2027,ministries-2027,moys-sport-for-students-and-for-everyone,,Спорт за учащи и за всички,20463900,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,moys-sports-facilities,,Спортни бази и съоръжения,8360300,c-sport,sports facilities: ЕБК 714
-budget-2027,ministries-2027,moys-young-people,,Младежи,5854100,ed-other,"youth programmes: ЕБК 369 other youth activities (function 3, education)"
-budget-2027,ministries-2027,moys-administration,,Администрация,2183700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,moys-international-good-practice-in-sport,,Международни практики в спорта,347600,c-sport,sport: ЕБК 719
+budget-2027,ministries-2027,moys-elite-sport,2500.02.00,Спорт за високи постижения,69823300,c-sport,elite sport and Olympic preparation: ЕБК 711–719
+budget-2027,ministries-2027,moys-sport-for-students-and-for-everyone,2500.01.00,Спорт за учащи и за всички,20463900,split,
+budget-2027,ministries-2027,p2500-01-01,2500.01.01,Спорт за учащи,15583300,left out,school and student sport: education (ЕБК 335/389) or sport (713); the 2025 actual leaves no room for all the ministry's sport in the sport column
+budget-2027,ministries-2027,p2500-01-02,2500.01.02,Спорт в свободното време,4880600,c-sport,sport for all: ЕБК 713
+budget-2027,ministries-2027,moys-sports-facilities,2500.03.00,Спортни бази и съоръжения,8360300,c-sport,sports facilities: ЕБК 714
+budget-2027,ministries-2027,moys-young-people,2500.05.00,Младежи,5854100,ed-other,"youth programmes: ЕБК 369 other youth activities (function 3, education)"
+budget-2027,ministries-2027,moys-administration,2500.06.00,Администрация,2183700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,moys-international-good-practice-in-sport,2500.04.00,Международни практики в спорта,347600,c-sport,sport: ЕБК 719
 budget-2027,ministries-2027,moew,,Министерство на околната среда и водите,78272300,split,
-budget-2027,ministries-2027,moew-environmental-protection,,Опазване на околната среда,30372400,c-environment,"water, waste, air, nature, climate: ЕБК 621–629"
-budget-2027,ministries-2027,moew-other-programmes,,Други програми,20935600,left out,meteorology and hydrology (НИМХ): ЕБК uncertain (science 163 or 149); the 2025 actual leaves no room for it in the environment column
-budget-2027,ministries-2027,moew-administration,,Администрация,16587200,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
-budget-2027,ministries-2027,moew-environmental-monitoring,,Мониторинг на околната среда,10377100,c-environment,environmental monitoring (Executive Environment Agency): ЕБК 621/629
+budget-2027,ministries-2027,moew-environmental-protection,1900.01.00,Опазване на околната среда,30372400,c-environment,"water, waste, air, nature, climate: ЕБК 621–629"
+budget-2027,ministries-2027,moew-other-programmes,1900.03.00,Други програми,20935600,left out,meteorology and hydrology (НИМХ): ЕБК uncertain (science 163 or 149); the 2025 actual leaves no room for it in the environment column
+budget-2027,ministries-2027,moew-administration,1900.04.00,Администрация,16587200,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,moew-environmental-monitoring,1900.02.00,Мониторинг на околната среда,10377100,c-environment,environmental monitoring (Executive Environment Agency): ЕБК 621/629
 budget-2027,ministries-2027,moe,,"Министерство на икономиката, инвестициите и индустрията",72137600,split,
-budget-2027,ministries-2027,moe-economic-development-and-competitiveness,,Икономическо развитие и конкурентоспособност,57348300,left out,"in 2026 its programmes go to different boxes or are left out; the draft gives the area only, so it waits for the 2027 programme budgets"
-budget-2027,ministries-2027,moe-foreign-economic-cooperation,,Външноикономическо сътрудничество,7880400,left out,economic offices abroad: ЕБК uncertain (116 or 898)
-budget-2027,ministries-2027,moe-administration,,Администрация,6908900,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,moe-economic-development-and-competitiveness,2000.01.00,Икономическо развитие и конкурентоспособност,57348300,split,
+budget-2027,ministries-2027,p2000-01-04,2000.01.04,Инфраструктура по качеството,20880200,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,p2000-01-08,2000.01.08,Насърчаване на инвестициите,11974100,left out,"investment promotion, moved from the former Ministry of Innovation and Growth, whose 2025 spending did not fit the economic column; ЕБК uncertain"
+budget-2027,ministries-2027,p2000-01-06,2000.01.06,Държавна собственост,9857900,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,p2000-01-07,2000.01.07,Защита на потребителите,5489600,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,p2000-01-01,2000.01.01,По-леки регулации и по-прости административни услуги,3009400,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,p2000-01-03,2000.01.03,Закрила на индустриалната собственост,2840300,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,p2000-01-02,2000.01.02,Насърчаване на малките и средните предприятия и индустрията,2429600,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,p2000-01-05,2000.01.05,Участие в единния европейски пазар,867200,e-other,"standardisation and metrology, patents, state property, consumer protection, SMEs, the single market: ЕБК 866–898; in the 2025 actual the area (without investment promotion) equals the sub-function's state-budget column"
+budget-2027,ministries-2027,moe-foreign-economic-cooperation,2000.02.00,Външноикономическо сътрудничество,7880400,left out,economic offices abroad: ЕБК uncertain (116 or 898)
+budget-2027,ministries-2027,moe-administration,2000.03.00,Администрация,6908900,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
 budget-2027,ministries-2027,technical-operations,,Държавна агенция „Технически операции“,71196900,o-police,special technical means for the security services: ЕБК 239
 budget-2027,ministries-2027,parliament,,Народно събрание,69657000,g-executive-other,the National Assembly: ЕБК 101/139
 budget-2027,ministries-2027,state-reserve,,Държавен резерв и военновременни запаси,46733500,g-services,state reserves and wartime stocks: ЕБК 147 (general services)
-budget-2027,ministries-2027,nso,,Национална служба за охрана,45950900,o-police,National Protection Service: ЕБК 222
 budget-2027,ministries-2027,mid,,Министерство на иновациите и дигиталната трансформация,45787100,split,
-budget-2027,ministries-2027,mid-digitalising-the-public-sector,,Дигитализация на държавата,21749900,g-executive-other,the administration's e-government and network security (the former e-Government ministry): ЕБК 101/139; the 2025 actual has room for it only in the executive-bodies column
-budget-2027,ministries-2027,mid-innovation-and-technology,,Иновации и технологии,17258100,left out,innovation grants: ЕБК uncertain (science or other economic activities); the 2025 actual leaves no room for it in the economic column
-budget-2027,ministries-2027,mid-administration,,Администрация,6779100,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,mid-digitalising-the-public-sector,7400.02.00,Дигитализация на държавата,21749900,g-executive-other,the administration's e-government and network security (the former e-Government ministry): ЕБК 101/139; the 2025 actual has room for it only in the executive-bodies column
+budget-2027,ministries-2027,mid-innovation-and-technology,7400.01.00,Иновации и технологии,17258100,left out,innovation grants: ЕБК uncertain (science or other economic activities); the 2025 actual leaves no room for it in the economic column
+budget-2027,ministries-2027,mid-administration,7400.00.03,Администрация,6779100,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,nso,,Национална служба за охрана,45430900,o-police,National Protection Service: ЕБК 222
 budget-2027,ministries-2027,moen,,Министерство на енергетиката,41401000,split,
-budget-2027,ministries-2027,moen-energy,,Енергетика,36783300,e-energy,"mining, fuel and energy: ЕБК 801–809 (first grafted in 2026, see data/sources/budget-2026/README.md)"
-budget-2027,ministries-2027,moen-administration,,Администрация,4617700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,moen-energy,2400.01.00,Енергетика,36783300,e-energy,"mining, fuel and energy: ЕБК 801–809 (first grafted in 2026, see data/sources/budget-2026/README.md)"
+budget-2027,ministries-2027,moen-administration,2400.02.00,Администрация,4617700,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
 budget-2027,ministries-2027,intelligence,,Държавна агенция „Разузнаване“,33831800,o-police,State Intelligence Agency: ЕБК 223
 budget-2027,ministries-2027,mot,,Министерство на туризма,23858500,split,
-budget-2027,ministries-2027,mot-tourism-development,,Развитие на туризма,21483400,e-tourism,tourism policy and promotion: ЕБК 861/865
-budget-2027,ministries-2027,mot-administration,,Администрация,2375100,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
+budget-2027,ministries-2027,mot-tourism-development,7100.01.00,Развитие на туризма,21483400,e-tourism,tourism policy and promotion: ЕБК 861/865
+budget-2027,ministries-2027,mot-administration,7100.02.00,Администрация,2375100,g-executive-other,"administration programme of a central body: ЕБК 101–108 (function I, executive bodies)"
 budget-2027,ministries-2027,nsi,,Национален статистически институт,23534500,g-services,statistics: ЕБК 141 (general services)
 budget-2027,ministries-2027,audit-office,,Сметна палата,17436200,g-executive-other,control body: ЕБК 111
 budget-2027,ministries-2027,fsc,,Комисия за финансов надзор,15746000,g-executive-other,control body: ЕБК 111

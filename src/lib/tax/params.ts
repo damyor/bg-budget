@@ -2,7 +2,7 @@ import type { LocalizedText } from '../types'
 
 export interface TaxParams {
   year: number
-  /** law = rules in force; proposed = the government's drafts and budget-procedure assumptions, not yet law. */
+  /** law = adopted rules; proposed = the government's drafts for a year whose budget is not adopted yet. */
   status: 'law' | 'proposed'
   /** Date the parameters below are in force from (ISO). */
   validFrom: string
@@ -62,7 +62,7 @@ function cigarettePack(c: { specificPer1000: number; adValorem: number; minimumP
   return Math.max((c.specificPer1000 * 20) / 1000 + c.adValorem * c.typicalPackPrice, (c.minimumPer1000 * 20) / 1000)
 }
 
-// Rates that have not changed in 2024–2026 (employee born after 1959, third labour category).
+// Rates that have not changed in 2024–2027 (employee born after 1959, third labour category).
 const CONTRIBUTIONS = {
   employee: { pension: 0.0658, illnessMaternity: 0.014, unemployment: 0.004, health: 0.032, pillar2: 0.022 },
   employer: { pension: 0.0822, illnessMaternity: 0.021, unemployment: 0.006, accident: 0.004, health: 0.048, guaranteeFund: 0, pillar2: 0.028 },
@@ -221,81 +221,80 @@ export const TAX_2024: TaxParams = {
   ],
 }
 
-/** The government's November 2026 drafts for 2027 (draft State Budget Act and tax bills) — not yet adopted. */
+/** Parameters in force in Bulgaria from 1 January 2027 (cigarette excise: from 1 March). */
 export const TAX_2027: TaxParams = {
   ...TAX_2026,
   year: 2027,
-  status: 'proposed',
-  // The drafts take effect on 1 January 2027 but change none of the modelled rates; the cigarette
-  // excise step already in law starts on 1 March 2027, so the full set applies from then.
+  // The cigarette excise step already in law starts on 1 March 2027; everything else applies from 1 January.
   validFrom: '2027-03-01',
-  // Stated in the medium-term budget forecast 2027–2029 published with the draft budget (pp. 11, 40);
-  // the 2027 Social Security Budget Act sets it.
+  // Social Security Budget Act 2027, art. 9.
   maxInsurableMonthly: 2400,
+  // Council of Ministers decree 235/2026.
   minWageMonthly: 660,
-  // Q2 2026 average wage grown by the 6.2% forecast for compensation per employee (MoF autumn forecast).
+  // Q2 2026 average wage grown by the 6.2% forecast for compensation per employee (MoF forecast 2027–2029).
   averageWageMonthly: Math.round(1444 * 1.062),
   excise: {
     ...FUEL_AND_ALCOHOL,
-    // Already legislated (SG 69/2026): from 1 March 2027 €82/1000 + 20.5%, at least €126/1000.
+    // SG 69/2026: from 1 March 2027 €82/1000 + 20.5%, at least €126/1000.
     cigarettesPerPack: cigarettePack({ specificPer1000: 82, adValorem: 0.205, minimumPer1000: 126, typicalPackPrice: 4 }),
   },
   notes: {
-    maxInsurable: {
-      bg: '2400 € на месец от 1 януари 2027 г. — по средносрочната бюджетна прогноза 2027–2029, публикувана с проектобюджета на 6.11.2026 г.; законопроектът за бюджета на ДОО за 2027 г., който го определя, още не е публикуван',
-      en: '€2,400 a month from 1 January 2027 — per the medium-term budget forecast 2027–2029 published with the draft budget on 6 Nov 2026; the 2027 Social Security budget bill, which sets it, is not yet published',
-    },
+    maxInsurable: { bg: '2400 € на месец от 1 януари 2027 г.', en: '€2,400 a month from 1 January 2027' },
     averageWage: {
       bg: 'средната заплата за II тримесечие на 2026 г., увеличена с прогнозирания от МФ ръст от 6,2%',
       en: 'the Q2 2026 average wage grown by the 6.2% the Ministry of Finance forecasts',
     },
-    guaranteeFund: { bg: 'приемаме, че и през 2027 г. вноска за фонд „Гарантирани вземания“ няма да се дължи', en: 'we assume no guaranteed-receivables fund contribution in 2027 either' },
+    guaranteeFund: { bg: 'вноска за фонд „Гарантирани вземания“ през 2027 г. не се дължи', en: 'no guaranteed-receivables fund contribution is due in 2027' },
     cigarettes: {
-      bg: 'по вече приетия календар от 1 март 2027 г.: 82 € за 1000 къса плюс 20,5% от цената, но не по-малко от 126 €; при типична цена около 4 € важи минимумът',
-      en: 'per the schedule already in law from 1 March 2027: €82 per 1,000 plus 20.5% of the price, at least €126; at a typical price of about €4 the minimum applies',
+      bg: 'от 1 март 2027 г.: 82 € за 1000 къса плюс 20,5% от цената, но не по-малко от 126 €; при типична цена около 4 € важи минимумът',
+      en: 'from 1 March 2027: €82 per 1,000 plus 20.5% of the price, at least €126; at a typical price of about €4 the minimum applies',
     },
     extra: [
       {
-        bg: 'Правилата за 2027 г. следват проектите на правителството, а не приети закони: проектобюджета за 2027 г. (публикуван от Министерството на финансите на 6.11.2026 г., още не е внесен в Народното събрание) и данъчните законопроекти, внесени в Народното събрание на 5.11.2026 г. Минималната заплата е 660 € (от 620 €), както обяви Министерството на финансите с проектобюджета, в който 660 € е и минималната основна заплата на държавните служители за 2027 г. (чл. 60).',
-        en: 'The 2027 rules follow the government’s drafts, not adopted laws: the draft 2027 budget (published by the Ministry of Finance on 6 Nov 2026, not yet submitted to Parliament) and the tax bills submitted to Parliament on 5 Nov 2026. The minimum wage is €660 (up from €620), as the Ministry of Finance announced with the draft budget, which also sets €660 as the civil-service minimum base pay for 2027 (art. 60).',
+        bg: 'Законите за 2027 г. (ДВ, бр. 110 и 115/2026) запазват ставката на данъка върху доходите (10%), стандартната ставка на ДДС (20%), здравната вноска (8%), вноските за пенсии, болнични и безработица и акцизите върху горивата, бирата и спирта. Минималната заплата става 660 € (от 620,20 €). От 1 януари 2027 г. и държавните служители плащат своята част от осигуровките, затова сметката важи и за тях.',
+        en: 'The acts for 2027 (State Gazette 110 and 115/2026) keep the income tax rate (10%), the standard VAT rate (20%), the health contribution (8%), the pension, sickness and unemployment contributions and the excise on fuel, beer and spirits. The minimum wage becomes €660 (from €620.20). From 1 January 2027 civil servants also pay their own share of the contributions, so the calculation applies to them too.',
       },
       {
-        bg: 'Данъчните законопроекти не променят ставката на данъка върху доходите (10%), ставката на ДДС (20%) и акцизите върху горивата, цигарите, бирата и спирта — в акцизите левовите ставки само се изписват в евро по фиксирания курс. Средносрочната бюджетна прогноза запазва ставките на осигуровките и разпределението им между работодател и работник на нивата от 2026 г. (с изключение на държавните служители и заетите в съдебната власт) и здравноосигурителната вноска от 8%.',
-        en: 'The tax bills keep the income tax rate (10%), the VAT rate (20%) and the excise on fuel, cigarettes, beer and spirits; the excise rates still in leva are only restated in euro at the fixed rate. The medium-term budget forecast keeps the contribution rates and their split between employer and employee at the 2026 levels (except for civil servants and judiciary staff) and the health insurance contribution at 8%.',
+        bg: 'Данъчните облекчения за деца не са включени, защото зависят от семейството. От 2027 г. има и ново — до 2000 € разходи за здраве, образование, култура и спорт на едно дете (до 4000 € за две, до 6000 € за три и повече) се вадят от облагаемия доход, т.е. до 200, 400 или 600 € по-малко данък на година.',
+        en: 'Tax relief for children is not included, as it depends on the family. From 2027 there is a new one: up to €2,000 spent on the health, education, culture and sport of one child (€4,000 for two, €6,000 for three or more) comes off taxable income — up to €200, €400 or €600 less tax a year.',
       },
     ],
   },
   sources: [
     {
-      name: { bg: 'Министерство на финансите — проект на Закон за държавния бюджет за 2027 г.', en: 'Ministry of Finance — draft State Budget Act 2027' },
-      url: 'https://www.minfin.bg/bg/legislation7/632',
+      name: { bg: 'Закон за бюджета на ДОО за 2027 г. (ДВ, бр. 115/2026)', en: 'State Social Security Budget Act 2027 (SG 115/2026)' },
+      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248405',
+    },
+    {
+      name: { bg: 'Закон за бюджета на НЗОК за 2027 г. (ДВ, бр. 115/2026) — здравна вноска', en: 'Health Insurance Fund Budget Act 2027 (SG 115/2026) — health contribution' },
+      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248406',
+    },
+    {
+      name: { bg: 'ПМС № 235 от 29.10.2026 г. — минимална работна заплата 660 €', en: 'Council of Ministers decree 235 of 29 Oct 2026 — minimum wage of €660' },
+      url: 'https://strategy.bg/bg/pris/legal-information/postanovleniia/171372',
+    },
+    {
+      name: { bg: 'ЗИД на ЗДДФЛ (ДВ, бр. 110/2026)', en: 'Act amending the Personal Income Tax Act (SG 110/2026)' },
+      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=247995',
+    },
+    {
+      name: { bg: 'ЗИД на ЗДДС (ДВ, бр. 110/2026)', en: 'Act amending the VAT Act (SG 110/2026)' },
+      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248036',
+    },
+    {
+      name: { bg: 'ЗИД на ЗАДС (ДВ, бр. 110/2026)', en: 'Act amending the Excise Duties Act (SG 110/2026)' },
+      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248035',
+    },
+    {
+      name: { bg: 'Закон за акцизите и данъчните складове, чл. 39 (ред. ДВ, бр. 69/2026) — цигари', en: 'Excise Duties Act, art. 39 (as amended in SG 69/2026) — cigarettes' },
+      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041',
     },
     {
       name: {
-        bg: 'Министерство на финансите — актуализирана средносрочна бюджетна прогноза 2027–2029 г. (мотиви към проектобюджета за 2027 г.)',
-        en: 'Ministry of Finance — updated medium-term budget forecast 2027–2029 (explanatory memorandum to the draft 2027 budget)',
+        bg: 'Министерство на финансите — актуализирана средносрочна бюджетна прогноза 2027–2029 г. (РМС № 868/2026)',
+        en: 'Ministry of Finance — updated medium-term budget forecast 2027–2029 (Council of Ministers decision 868/2026)',
       },
-      url: 'https://www.minfin.bg/upload/65608/UMTBF-2027-2029-motivi.pdf',
-    },
-    {
-      name: { bg: 'Законопроект за изменение и допълнение на ЗДДФЛ (52-602-01-63)', en: 'Bill amending the Personal Income Tax Act (52-602-01-63)' },
-      url: 'https://www.parliament.bg/bg/bills/ID/167627',
-    },
-    {
-      name: { bg: 'Законопроект за изменение и допълнение на ЗДДС (52-602-01-60)', en: 'Bill amending the VAT Act (52-602-01-60)' },
-      url: 'https://www.parliament.bg/bg/bills/ID/167624',
-    },
-    {
-      name: { bg: 'Законопроект за изменение и допълнение на ЗАДС (52-602-01-64)', en: 'Bill amending the Excise Duties Act (52-602-01-64)' },
-      url: 'https://www.parliament.bg/bg/bills/ID/167628',
-    },
-    {
-      name: { bg: 'Фискален съвет — становище за есенната макроикономическа прогноза 2026–2029', en: 'Fiscal Council — opinion on the autumn 2026 macroeconomic forecast' },
-      url: 'https://www.fiscal-council.bg/bg/publikacii/stanovishte-otnosno-esennata-makroikonomicheska-prognoza-na-mf-za-perioda-2026-2029',
-    },
-    {
-      name: { bg: 'Закон за акцизите и данъчните складове, чл. 39 (ред. ДВ, бр. 69/2026)', en: 'Excise Duties Act, art. 39 (as amended in SG 69/2026)' },
-      url: 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041',
+      url: 'https://strategy.bg/bg/pris/legal-information/reseniia/171496',
     },
     ...COMMON_SOURCES,
   ],
@@ -303,7 +302,12 @@ export const TAX_2027: TaxParams = {
 
 export const TAX_PARAMS: Record<number, TaxParams> = { 2024: TAX_2024, 2025: TAX_2025, 2026: TAX_2026, 2027: TAX_2027 }
 export const TAX_YEARS = Object.keys(TAX_PARAMS).map(Number).sort((a, b) => a - b)
-export const CURRENT_TAX_YEAR = 2026
+
+/** The year whose rules apply on a day: the calendar year, within the years there are rules for. */
+export function taxYearOn(day: Date): number {
+  return Math.min(Math.max(day.getFullYear(), TAX_YEARS[0]), TAX_YEARS.at(-1)!)
+}
+export const CURRENT_TAX_YEAR = taxYearOn(new Date())
 
 export function paramsFor(year: number): TaxParams | null {
   return TAX_PARAMS[year] ?? null

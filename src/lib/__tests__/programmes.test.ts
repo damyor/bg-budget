@@ -74,6 +74,46 @@ describe('programme budgets (ПМС № 102/2026, Annex 1)', () => {
   })
 })
 
+describe('programme budgets 2027 (from the bill, sign. 52-602-01-71)', () => {
+  const units = readProgrammeBudgets(
+    new URL('budget-2027/state-budget-2027-programmes.csv', sources),
+    new URL('budget-2027/state-budget-2027-programme-lines.csv', sources),
+  )
+  const programme = (code: string) => [...units.values()].flatMap((u) => u.areas.flatMap((a) => a.programmes)).find((p) => p.code === code)!
+  const line = (code: string, start: string) => programme(code).lines.find((l) => l.official.startsWith(start))!
+
+  it('covers 43 units and adds up to the act without the four that have no programmes', () => {
+    expect(units.size).toBe(43)
+    const total = [...units.values()].reduce((s, u) => s + u.value, 0)
+    // €14,481,454.3 k in the act, minus the judiciary, the National Assembly, the Intelligence Agency and the FSC.
+    expect(total).toBe(14_481_454_300 - 752_184_000 - 69_657_000 - 33_831_800 - 15_746_000)
+  })
+
+  it('has the amounts printed in the documents', () => {
+    expect(programme('1200.01.09').value).toBe(1_029_941_200)
+    expect(line('1300.04.03', 'Стипендии').value).toBe(4_198_400)
+    expect(line('1500.03.01', 'Целеви помощи за отопление').value).toBe(132_611_600)
+    expect(line('1600.02.02', 'Субсидии за осъществяване на болнична помощ').value).toBe(106_156_900)
+    expect(line('1700.01.02', 'Средства за осигуряване').value).toBe(73_097_800)
+    expect(line('2100.02.01', 'Текущ ремонт').value).toBe(559_519_900)
+    expect(line('2300.01.02', 'Субсидии за превоз на пътници').value).toBe(130_072_600)
+    expect(line('2200.01.04', 'Субсидии за извършване').value).toBe(14_980_900)
+  })
+
+  it('shows what Parliament added for religious denominations as a line of its own', () => {
+    const religion = programme('0300.04.01')
+    expect(religion.value).toBe(50_679_100)
+    expect(religion.lines.filter((l) => l.derived)).toMatchObject([{ official: 'Увеличение от Народното събрание', value: 13_934_900, derived: 'voted' }])
+    expect(line('0300.04.01', 'Субсидии за вероизповеданията').value).toBe(36_549_800)
+  })
+
+  it('marks what a document leaves out of its own lines', () => {
+    const marked = [...units.values()].flatMap((u) => u.areas.flatMap((a) => a.programmes)).filter((p) => p.lines.some((l) => l.line === 'unsplit'))
+    expect(marked.map((p) => [p.code, p.value])).toEqual([['1800.02.03', 158_688_500]])
+    expect(line('1800.02.03', 'Ведомствени разходи без разбивка').value).toBe(8_700_000)
+  })
+})
+
 describe('Ministries 2026', () => {
   const dataset = read<Dataset>('ministries-2026.json')
   const nodes = index(dataset.root)
@@ -114,8 +154,28 @@ describe('Ministries 2026', () => {
   })
 })
 
+describe('Ministries 2027', () => {
+  const nodes = index(read<Dataset>('ministries-2027.json').root)
+
+  it('has programmes and lines, with the derived ones explained', () => {
+    expect(nodes.get('p1500-03-01-heating-aid')).toMatchObject({ parent: 'p1500-03-01', node: { value: 132_611_600 } })
+    const increase = nodes.get('p0300-04-01-increase-voted-by-parliament')!
+    expect(increase.parent).toBe('council-of-ministers-religious-denominations')
+    expect(increase.node.note?.en).toContain('Parliament voted the increase')
+    expect(nodes.get('p1800-02-03-unsplit')!.node.kind?.en).toBe('Departmental spending')
+  })
+
+  it('leaves the units without a programme document by area', () => {
+    for (const id of ['parliament', 'judiciary', 'intelligence', 'fsc']) {
+      for (const area of nodes.get(id)!.node.children ?? []) expect(area.children, id).toBeUndefined()
+    }
+    expect(nodes.get('judiciary')!.node.note?.en).toContain('prosecution €267.6 m')
+  })
+})
+
 describe('series-ministries.json', () => {
   const series = read<SeriesFile>('series-ministries.json')
+  const plan2027Ids = [...index(read<Dataset>('ministries-2027.json').root).keys()]
 
   it('compares ministries and their areas across all five datasets', () => {
     expect(series.datasets).toEqual(['ministries-2024', 'ministries-2025', 'ministries-report-2025', 'ministries-2026', 'ministries-2027'])
@@ -124,8 +184,9 @@ describe('series-ministries.json', () => {
     }
   })
 
-  it('compares programmes and their items between the 2024, 2025 and 2026 plans', () => {
-    const [plan2024, plan2025, , plan2026] = series.values['p1500-03-01-heating-aid']
+  it('compares programmes and their items between the 2024–2027 plans', () => {
+    const [plan2024, plan2025, , plan2026, plan2027] = series.values['p1500-03-01-heating-aid']
+    expect(plan2027).toBe(132_611_600)
     expect(plan2026).toBe(49_549_300)
     expect(plan2025).toBeGreaterThan(0)
     // ПМС № 13/2024: 186 300 000 leva.
@@ -133,13 +194,21 @@ describe('series-ministries.json', () => {
   })
 
   it('does not compare different programmes that share a code', () => {
-    // 7400.01.02 was investment promotion in 2024–2025 and is competitiveness in 2026: the 2024 and 2025 programme
+    // 7400.01.02 was investment promotion in 2024–2025 and is competitiveness since 2026: the 2024 and 2025 programme
     // share the id with the last year it had that name.
-    expect(series.values['p7400-01-02']).toBeUndefined()
-    const [plan2024, plan2025, , plan2026] = series.values['p7400-01-02-2025']
+    expect(series.values['p7400-01-02']).toEqual([null, null, null, 1_457_600, 851_900])
+    const [plan2024, plan2025, , plan2026, plan2027] = series.values['p7400-01-02-2025']
     expect(plan2024).toBeGreaterThan(0)
     expect(plan2025).toBeGreaterThan(0)
-    expect(plan2026).toBeNull()
+    expect([plan2026, plan2027]).toEqual([null, null])
+    // 1600.01.01 (state health inspection) takes in two more programmes in 2027 and has another name. The years that
+    // were on the site keep the id, which is in shared links; the new programme has its own.
+    expect(series.values['p1600-01-01'].map((v) => v !== null)).toEqual([true, true, false, true, false])
+    expect(plan2027Ids).toContain('p1600-01-01-from-2027')
+    expect(plan2027Ids).not.toContain('p1600-01-01')
+    // 8100.01.01: the Anti-Corruption Commission's programme of 2024–2025, and the one of 2027 under another name.
+    expect(Object.keys(series.values).filter((id) => id.startsWith('p8100'))).toEqual(['p8100-01-01-staff', 'p8100-01-01-running'])
+    expect(plan2027Ids).toContain('p8100-01-01-from-2027-staff')
   })
 })
 

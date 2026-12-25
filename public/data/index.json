@@ -3,39 +3,40 @@
     "id": "budget-2027",
     "year": 2027,
     "kind": "plan",
-    "stage": "draft",
+    "stage": "law",
     "family": "functions",
     "title": {
-      "bg": "Бюджет 2027 (проект)",
-      "en": "Budget 2027 (draft)"
+      "bg": "Бюджет 2027",
+      "en": "Budget 2027"
     },
     "subtitle": {
-      "bg": "Консолидирана фискална програма, проект на правителството от 6.11.2026 г.",
-      "en": "Consolidated fiscal programme, government draft of 6 Nov 2026"
+      "bg": "Консолидирана фискална програма, план",
+      "en": "Consolidated fiscal programme, plan"
     },
     "file": "budget-2027.json",
-    "total": 55972100000,
-    "publicTotal": 55972100000,
+    "total": 56086100000,
+    "publicTotal": 56086100000,
     "gdp": 141302000000,
-    "population": 6423207
+    "population": 6423207,
+    "lists": true
   },
   {
     "id": "ministries-2027",
     "year": 2027,
     "kind": "plan",
-    "stage": "draft",
+    "stage": "law",
     "family": "ministries",
     "title": {
-      "bg": "Министерства 2027 (проект)",
-      "en": "Ministries 2027 (draft)"
+      "bg": "Министерства 2027",
+      "en": "Ministries 2027"
     },
     "subtitle": {
-      "bg": "Разходи на министерствата и ведомствата по проекта на Закона за държавния бюджет",
-      "en": "Spending of ministries and agencies in the draft State Budget Act"
+      "bg": "Разходи на министерствата и ведомствата по Закона за държавния бюджет",
+      "en": "Spending of ministries and agencies under the State Budget Act"
     },
     "file": "ministries-2027.json",
-    "total": 14394993000,
-    "publicTotal": 55972100000,
+    "total": 14481454300,
+    "publicTotal": 56086100000,
     "gdp": 141302000000,
     "population": 6423207,
     "lists": true
@@ -44,19 +45,19 @@
     "id": "municipalities-2027",
     "year": 2027,
     "kind": "plan",
-    "stage": "draft",
+    "stage": "law",
     "family": "municipalities",
     "title": {
-      "bg": "Общини 2027 (проект)",
-      "en": "Municipalities 2027 (draft)"
+      "bg": "Общини 2027",
+      "en": "Municipalities 2027"
     },
     "subtitle": {
-      "bg": "Трансфери от централния бюджет към общините по проектобюджета",
-      "en": "Transfers from the central budget to municipalities in the draft budget"
+      "bg": "Трансфери от централния бюджет към общините",
+      "en": "Transfers from the central budget to municipalities"
     },
     "file": "municipalities-2027.json",
-    "total": 5162139300,
-    "publicTotal": 55972100000,
+    "total": 5272139300,
+    "publicTotal": 56086100000,
     "gdp": 141302000000,
     "population": 6423207,
     "lists": true

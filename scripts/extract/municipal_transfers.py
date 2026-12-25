@@ -1,30 +1,29 @@
 #!/usr/bin/env python3
 """Extracts what the central budget sends to each of the 265 municipalities, by
-transfer type, from the State Budget Acts (State Gazette HTML; the 2027 draft
-from its PDF), and a register of the municipalities with their ЕБК codes and
+transfer type, from the State Budget Acts (State Gazette HTML; a draft from its
+PDF), and a register of the municipalities with their ЕБК codes and
 residents.
 
   python3 -P scripts/extract/municipal_transfers.py
 
 Reads the cached downloads (see data/cache/*/MANIFEST.md):
-  data/cache/zdb-<year>/zdb-<year>.html        State Budget Act 2024, 2025, 2026
-  data/cache/zdb-2027-draft/PZDBRB-2027.pdf    draft State Budget Act 2027 (6.11.2026)
+  data/cache/zdb-<year>/zdb-<year>.html        State Budget Act 2024, 2025, 2026, 2027
   data/cache/municipalities/EBK-2026-public.xlsx  ЕБК 2026, section VII (municipality codes)
   data/cache/municipalities/report-2025-pr7.xlsx  2025 report, annex pr.7 (codes, cross-check)
   data/cache/municipalities/Pop_6.1.1_Pop_DR.xlsx NSI population by municipality at 31 Dec
 
 Writes:
   data/sources/budget-<year>/municipal-transfers-<year>.csv  one row per municipality and
-      transfer type (art. 53 in 2024 and 2025, art. 51 in 2026, art. 52 in the 2027 draft),
-      plus the printed totals
-  data/sources/budget-2027/municipal-delegated-2027.csv  the 2027 draft's art. 53 (for the
-      acts, municipal-delegated-<year>.csv was extracted earlier and is checked here)
+      transfer type (art. 53 in 2024 and 2025, art. 51 in 2026, art. 52 in 2027), plus the
+      printed totals
+  data/sources/budget-<year>/municipal-delegated-<year>.csv  only for a year whose act is not
+      out yet, read from the draft's PDF (see PDF below); the acts' tables are checked against it
   data/sources/places/municipalities.csv  ЕБК code, province, name, residents at 31 Dec 2023-2025
 
 Checks, stopping on any failure: every column adds up to the act's "ВСИЧКО:" row and to
 the amounts in the article's text; on every row column 2 = 3 + 4 + 5 + 6; the grand total
 equals "Общините" in art. 1(2); the delegated-activities column equals, municipality by
-municipality, the total of the art. 52/54 table, and that table equals the existing
+municipality, the total of the art. 52/53/54 table, and that table equals the existing
 municipal-delegated-<year>.csv cell by cell; all years list the same municipalities in the
 same order; every municipality has exactly one ЕБК code
 (the ЕБК and annex pr.7 agree); the NSI municipalities add up to their provinces and to
@@ -50,8 +49,9 @@ YEARS = {
     2026: ('51', '52', 'kEUR'),
     2027: ('52', '53', 'kEUR'),
 }
-# Drafts read from a PDF: year → the file (the 2027 draft has no column 7, "other targeted spending").
-PDF = {2027: os.path.join(CACHE, 'zdb-2027-draft', 'PZDBRB-2027.pdf')}
+# Drafts read from a PDF until their act is in the State Gazette: year → the file. In November 2026 this was
+# {2027: os.path.join(CACHE, 'zdb-2027-draft', 'PZDBRB-2027.pdf')}.
+PDF = {}
 # Columns 3-7 of the transfers table: id, the words that start its amount in the article's text.
 TRANSFERS = [
     ('delegated', 3, r'обща субсидия за делегираните от държавата дейности'),
@@ -107,7 +107,9 @@ def soup_of(year):
 
 
 def caption(soup, start):
-    tag = soup.find(lambda t: t.name == 'p' and clean(t.get_text()).startswith(start))
+    """The paragraph that starts with `start` (a string or a compiled pattern)."""
+    begins = start.match if isinstance(start, re.Pattern) else lambda text: text.startswith(start)
+    tag = soup.find(lambda t: t.name == 'p' and begins(clean(t.get_text())))
     if tag is None:
         raise ValueError(f'not found: {start}')
     return tag
@@ -145,7 +147,7 @@ def rows_of_cells(lines, width):
 def source_html(year, article, delegated_article):
     """The article's text, its table, the delegated-activities table and art. 1(2) "Общините", from the Gazette HTML."""
     soup = soup_of(year)
-    head = caption(soup, f'Чл. {article}. Приема размерите на бюджетните взаимоотношения между централния бюджет и бюджетите на общините')
+    head = caption(soup, re.compile(rf'Чл\. {article}\. Приема размерите на (основните )?бюджетни(те)? взаимоотношения между централния бюджет и бюджетите на общините'))
     # The article's text up to its table: the amounts of each type.
     text, node = [], head
     table = head.find_next('table')
@@ -210,7 +212,7 @@ def transfers(year):
     source = (source_pdf if year in PDF else source_html)(year, article, delegated_article)
     text = source['text']
     rows, total = source['table']
-    # The 2027 draft has no column 7 ("other targeted spending on local activities").
+    # A draft may have no column 7 ("other targeted spending on local activities"), as the 2027 one.
     types = [t for t in TRANSFERS if t[1] - 2 < len(total)]
     printed = {}
     for key, _, words in types:
@@ -248,7 +250,8 @@ def transfers(year):
 def check_delegated(year, article, table, transfer_rows):
     """Art. 52/53/54 by function: its totals equal the transfers table's column 3, and it equals the existing CSV (acts only)."""
     rows, total = table
-    if [(p, n) for p, n, _ in rows] != [(p, n) for p, n, _ in transfer_rows]:
+    # Compared without spaces: art. 53 of the 2027 act prints "Бобов дол", art. 52 "Бобовдол".
+    if [(p, norm(n)) for p, n, _ in rows] != [(p, norm(n)) for p, n, _ in transfer_rows]:
         raise ValueError(f'{year}: art. {article} lists different municipalities')
     for (_, name, cells), (_, _, tcells) in zip(rows, transfer_rows):
         if r1(cells[0] or 0) != r1(tcells[1] or 0):

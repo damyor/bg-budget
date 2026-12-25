@@ -112,7 +112,7 @@ def note(file, url):
 def download():
     import requests
 
-    wanted = {(url, path) for _, _, _, url, _, path in reports()} | {(url, path) for url, path, _ in SCHOOLS.values()} | {STANDARDS}
+    wanted = {(url, path) for _, _, _, url, _, path in reports()} | {(url, path) for url, path, _ in SCHOOLS.values()} | set(STANDARDS.values())
     for url, path in sorted(wanted, key=lambda w: w[1]):
         full = os.path.join(CACHE, path)
         if os.path.exists(full):
@@ -407,7 +407,8 @@ def extract():
         w.writerow(['programme', 'name'])
         w.writerows(sorted(programmes.items()))
     plovdiv_schools()
-    education_standards()
+    for year in STANDARDS:
+        education_standards(year)
     with open(os.path.join(OUT, 'report-totals.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(totals[0]), lineterminator='\n')
         w.writeheader()
@@ -600,21 +601,32 @@ def plovdiv_schools():
         w.writerows(rows)
 
 
-# ---------- the cost standards of state-delegated education (РМС № 497/2026) ----------
+# ---------- the cost standards of state-delegated education (2026: РМС № 497/2026, 2027: РМС № 873/2026) ----------
 
-STANDARDS = ('https://strategy.bg/download/1323211', 'standards/rms497-2026.docx')
+# year → (the annexes' URL, their file in data/cache/cities)
+STANDARDS = {
+    2026: ('https://strategy.bg/download/1323211', 'standards/rms497-2026.docx'),
+    2027: ('https://strategy.bg/download/1330298', os.path.join('..', 'standards-2027', '26RH873pr.1-8.docx')),
+}
 
 
-def education_standards():
+def education_standards(year):
     """
-    Annex 2 of Council of Ministers decision 497/03.07.2026 (the standards of the state-delegated activities that
-    municipalities carry out, with the natural indicators they are applied to), section III "Образование": every
+    The annex of the year's Council of Ministers decision (2026: annex 2 of № 497/03.07.2026; 2027: annex 4 of
+    № 873/16.11.2026) with the standards of the state-delegated activities that municipalities carry out and the natural
+    indicators they are applied to, section III "Образование": every
     standard with its measure, the national count and the amount per unit, under its numbered heading. A heading that
     carries numbers is a standard itself; rows such as "- за площ …" or "до 10 места" are bands of the heading above.
     """
     import docx
 
-    table = docx.Document(os.path.join(CACHE, STANDARDS[1])).tables[6]
+    document = docx.Document(os.path.join(CACHE, STANDARDS[year][1]))
+    # The annex for the municipalities is the one table that has sections III and IV (education and health).
+    heads = lambda t: {re.sub(r'\s+', ' ', r.cells[0].text).strip()[:28] for r in t.rows if r.cells}  # noqa: E731
+    found = [t for t in document.tables if {'III. Функция "Образование"', 'IV. Функция "Здравеопазване"'} <= heads(t)]
+    if len(found) != 1:
+        raise SystemExit(f'Cost standards {year}: {len(found)} tables with the standards of the municipalities')
+    table = found[0]
     footnote = lambda text: re.sub(r'(?<=[а-яА-Яa-z“”"\)])\d$', '', text.strip())  # noqa: E731 — "Детски градини4"
     number = lambda text: float(text.replace(' ', '').replace(',', '.')) if text else None  # noqa: E731
     out, in_education = [], False
@@ -649,12 +661,12 @@ def education_standards():
         if not standard or measure == standard:
             continue  # a heading without numbers of its own
         out.append([number_of, section, re.sub(r'\s+', ' ', label), measure, number(count), number(standard)])
-    with open(os.path.join(OUT, 'standards-2026-education.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(OUT, f'standards-{year}-education.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['section_no', 'section', 'standard', 'measure', 'count', 'euro'])
         for row in out:
             w.writerow(row[:4] + ['' if row[4] is None else f'{row[4]:g}', f'{row[5]:g}'])
-    print(f'✓ Cost standards 2026, education: {len(out)} standards in {len({r[0] for r in out})} sections')
+    print(f'✓ Cost standards {year}, education: {len(out)} standards in {len({r[0] for r in out})} sections')
     return out
 
 

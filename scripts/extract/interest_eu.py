@@ -5,12 +5,12 @@
   python3 scripts/extract/interest_eu.py --verify   # also check every figure against the cached documents (macOS textutil)
 
 The figures are typed in from the documents (a few lines of text and one small table each); --verify finds each of
-them, as printed, in the cached copy (data/cache/interest-eu/, data/cache/zdb-*/):
+them, as printed, in the cached copy (data/cache/interest-eu/, zdb-*/, bill-2027/):
 
 - the Ministry of Finance's reports on the execution of the State Budget 2024 and 2025 (attachment 2 to РМС
   № 673/2025 and attachment 3 to РМС № 737/2026, strategy.bg): the State Budget's interest on external and
   domestic debt, and Bulgaria's contribution to the EU budget by own resource (the law's amount and the actual);
-- the State Budget Acts 2024–2026 and the 2027 draft, art. 1(2), line 1.3 „Лихви“: the State Budget's interest
+- the State Budget Acts 2024–2027, art. 1(2), line 1.3 „Лихви“: the State Budget's interest
   in the plans;
 - the medium-term budget forecasts that are the motives to the budget bills: the State Budget's planned interest
   on external and domestic debt, where the forecast gives it for the plan year.
@@ -115,12 +115,12 @@ LAWS = {
     'budget-2024': ('zdb-2024-interest', '966 835,0', 'BGN', 'zdb-2024/zdb-2024.html'),
     'budget-2025': ('zdb-2025-interest', '1 567 008,8', 'BGN', 'zdb-2025/zdb-2025.html'),
     'budget-2026': ('zdb-2026-interest', '1 030 666,2', 'EUR', 'zdb-2026/zdb-2026.html'),
-    'budget-2027': ('zdb-2027-draft-interest', '1 396 089,2', 'EUR', 'zdb-2027-draft/PZDBRB-2027.pdf.stream.json'),
+    'budget-2027': ('zdb-2027-interest', '1 396 089,2', 'EUR', 'zdb-2027/zdb-2027.html'),
 }
 
 # The forecasts' sentence on interest for the plan year (million EUR): dataset → (file, document, external, domestic, total, text).
 FORECASTS = {
-    'budget-2027': ('mtbf-2027-2029-interest', 'mtbf-2027-2029/UMTBF-2027-2029-motivi.pdf', '1 228,7', '167,4', '1 396,1',
+    'budget-2027': ('mtbf-2027-2029-interest', 'bill-2027/26RH868pr.2.docx', '1 228,7', '167,4', '1 396,1',
                     'през 2027 г. да достигнат до 1 396,1 млн. евро (1 228,7 млн. евро по външния и 167,4 млн. евро по вътрешния държавен дълг)'),
 }
 

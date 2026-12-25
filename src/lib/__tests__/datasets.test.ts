@@ -63,8 +63,10 @@ describe.each(index.map((entry) => [entry.id, entry] as const))('dataset %s', (_
   })
 })
 
-// A draft is compared with the year before: its ministries, policy areas and municipalities keep that year's ids.
-describe.each(index.filter((e) => e.stage === 'draft' && e.family !== 'functions').map((e) => [e.id, e] as const))('draft %s', (_, entry) => {
+// The newest budget (a draft or the act) is compared with the year before: its ministries, policy areas and
+// municipalities keep that year's ids.
+const newest = Math.max(...index.filter((e) => e.kind === 'plan').map((e) => e.year))
+describe.each(index.filter((e) => e.year === newest && e.kind === 'plan' && e.family !== 'functions').map((e) => [e.id, e] as const))('newest budget %s', (_, entry) => {
   const load = (file: string) => JSON.parse(readFileSync(new URL(file, dir), 'utf8')) as Dataset
   const before = index.find((e) => e.family === entry.family && e.year === entry.year - 1 && e.stage === 'law')
   const idsAt = (node: BudgetNode, depth: number): string[] =>
@@ -72,13 +74,13 @@ describe.each(index.filter((e) => e.stage === 'draft' && e.family !== 'functions
 
   it('keeps the previous year’s ids', () => {
     expect(before).toBeDefined()
-    const draft = load(entry.file).root
+    const plan = load(entry.file).root
     const law = load(before!.file).root
     // Ministries: unit → area; municipalities: province → municipality (Sofia is both).
     const known = new Set([...idsAt(law, 1), ...idsAt(law, 2)])
-    const ids = [...idsAt(draft, 1), ...idsAt(draft, 2)].filter((id) => !/^p\d{4}-/.test(id))
+    const ids = [...idsAt(plan, 1), ...idsAt(plan, 2)].filter((id) => !/^p\d{4}-/.test(id))
     const unknown = ids.filter((id) => !known.has(id))
-    // A unit or area that is new in the draft is allowed, but only a few.
+    // A unit or area that is new this year is allowed, but only a few.
     expect(unknown.length, unknown.join(', ')).toBeLessThanOrEqual(Math.ceil(ids.length * 0.02))
   })
 })

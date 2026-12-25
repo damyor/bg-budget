@@ -162,7 +162,9 @@ The rules (14 November 2026):
   ФСЕС or the universities' subsidies (those are outside „Разходи“ in the decree); items that are transfers to
   municipalities spent under other functions (State Fund Agriculture's VAT refunds on municipal projects) are left
   out.
-- **The 2027 draft** gives areas only: an area is grafted when, in 2026, all of it goes to one box. **"Ministries
+- **Budget 2027** follows the 2026 map programme by programme since 25 December 2026, from the programme budgets that
+  came with the bill (the draft of November gave areas only: then an area was grafted when, in 2026, all of it went to
+  one box). **"Ministries
   2024"** has the programme budgets too since 14 November 2026 (ПМС № 13/2024): each node is mapped at the level the
   2025 map uses for the same id, with the 2025 reason, so the grafted copies have the ids of 2025.
 - **The 2025 actual** ("Ministries 2025 (actual)", areas only) goes only into the actual's state-budget boxes that are
@@ -373,3 +375,21 @@ out with the 2025 reasons.
 | Ministries 2024 | 99.8% → 8.1% | 0% | 0% → 57.3% | 1.89 → 3.38 |
 
 `ministries-2024.json` grew by 39.6 KB gzipped (10.1 → 49.8 KB), `budget-2024.json` by 29.0 KB (66.1 → 95.1 KB).
+
+## The 2027 programme budgets (25 December 2026)
+
+The programme budgets that came with the 2027 bill (one PDF per unit; data/sources/budget-2027/README.md › "Programme
+budgets (from the bill)") took "Ministries 2027" from policy areas down to 199 programmes and 745 lines for 43 of its 47
+units (no programmes: Parliament, the judiciary, the State Intelligence Agency, the Financial Supervision Commission).
+The programme map then follows 2026 node by node: 148 areas, programmes and items, €14,072.5 m of €14,481.5 m, in 21
+boxes of "Budget 2027" (was 79 areas, €6,914.4 m); €408.9 m left out with the 2026 reasons. When the government's
+decree is published, its annex 1 replaces the two CSVs; the ids stay.
+
+| Dataset | ≤ 2 levels | Remainders | Economic split | Depth |
+| --- | ---: | ---: | ---: | ---: |
+| Budget 2027 | 13.1% → 5.0% | 21.6% → 16.1% | 0% → 13.0% | 3.06 → 3.35 |
+| Ministries 2027 | 99.9% → 6.0% | 0% | 0% → 52.4% | 1.97 → 3.43 |
+
+`ministries-2027.json` grew by 42.2 KB gzipped (11.2 → 53.4 KB), `budget-2027.json` by 31.2 KB (67.9 → 99.1 KB). The
+13 ledger entries that waited for these programmes were removed or merged into those of 2025–2026. Next lead: the same
+PDFs give, for every programme, the spending „По други бюджети и сметки за средства от ЕС“ (not extracted).

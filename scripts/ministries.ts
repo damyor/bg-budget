@@ -3,7 +3,7 @@
 // area — from the adopted law (plan) or from the report on its execution
 // (actual). Where the government's decree on implementing the budget lists the
 // programme budgets (2024: ПМС № 13/2024, 2025: ПМС № 28/2025, 2026: ПМС № 102/2026,
-// Annex 1), every area is split into
+// Annex 1) — or, before it is out, the bill does (2027) —, every area is split into
 // its budget programmes, and every programme into its departmental costs
 // (staff, running costs, capital) and the administered items it pays out
 // (benefits, subsidies, contributions …).
@@ -32,7 +32,11 @@ export const KIND = {
 
 // ---------- programme budgets (Annex 1 to the decree on implementing the State Budget) ----------
 
-export type LineType = 'staff' | 'running' | 'capital' | 'administered'
+/** 'unsplit' is departmental spending the document does not divide into the first three. */
+export type LineType = 'staff' | 'running' | 'capital' | 'unsplit' | 'administered'
+
+/** How a line that is not printed came about: a remainder, what a document leaves out of its own lines, what Parliament added to the bill. */
+export type Derivation = 'remainder' | 'unsplit' | 'voted'
 
 export interface ProgrammeLine {
   line: LineType
@@ -42,8 +46,8 @@ export interface ProgrammeLine {
   /** The "в т.ч." item (or the staff total) this line is a part of. */
   group?: { name: LocalizedText; official: string }
   value: number
-  /** Computed as a remainder, not printed in the decree. */
-  derived: boolean
+  /** Computed, not printed in the decree or the bill. */
+  derived?: Derivation
 }
 
 export interface Programme {
@@ -120,7 +124,7 @@ export function readProgrammeBudgets(structureFile: URL, linesFile: URL): Map<st
       official: r.name_bg,
       group: r.group_bg ? { name: display(r.group_bg, r.group_short_bg, r.group_en), official: r.group_bg } : undefined,
       value: amountOf(r).value,
-      derived: r.derived === 'remainder',
+      derived: (r.derived || undefined) as Derivation | undefined,
     })
   }
   for (const unit of units.values()) {
@@ -172,7 +176,15 @@ const DERIVED = {
     'Изчислено: целият персонал минус „персонал без делегирани бюджети“ — заплатите и осигуровките в подчинените звена, които управляват собствен (делегиран) бюджет, например държавни училища, театри и музеи.',
     'Derived: all staff costs minus “staff outside delegated budgets” — the pay of subordinate units that manage their own (delegated) budgets, such as state schools, theatres and museums.',
   ),
-  rest: t('Изчислено: сумата на перото минус изброените в него.', 'Derived: the item’s total minus the parts listed under it.'),
+  remainder: t('Изчислено: сумата на перото минус изброените в него.', 'Derived: the item’s total minus the parts listed under it.'),
+  unsplit: t(
+    'Изчислено: ведомствените разходи по програмата минус персонала, издръжката и капиталовите разходи — в самия документ те не дават целия сбор.',
+    'Derived: the programme’s departmental spending minus staff, running costs and capital — in the document itself these do not give the whole sum.',
+  ),
+  voted: t(
+    'Изчислено: сумата по приетия закон минус тази в законопроекта. Увеличението е решено в Народното събрание.',
+    'Derived: the amount in the adopted act minus the one in the bill. Parliament voted the increase.',
+  ),
 }
 
 const euros = (eur: number): LocalizedText => {
@@ -210,6 +222,7 @@ const LINE_KIND: Record<LineType, LocalizedText> = {
   staff: KIND.departmental,
   running: KIND.departmental,
   capital: KIND.departmental,
+  unsplit: KIND.departmental,
   administered: KIND.administered,
 }
 
@@ -226,7 +239,7 @@ function lineSpecs(programme: Programme, pid: string, newId: (base: string) => s
     kind: LINE_KIND[l.line],
     name: l.name,
     value: l.value,
-    note: l.derived ? (l.line === 'staff' ? DERIVED.staff : DERIVED.rest) : officialNote(l.official, l.name.bg),
+    note: l.derived ? DERIVED[l.line === 'staff' ? 'staff' : l.derived] : officialNote(l.official, l.name.bg),
   })
   const specs: Draft[] = []
   const groups = new Map<string, Draft>()
@@ -286,9 +299,11 @@ export interface MinistriesConfig {
    * readProgrammeBudgets). `idsFrom` are later years' programmes files, in
    * order: a programme whose code a later year uses for another programme gets
    * an id with the last year it had its name, so the two are never compared
-   * as the same and the years that share the name share the id.
+   * as the same and the years that share the name share the id. `idsBefore` are
+   * the years already on the site, newest first: their ids are in shared links
+   * and stay, so a programme that takes over a code gets the id with a suffix.
    */
-  programmes?: { structure: URL; lines: URL; idsFrom?: { year: number; file: URL }[] }
+  programmes?: { structure: URL; lines: URL; idsFrom?: { year: number; file: URL }[]; idsBefore?: URL[] }
   /**
    * The ministries' transfers to the state universities and the Academy of
    * Sciences (State Budget Act); they are not part of the ministries' spending,
@@ -346,10 +361,14 @@ export function buildMinistries(config: MinistriesConfig): Dataset {
   const rows = readCsv(config.file)
   const amountColumn = Object.keys(rows[0]).find((k) => k.startsWith('amount_'))!
   const budgets = config.programmes ? readProgrammeBudgets(config.programmes.structure, config.programmes.lines) : null
-  const later = (config.programmes?.idsFrom ?? []).map(({ year, file }) => ({ year, names: new Map(readCsv(file).map((r) => [r.code, norm(r.name_bg)])) }))
-  /** "p1500-03-01"; with a year when a later year uses the code for a different programme. */
+  const namesIn = (file: URL) => new Map(readCsv(file).map((r) => [r.code, norm(r.name_bg)]))
+  const later = (config.programmes?.idsFrom ?? []).map(({ year, file }) => ({ year, names: namesIn(file) }))
+  const earlier = (config.programmes?.idsBefore ?? []).map(namesIn)
+  /** "p1500-03-01"; with a year when another year uses the code for a different programme. */
   const programmeId = (p: Programme) => {
     const base = `p${p.code.replace(/\./g, '-')}`
+    const before = earlier.find((names) => names.has(p.code))
+    if (before && before.get(p.code) !== norm(p.official)) return `${base}-from-${config.year}`
     let last = config.year
     for (const { year, names } of later) {
       const name = names.get(p.code)
